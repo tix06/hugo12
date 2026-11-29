@@ -15,6 +15,7 @@ weight: 36
 * les Piles: une structure linéaire: [Lien](../page2)
 * exercices en ligne (TP) sur les Piles: [Lien](../page22)
 * autres structures linéaires: [Lien](../page21)
+* TP Jeu de dominos: [Lien](../page33)
 
 *Et plusieurs notebooks:*
 
@@ -219,8 +220,8 @@ class Liste:
 >>> ma_liste.tete.suiv.suiv.val
 ```
 
-**3.** Rendez-vous sur{{< a link="http://pythontutor.com/visualize.html#mode=edit" caption="pythontutor.com" >}}
-{{< img src="../images/pythontutor.png" alt="liste chainée et pythontutor" caption="liste chainée et pythontutor" >}}
+**3.** Rendez-vous sur {{< a link="http://pythontutor.com/visualize.html#mode=edit" caption="pythontutor.com" >}}
+{{< img src="../images/pythontutor.png" width="400" link="http://pythontutor.com/visualize.html#mode=edit" alt="liste chainée et pythontutor" caption="liste chainée et pythontutor" >}}
 
 Dans la fenêtre d'edition de *pythontutor*: Coller les lignes ci-dessous et executer le script *pas à pas*
 

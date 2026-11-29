@@ -21,29 +21,29 @@
     <meta itemprop="name" content="Jeu de dominos :: allophysique">
     <meta itemprop="description" content="POO, jeu de dominos, liste chainee,  interaction entre objets de 2 classes">
     <meta itemprop="dateModified" content="2026-06-23T02:07:44+02:00">
-    <meta itemprop="wordCount" content="959">
+    <meta itemprop="wordCount" content="644">
     <title>Jeu de dominos :: allophysique</title>
-    <link href="/images/logo.png?1794837091" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1794837091" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1794837091" defer></script>
-    <script src="/js/search-lunr.js?1794837091" defer></script>
-    <script src="/js/search.js?1794837091" defer></script>
+    <link href="/images/logo.png?1795976568" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1795976568" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1795976568" defer></script>
+    <script src="/js/search-lunr.js?1795976568" defer></script>
+    <script src="/js/search.js?1795976568" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1794837091";
+      window.relearn.index_js_url="/searchindex.en.js?1795976568";
     </script>
-    <script src="/js/lunr/lunr.min.js?1794837091" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1794837091" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1794837091" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1794837091" defer></script>
+    <script src="/js/lunr/lunr.min.js?1795976568" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1795976568" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1795976568" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1795976568" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1794837091" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1794837091" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1794837091" rel="stylesheet">
-    <link href="/css/theme.css?1794837091" rel="stylesheet">
-    <link href="/css/format-html.css?1794837091" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1795976568" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1795976568" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1795976568" rel="stylesheet">
+    <link href="/css/theme.css?1795976568" rel="stylesheet">
+    <link href="/css/format-html.css?1795976568" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -112,12 +112,7 @@
             <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
 <span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table des matières (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
               <div class="topbar-content">
-                <div class="topbar-content-wrapper">
-<nav class="TableOfContents">
-  <ul>
-    <li><a href="#jeu-de-dominos-classique">Jeu de dominos <em>classique</em></a></li>
-  </ul>
-</nav>
+                <div class="topbar-content-wrapper"> 
                 </div>
               </div>
             </div>
@@ -285,106 +280,117 @@ Les dominos seront instanciés à l&rsquo;aide des noms D1, D2, D3, &hellip; Ecr
 <p><strong>Qu f.</strong> Insérer le domino <code>1:1</code> à sa place, dans la partie.</p>
 <p><strong>Qu g.</strong> Ajouter une méthode de classe <code>poser</code> qui pose un domino à la suite du dernier domino posé dans la partie, à condition que celui-ci soit bien en correspondance. La fonction va alors retourner l&rsquo;état de la partie (si le nouveau domino peut être posé), ou bien un message signifiant que la pose est interdite. Tester votre methode de classe <code>poser</code> en choisissant un domino correct, puis un domino non correct.</p>
 <h1 id="corrections">Corrections<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
-<h2 id="jeu-de-dominos-classique">Jeu de dominos <em>classique</em><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Domino</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">val1</span><span class="p">,</span><span class="n">val2</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">val1</span> <span class="o">=</span> <span class="n">val1</span>
-</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">val2</span> <span class="o">=</span> <span class="n">val2</span>
-</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="kc">None</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Partie</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">first</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">first</span> <span class="o">=</span> <span class="n">first</span>
-</span></span><span class="line"><span class="cl">        
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">last</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="s2">&#34;&#34;&#34;parcours de la liste chainee jusqu&#39;a la fin
-</span></span></span><span class="line"><span class="cl"><span class="s2">        return: str, valeurs du dernier domino sous la forme
-</span></span></span><span class="line"><span class="cl"><span class="s2">        val1:val2
-</span></span></span><span class="line"><span class="cl"><span class="s2">        &#34;&#34;&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span>
-</span></span><span class="line"><span class="cl">        <span class="k">while</span> <span class="ow">not</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">M</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">:</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val1</span><span class="p">,</span><span class="n">M</span><span class="o">.</span><span class="n">val2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">atteindre_domi</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">val2</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="s2">&#34;&#34;&#34;docstring a ajouter
-</span></span></span><span class="line"><span class="cl"><span class="s2">        &#34;&#34;&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="n">D</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span>
-</span></span><span class="line"><span class="cl">        <span class="k">while</span> <span class="ow">not</span> <span class="n">D</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">D</span><span class="o">.</span><span class="n">val2</span> <span class="o">!=</span> <span class="n">val2</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">D</span> <span class="o">=</span> <span class="n">D</span><span class="o">.</span><span class="n">suiv</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">D</span><span class="o">.</span><span class="n">val2</span> <span class="o">==</span> <span class="n">val2</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="c1"># domino trouve</span>
-</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="n">D</span>
-</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="c1"># domino non trouve, retourne False</span>
-</span></span><span class="line"><span class="cl">            <span class="k">return</span> <span class="kc">False</span>   
-</span></span><span class="line"><span class="cl">            
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">inserer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">D_a_inserer</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">            <span class="s2">&#34;&#34;&#34;insere le domino D_a_inserer a la premiere place possible
-</span></span></span><span class="line"><span class="cl"><span class="s2">            dans le jeu
-</span></span></span><span class="line"><span class="cl"><span class="s2">            param:
-</span></span></span><span class="line"><span class="cl"><span class="s2">            D_a_inserer est une instance de la classe Domino. Il s&#39;agit d&#39;un domino double: D_a_inserer.val1 == D_a_inserer.val2
-</span></span></span><span class="line"><span class="cl"><span class="s2">
-</span></span></span><span class="line"><span class="cl"><span class="s2">            exemple d&#39;utilisation:
-</span></span></span><span class="line"><span class="cl"><span class="s2">            etat de la partir avant insertion
-</span></span></span><span class="line"><span class="cl"><span class="s2">            4:3=&gt;3:2=&gt;2:1
-</span></span></span><span class="line"><span class="cl"><span class="s2">            on insere le domino D4 de valeur 3:3 en trouvant sa place
-</span></span></span><span class="line"><span class="cl"><span class="s2">            dans la partie
-</span></span></span><span class="line"><span class="cl"><span class="s2">            &gt;&gt;&gt; partie.inserer(D4)
-</span></span></span><span class="line"><span class="cl"><span class="s2">            etat de la partie apres insertion
-</span></span></span><span class="line"><span class="cl"><span class="s2">            4:3=&gt;3:3=&gt;3:2=&gt;2:1
-</span></span></span><span class="line"><span class="cl"><span class="s2">            &#34;&#34;&#34;</span>
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">atteindre_domi</span><span class="p">(</span><span class="n">D_a_inserer</span><span class="o">.</span><span class="n">val2</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">                <span class="n">D</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">atteindre_domi</span><span class="p">(</span><span class="n">D_a_inserer</span><span class="o">.</span><span class="n">val2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">                <span class="n">D_a_inserer</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D</span><span class="o">.</span><span class="n">suiv</span>
-</span></span><span class="line"><span class="cl">                <span class="n">D</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D_a_inserer</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">            <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="s2">&#34;insertion impossible&#34;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">poser</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">D_a_poser</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">            <span class="n">D</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span>
-</span></span><span class="line"><span class="cl">            <span class="k">while</span> <span class="ow">not</span> <span class="n">D</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="n">D</span> <span class="o">=</span> <span class="n">D</span><span class="o">.</span><span class="n">suiv</span> 
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">D</span><span class="o">.</span><span class="n">val2</span> <span class="o">==</span> <span class="n">D_a_poser</span><span class="o">.</span><span class="n">val1</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="n">D</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D_a_poser</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__repr__</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">            <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="k">return</span> <span class="s2">&#34;pose impossible&#34;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">first</span>
-</span></span><span class="line"><span class="cl">        <span class="n">s</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">:</span><span class="si">{}</span><span class="s1"> &#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val1</span><span class="p">,</span><span class="n">M</span><span class="o">.</span><span class="n">val2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">while</span> <span class="ow">not</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">M</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span>
-</span></span><span class="line"><span class="cl">            <span class="n">s</span> <span class="o">+=</span> <span class="s1">&#39;=&gt; </span><span class="si">{}</span><span class="s1">:</span><span class="si">{}</span><span class="s1"> &#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val1</span><span class="p">,</span><span class="n">M</span><span class="o">.</span><span class="n">val2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">s</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">                
-</span></span><span class="line"><span class="cl"><span class="n">D1</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D2</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D3</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D4</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D5</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D6</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D7</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D8</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">D9</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># domino double pour insertion</span>
-</span></span><span class="line"><span class="cl"><span class="n">D10</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span> <span class="c1"># domino correct pour pose apres D8</span>
-</span></span><span class="line"><span class="cl"><span class="n">D11</span> <span class="o">=</span> <span class="n">Domino</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># domino incorrect pour pose</span>
-</span></span><span class="line"><span class="cl"><span class="n">D1</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D2</span>
-</span></span><span class="line"><span class="cl"><span class="n">D2</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D3</span>
-</span></span><span class="line"><span class="cl"><span class="n">D3</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D4</span>
-</span></span><span class="line"><span class="cl"><span class="n">D4</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D5</span>
-</span></span><span class="line"><span class="cl"><span class="n">D5</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D6</span>
-</span></span><span class="line"><span class="cl"><span class="n">D6</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D7</span>
-</span></span><span class="line"><span class="cl"><span class="n">D7</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="n">D8</span>
-</span></span><span class="line"><span class="cl"><span class="n">partie1</span> <span class="o">=</span> <span class="n">Partie</span><span class="p">(</span><span class="n">D1</span><span class="p">)</span></span></span></code></pre></div>
-<p>puis les différents tests des méthodes de Partie:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">partie1</span><span class="o">.</span><span class="n">inserer</span><span class="p">(</span><span class="n">D9</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">partie1</span><span class="o">.</span><span class="n">poser</span><span class="p">(</span><span class="n">D10</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">partie1</span><span class="o">.</span><span class="n">poser</span><span class="p">(</span><span class="n">D11</span><span class="p">)</span></span></span></code></pre></div>
+<p><em>(à venir)</em></p>
+<!--
+## Jeu de dominos *classique*
+
+```python
+class Domino:
+    def __init__(self,val1,val2):
+        self.val1 = val1
+        self.val2 = val2
+        self.suiv = None
+
+    
+class Partie:
+    def __init__(self,first):
+        self.first = first
+        
+    def last(self):
+        """parcours de la liste chainee jusqu'a la fin
+        return: str, valeurs du dernier domino sous la forme
+        val1:val2
+        """
+        M = self.first
+        while not M.suiv is None:
+            M = M.suiv
+        return '{}:{}'.format(M.val1,M.val2)
+        
+    def atteindre_domi(self,val2):
+        """docstring a ajouter
+        """
+        D = self.first
+        while not D.suiv is None and D.val2 != val2:
+            D = D.suiv
+        if D.val2 == val2:
+            # domino trouve
+            return D
+        else:
+            # domino non trouve, retourne False
+            return False   
+            
+    def inserer(self,D_a_inserer):
+            """insere le domino D_a_inserer a la premiere place possible
+            dans le jeu
+            param:
+            D_a_inserer est une instance de la classe Domino. Il s'agit d'un domino double: D_a_inserer.val1 == D_a_inserer.val2
+
+            exemple d'utilisation:
+            etat de la partir avant insertion
+            4:3=>3:2=>2:1
+            on insere le domino D4 de valeur 3:3 en trouvant sa place
+            dans la partie
+            >>> partie.inserer(D4)
+            etat de la partie apres insertion
+            4:3=>3:3=>3:2=>2:1
+            """
+            if self.atteindre_domi(D_a_inserer.val2):
+                D = self.atteindre_domi(D_a_inserer.val2)
+                D_a_inserer.suiv = D.suiv
+                D.suiv = D_a_inserer
+                return self.__repr__()
+            else:
+                return "insertion impossible"
+
+    def poser(self,D_a_poser):
+            D = self.first
+            while not D.suiv is None:
+                D = D.suiv 
+            if D.val2 == D_a_poser.val1:
+                D.suiv = D_a_poser
+                return self.__repr__()
+            else:
+                return "pose impossible"
+
+    def __repr__(self):
+        M = self.first
+        s = '{}:{} '.format(M.val1,M.val2)
+        while not M.suiv is None:
+            M = M.suiv
+            s += '=> {}:{} '.format(M.val1,M.val2)
+        return s
+
+                
+D1 = Domino(4,4)
+D2 = Domino(4,6)
+D3 = Domino(6,1)
+D4 = Domino(1,5)
+D5 = Domino(5,4)
+D6 = Domino(4,2)
+D7 = Domino(2,1)
+D8 = Domino(1,3)
+D9 = Domino(1,1) # domino double pour insertion
+D10 = Domino(3,6) # domino correct pour pose apres D8
+D11 = Domino(5,3) # domino incorrect pour pose
+D1.suiv = D2
+D2.suiv = D3
+D3.suiv = D4
+D4.suiv = D5
+D5.suiv = D6
+D6.suiv = D7
+D7.suiv = D8
+partie1 = Partie(D1)
+```
+
+puis les différents tests des méthodes de Partie:
+
+```python
+>>> partie1.inserer(D9)
+>>> partie1.poser(D10)
+>>> partie1.poser(D11)
+```
+
+-->
 <p><strong>La suite en TP</strong></p>
 <ul>
 <li>TP Jeu des 7 familles: <a href="../page34/">Lien</a> <em>(Sans interface graphique)</em></li>
@@ -450,7 +456,7 @@ Les dominos seront instanciés à l&rsquo;aide des noms D1, D2, D3, &hellip; Ecr
             <li class="" data-nav-id="/python_bases/boucles/page5/index.html"><a class="padding" href="/python_bases/boucles/page5/index.html">boucles<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/python_bases/boucles/page2/index.html"><a class="padding" href="/python_bases/boucles/page2/index.html">listes<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/python_bases/fonctions/page2/index.html"><a class="padding" href="/python_bases/fonctions/page2/index.html">fonctions<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/python_bases/es/page54/index.html"><a class="padding" href="/python_bases/es/page54/index.html">lecture - ecriture fichier<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/python_bases/es/page54/index.html"><a class="padding" href="/python_bases/es/page54/index.html">TP7 lecture - ecriture fichier<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/python_bases/generalites/page4/index.html"><a class="padding" href="/python_bases/generalites/page4/index.html">installation python<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/python_bases/dessiner/page3/index.html"><a class="padding" href="/python_bases/dessiner/page3/index.html">dessiner avec Turtle<i class="fa-fw fas fa-check read-icon"></i></a></li>
             <li class="" data-nav-id="/python_bases/tp/index.html"><input type="checkbox" id="R-section-0b3a53143d6972d24d31d5e5f16f10c9" aria-controls="R-subsections-0b3a53143d6972d24d31d5e5f16f10c9"><label for="R-section-0b3a53143d6972d24d31d5e5f16f10c9"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Sous-menu Travaux pratiques</span></label><a class="padding default-animation" href="/python_bases/tp/index.html">Travaux pratiques<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-0b3a53143d6972d24d31d5e5f16f10c9" class="collapsible-menu">
@@ -755,9 +761,9 @@ Les dominos seront instanciés à l&rsquo;aide des noms D1, D2, D3, &hellip; Ecr
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1794837091"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1794837091" defer></script>
-    <script src="/js/theme.js?1794837091" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1795976568"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1795976568" defer></script>
+    <script src="/js/theme.js?1795976568" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>
