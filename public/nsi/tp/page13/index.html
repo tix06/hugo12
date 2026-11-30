@@ -21,29 +21,29 @@
     <meta itemprop="name" content="Courbes de transit :: allophysique">
     <meta itemprop="description" content="exploration des dossiers et fichier avec le module os, analyse courbe de transit, moyenne glissante">
     <meta itemprop="dateModified" content="2026-06-23T10:10:19+02:00">
-    <meta itemprop="wordCount" content="607">
+    <meta itemprop="wordCount" content="723">
     <title>Courbes de transit :: allophysique</title>
-    <link href="/images/logo.png?1795977404" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1795977404" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1795977404" defer></script>
-    <script src="/js/search-lunr.js?1795977404" defer></script>
-    <script src="/js/search.js?1795977404" defer></script>
+    <link href="/images/logo.png?1796057657" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1796057657" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796057657" defer></script>
+    <script src="/js/search-lunr.js?1796057657" defer></script>
+    <script src="/js/search.js?1796057657" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1795977404";
+      window.relearn.index_js_url="/searchindex.en.js?1796057657";
     </script>
-    <script src="/js/lunr/lunr.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1795977404" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796057657" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796057657" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796057657" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1796057657" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1795977404" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1795977404" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1795977404" rel="stylesheet">
-    <link href="/css/theme.css?1795977404" rel="stylesheet">
-    <link href="/css/format-html.css?1795977404" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1796057657" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796057657" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796057657" rel="stylesheet">
+    <link href="/css/theme.css?1796057657" rel="stylesheet">
+    <link href="/css/format-html.css?1796057657" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -117,7 +117,9 @@
   <ul>
     <li><a href="#outil-de-navigation-explorateur-python">Outil de navigation: explorateur Python</a></li>
     <li><a href="#ouverture-du-fichier-csv">Ouverture du fichier csv</a></li>
+    <li><a href="#premier-tracé-avec-matplotlib">Premier tracé avec <em>matplotlib</em></a></li>
     <li><a href="#lissage-de-la-courbe">Lissage de la courbe</a></li>
+    <li><a href="#aide-pour-la-fonction-de-lissage">Aide pour la fonction de lissage</a></li>
   </ul>
 </nav>
                 </div>
@@ -166,6 +168,9 @@
     
         <img src="../images/demo.GIF"
         
+            width="400"
+            
+        
          />
     
     
@@ -191,6 +196,7 @@
 </ul>
 <p>Ouvrir et executer le fichier avec un IDE python quelconque. Pour le tracé de graphiques, il est recommandé d&rsquo;utiliser <em>IDLE (Python GUI)</em> de la distribution Winpython.</p>
 <h2 id="ouverture-du-fichier-csv">Ouverture du fichier csv<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Voici un exemple de fichier de données: <a href="/scripts/astro/TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv">TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv</a></p>
 <p>Pour chacun des fichiers de données, ouvrir une nouvelle cellule du notebook et adapter le script suivant:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">csv</span>
 </span></span><span class="line"><span class="cl"><span class="n">table</span> <span class="o">=</span> <span class="p">[]</span>
@@ -213,12 +219,58 @@
 </span></span></span><span class="line"><span class="cl"><span class="s2"> [478.87701, 0.999509, 0.00222, 1.015, 218.0],
 </span></span></span><span class="line"><span class="cl"><span class="s2"> [478.87718, 1.003059, 0.002213, 1.015, 219.0]]
 </span></span></span><span class="line"><span class="cl"><span class="s2">&#34;&#34;&#34;</span></span></span></code></pre></div>
+<h2 id="premier-tracé-avec-matplotlib">Premier tracé avec <em>matplotlib</em><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Les données utiles occupent les colonnes 0 (BJD) et 1 (FLUX) de la table.</p>
+<p>Placer maintenant les valeurs:</p>
+<ul>
+<li>colonne &lsquo;BJD&rsquo; -&gt; <code>x</code></li>
+<li>colonne &lsquo;FLUX&rsquo; -&gt; <code>y</code></li>
+</ul>
+<p>Puis tracer le graphique:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">matplotlib.widgets</span> <span class="kn">import</span> <span class="n">Cursor</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># placer les valeurs de la colonne 0 dans x</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># placer les valeurs de la colonne 1 dans y</span>
+</span></span><span class="line"><span class="cl">    
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">color</span><span class="o">=</span><span class="s1">&#39;silver&#39;</span><span class="p">,</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;.&#39;</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="s1">&#39;luminosité&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span><span class="n">which</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;best&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;luminosité transit&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span><span class="n">which</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;best&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">cursor</span> <span class="o">=</span> <span class="n">Cursor</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">useblit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></span></span></code></pre></div>
+<p>On obtient un graphique en nuage de points très bruité:</p>
+
+<figure >
+    
+        <img src="../images/transit_0.png"
+        
+            width="400"
+            
+        
+         />
+    
+    
+</figure>
+
 <h2 id="lissage-de-la-courbe">Lissage de la courbe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<p>Les données utiles occupent les colonnes 0 (BJD) et 1 (FLUX) de la table. Les valeurs de FLUX (nuage de points en gris) étant très <em>bruitées</em>, il conviendra de réaliser un lissage des points (<strong>courbe rouge</strong>):</p>
+<p>Les valeurs de FLUX (nuage de points en gris) étant très <em>bruitées</em>, il conviendra de réaliser un lissage des points (<strong>courbe rouge</strong>):</p>
 
 <figure >
     
         <img src="../images/fit1.png"
+        
+            width="400"
+            
         
          />
     
@@ -227,7 +279,7 @@
 
 <p>Le programme suivant réalise une moyenne glissante (<strong>courbe rouge</strong>): pour chaque indice i, on fait une moyenne du FLUX sur une fenêtre de 100 points, centrés sur l&rsquo;indice i. <code>y[i-50:i+50]</code></p>
 <blockquote>
-<p>Compléter la fonction <a href="/docs/NSI/structure/page11/">lissage</a>, ainsi que le script aux points (1), (2), (3):</p>
+<p>Compléter la fonction <a href="../../structure/page11/">lissage</a>, ainsi que le script aux points (1), (2), (3):</p>
 </blockquote>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
 </span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">matplotlib.widgets</span> <span class="kn">import</span> <span class="n">Cursor</span>
@@ -244,13 +296,8 @@
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">lissage</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">largeur</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="n">signal_filtre</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">largeur</span><span class="o">//</span><span class="mi">2</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="o">-</span><span class="n">largeur</span><span class="o">//</span><span class="mi">2</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="n">signal</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="o">...</span><span class="p">:</span><span class="o">...</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl">        <span class="c1"># on fait un slice</span>
-</span></span><span class="line"><span class="cl">        <span class="c1"># signal est le petit tableau de dimension egale à largeur</span>
-</span></span><span class="line"><span class="cl">        <span class="c1"># dont on fait la moyenne glissante</span>
-</span></span><span class="line"><span class="cl">        <span class="c1"># puis on place cette valeur moyenne dans signal_filtre, au rang i</span>
-</span></span><span class="line"><span class="cl">        <span class="n">signal_filtre</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">moyenne</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># à completer</span>
+</span></span><span class="line"><span class="cl">    
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">signal_filtre</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># colonne 0 de la table = BJD</span>
@@ -333,6 +380,9 @@ plt.show()
     
         <img src="../images/fit3.png"
         
+            width="400"
+            
+        
         alt="option 1: le transit démarre au point A et termine au point B" />
     
     
@@ -352,6 +402,9 @@ plt.show()
 <figure >
     
         <img src="../images/fit4.png"
+        
+            width="400"
+            
         
         alt="option 2: le transit démarre au milieu du segment n°2 et termine au milieu du segment n°4" />
     
@@ -461,6 +514,18 @@ cursor = Cursor(axes, useblit=True, color='red', linewidth=2)
 plt.show()
 ```
 -->
+<h2 id="aide-pour-la-fonction-de-lissage">Aide pour la fonction de lissage<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">lissage</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="n">largeur</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">signal_filtre</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># boucle for: debut + largeur//2 -&gt; fin - largeur//2</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">...</span><span class="p">,</span><span class="o">...</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">signal</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="o">...</span><span class="p">:</span><span class="o">...</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># on fait un slice</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># signal est le petit tableau de dimension egale à largeur</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># dont on fait la moyenne glissante</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># puis on place cette valeur moyenne dans signal_filtre, au rang i</span>
+</span></span><span class="line"><span class="cl">        <span class="n">signal_filtre</span><span class="p">[</span><span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="n">moyenne</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">signal_filtre</span></span></span></code></pre></div>
 <h1 id="suite">Suite<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <ul>
 <li>Lien vers l&rsquo;<a href="../page10/">etape 2</a>: Notebook python utilisé comme calculatrice.</li>
@@ -828,9 +893,9 @@ plt.show()
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1795977404"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1795977404" defer></script>
-    <script src="/js/theme.js?1795977404" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796057657"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796057657" defer></script>
+    <script src="/js/theme.js?1796057657" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

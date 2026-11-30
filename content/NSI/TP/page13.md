@@ -10,7 +10,7 @@ On souhaite créer un outil de navigation qui permettra de se deplacer dans l'ar
 
 *Exemple*:
 
-{{< img src="../images/demo.GIF" >}}
+{{< img src="../images/demo.GIF" width="400" >}}
 
 On pourra au choix:
 
@@ -34,6 +34,8 @@ On utilisera principalement:
 Ouvrir et executer le fichier avec un IDE python quelconque. Pour le tracé de graphiques, il est recommandé d'utiliser *IDLE (Python GUI)* de la distribution Winpython.
 
 ## Ouverture du fichier csv
+Voici un exemple de fichier de données: [TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv](/scripts/astro/TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv)
+
 Pour chacun des fichiers de données, ouvrir une nouvelle cellule du notebook et adapter le script suivant:
 
 ```python
@@ -60,14 +62,52 @@ table[:3]
 """
 ```
 
-## Lissage de la courbe
-Les données utiles occupent les colonnes 0 (BJD) et 1 (FLUX) de la table. Les valeurs de FLUX (nuage de points en gris) étant très *bruitées*, il conviendra de réaliser un lissage des points (**courbe rouge**):
+## Premier tracé avec *matplotlib*
+Les données utiles occupent les colonnes 0 (BJD) et 1 (FLUX) de la table. 
 
-{{< img src="../images/fit1.png" >}}
+Placer maintenant les valeurs:
+
+* colonne 'BJD' -> `x`
+* colonne 'FLUX' -> `y`
+
+Puis tracer le graphique:
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib.widgets import Cursor
+
+x = []
+y = []
+# placer les valeurs de la colonne 0 dans x
+# placer les valeurs de la colonne 1 dans y
+    
+plt.clf()
+axes = plt.gca()
+plt.scatter(x,y,color='silver',marker='.',label='luminosité')
+plt.grid(True,which='both')
+plt.legend(loc='best')
+plt.title('luminosité transit')
+
+
+plt.grid(True,which='both')
+plt.legend(loc='best')
+cursor = Cursor(axes, useblit=True, color='red', linewidth=2)
+
+plt.show()
+```
+
+On obtient un graphique en nuage de points très bruité:
+
+{{< img src="../images/transit_0.png" width="400" >}}
+
+## Lissage de la courbe
+Les valeurs de FLUX (nuage de points en gris) étant très *bruitées*, il conviendra de réaliser un lissage des points (**courbe rouge**):
+
+{{< img src="../images/fit1.png" width="400" >}}
 
 Le programme suivant réalise une moyenne glissante (**courbe rouge**): pour chaque indice i, on fait une moyenne du FLUX sur une fenêtre de 100 points, centrés sur l'indice i. `y[i-50:i+50]`
 
-> Compléter la fonction [lissage](/docs/NSI/structure/page11/), ainsi que le script aux points (1), (2), (3):
+> Compléter la fonction [lissage](../../structure/page11/), ainsi que le script aux points (1), (2), (3):
 
 ```python
 import matplotlib.pyplot as plt
@@ -85,13 +125,8 @@ def moyenne(signal):
 
 def lissage(L,largeur):
     signal_filtre = L.copy()
-    for i in range(largeur//2,len(L)-largeur//2):
-        signal = L[...:...]
-        # on fait un slice
-        # signal est le petit tableau de dimension egale à largeur
-        # dont on fait la moyenne glissante
-        # puis on place cette valeur moyenne dans signal_filtre, au rang i
-        signal_filtre[i] = moyenne(...)
+    # à completer
+    
     return signal_filtre
 
 x = [] # colonne 0 de la table = BJD
@@ -173,9 +208,9 @@ plt.show()
 
 On peut alors utiliser les fonctions de la fenêtre graphique pour relever les coordonnées *à la main* des intersections des courbes:
 
-{{< img src="../images/fit3.png" caption="option 1: le transit démarre au point A et termine au point B" >}}
+{{< img src="../images/fit3.png" width="400" caption="option 1: le transit démarre au point A et termine au point B" >}}
 
-{{< img src="../images/fit4.png" caption="option 2: le transit démarre au milieu du segment n°2 et termine au milieu du segment n°4" >}}
+{{< img src="../images/fit4.png" width="400" caption="option 2: le transit démarre au milieu du segment n°2 et termine au milieu du segment n°4" >}}
 
 Avec l'*option 2*:
 
@@ -246,6 +281,22 @@ cursor = Cursor(axes, useblit=True, color='red', linewidth=2)
 plt.show()
 ```
 -->
+
+## Aide pour la fonction de lissage
+
+```python
+def lissage(L,largeur):
+    signal_filtre = L.copy()
+    # boucle for: debut + largeur//2 -> fin - largeur//2
+    for i in range(...,...):
+        signal = L[...:...]
+        # on fait un slice
+        # signal est le petit tableau de dimension egale à largeur
+        # dont on fait la moyenne glissante
+        # puis on place cette valeur moyenne dans signal_filtre, au rang i
+        signal_filtre[...] = moyenne(...)
+    return signal_filtre
+```
 
 # Suite
 * Lien vers l'[etape 2](../page10/): Notebook python utilisé comme calculatrice.
