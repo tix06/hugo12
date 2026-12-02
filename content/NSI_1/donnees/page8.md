@@ -1,5 +1,6 @@
 ---
 Title: codage d'une image
+titleHidden: true
 description: tableau de pixels, tableaux python, parcours, filtre et transformation d'une image numerique
 weight: 9
 ---
@@ -7,7 +8,7 @@ weight: 9
 # Coder une image
 ## Une image: un tableau de pixels
 
-{{< img src="../images/grille_a.png" alt="image pixelisée monochrome" caption="image pixelisée monochrome" >}}
+{{< img src="../images/grille_a.png" width="400" alt="image pixelisée monochrome" caption="image pixelisée monochrome" >}}
 
 > Comment représenter l'image de ce symbole de manière numérique? Compléter la grille de droite avec les valeurs 0 ou 1.
 
@@ -36,7 +37,7 @@ faire 6 fois:
   peindre en bleu
 ```
 
-{{< img src="../images/algo2.png" caption="tableau de pixels. boucles imbriquées" >}}
+{{< img src="../images/algo2.png" width="400" caption="tableau de pixels. boucles imbriquées" >}}
 
 ```
 faire 12 fois:
@@ -46,7 +47,7 @@ faire 12 fois:
 ```
 
 
-{{< img src="../images/algo3.png" caption="tableau de pixels. utiliser un variant de boucle" >}}
+{{< img src="../images/algo3.png" width="400" caption="tableau de pixels. utiliser un variant de boucle" >}}
 
 ```
 pour i variant de 0 à 11:
@@ -75,7 +76,7 @@ Grâce aux métadonnées du fichier, les informations de format (P1, P2, ...) et
 
 Chaque information va coder la couleur d'un pixel (un petit carré de couleur uniforme). Une fois agrandie, l'affichage ne pourra pas proposer plus d'informations que celles contenues dans le fichier source. C'est pour cette raison que l'image apparait parfois *pixelisée*.
 
-{{< img src="../images/zlatan.jpg" alt="image pixelisée couleur" caption="image pixelisée couleur" >}}
+{{< img src="../images/zlatan.jpg" width="400" alt="image pixelisée couleur" caption="image pixelisée couleur" >}}
 
 **Le poids de cette image** : pour 100 pixels sur 100 pixels (10 000 px)
 $$nombre\quad pixels \times 3 octets = 10000\times 3 = 30000 octets $$
@@ -134,7 +135,7 @@ pix = [
 
 *Saurez-vous deviner le codage des couleurs sur cette image?*
 
-{{< img src="../images/bmp2.png" caption="certains logiciels de design proposent de faire des essais de coloration. Ici, données en hex" >}}
+{{< img src="../images/bmp2.png" width="400" caption="certains logiciels de design proposent de faire des essais de coloration. Ici, données en hex" >}}
 
 # Caractéristiques des images
 ## Luminosité d'une image
@@ -170,7 +171,7 @@ Le **contraste** mesure la différence de luminosité entre les tons clairs et l
 
 *Exemple :*
 
-{{< img src="../images/dessinGrisclair.png" alt="image et contrastes" caption="images faible contraste" >}}
+{{< img src="../images/dessinGrisclair.png" width="400" alt="image et contrastes" caption="images faible contraste" >}}
 
 Soient les fonctions `recherche_du_max` et `recherche_du_min` qui retournent la valeur du max ou du min dans une liste python simple.
 
@@ -234,7 +235,7 @@ $$R = \tfrac{D}{L}\times 2,54 = \tfrac{800}{15}\times 2,54 = 135 ppp$$
 
 **Agrandissement et perte de qualité**: lorsque le nombre de points codés dans l'image est inférieur au nombre de pixels de l'écran, il n'y a pas assez de points. L'agrandissement va déteriorer l'image, car un même point va être placé sur plusieurs pixels côte à côte. C'est ce que l'on appelle la pixelisation de l'image.
 
-{{< img src="../images/bmp1.png" caption="agrandissement jusqu'à pixelisation" >}}
+{{< img src="../images/bmp1.png" width="400" caption="agrandissement jusqu'à pixelisation" >}}
 
 *La selection d'une partie des points de l'image montre qu'il n'y a plus assez de points avec le zoom x12. On peut afficher une image à partir de cet agrandisement, mais il y a pixelisation.* (voir la partie sur la transformation d'une image)
 
@@ -270,13 +271,13 @@ La **compression** d'une image c’est la réduction de la quantité d’informa
 
 *Rappelez vous que le fichier image est constitué de caractères (base 64). C'est donc les occurences de ces caractères dans le fichier qui permet la compression avec l'agorithme Deflate.*
 
-{{< img src="../images/compression.png" caption="exemple de code de Huffman pour la compression d'un texte" >}}
+{{< img src="../images/compression.png" width="400" caption="exemple de code de Huffman pour la compression d'un texte" >}}
 
 *voir explication sur [la page de hmalherbe.fr](https://hmalherbe.fr/thalesm/gestclasse/documents/Terminale_NSI/2020-2021/Evaluations/Term_NSI_Bac_Blanc_Fevrier_2021.pdf)*
 
 Le **format jpg** est un format compressé avec pertes. L'idée est de supprimer la différence de valeur des couleurs pour des pixels contigûs, aux couleurs proches.
 
-{{< img src="../images/compressionjpg.png" caption="La compression réduit la taille du fichier, mais dégrade la qualité de l’image." >}}
+{{< img src="../images/compressionjpg.png" width="400" caption="La compression réduit la taille du fichier, mais dégrade la qualité de l’image." >}}
 
 *image issue du site [adobe.com](https://helpx.adobe.com/fr/lightroom-classic/lightroom-key-concepts/compression.html)*
 
@@ -294,7 +295,7 @@ M_cible = [[0] * len(M_source[0]) for i in range(M_source)]
 
 On parcourt ensuite chaque valeur de pixel de l'image source, on effectue un traitement sur ces valeurs, et on place chacune dans la matrice de l'image cible.
 
-{{< img src="../images/image_cible.png" caption="image issue du site de frederic-junier.gitlab.io" >}}
+{{< img src="../images/image_cible.png" width="400" caption="image issue du site de frederic-junier.gitlab.io" >}}
 
 Puis on construit l'image cible à partir de sa matrice.
 
@@ -303,16 +304,16 @@ Certains logiciels permettent de reduire ou agrandir la taille d'une image (resi
 
 La **reduction** consiste à choisir certains points de l'image d'origine pour les placer dans celle reduite.
 
-{{< img src="../images/transfo3.png" >}}
+{{< img src="../images/transfo3.png" width="400" >}}
 
 Un **agrandissement** simple peut se faire en reportant la valeur d'un point sur un carré de points de l'image agrandie:
 
-{{< img src="../images/transfo4.png" >}}
+{{< img src="../images/transfo4.png" width="400" >}}
 
 L'agrandissement peut aussi se faire en faisant une **interpolation** des valeurs des points (on invente les couleurs manquantes par un calcul de moyenne)
 
 
-{{< img src="../images/transfo2.png" >}}
+{{< img src="../images/transfo2.png" width="400" >}}
 
 *Interpoler: introduire dans une série de valeurs, de nouvelles valeurs intermédiaires.*
 
@@ -442,7 +443,7 @@ for i in range(n):
 3. Ré-ecrire ce même script, en utilisant la compréhension de liste.
 
 ## Créer une image à partir d'instructions
-{{< img src="../images/suisse.png" caption="drapeau suisse" >}}
+{{< img src="../images/suisse.png" width="400" caption="drapeau suisse" >}}
 
 1. Ecrire le script qui permet de construire la matrice de ce drapeau suisse, en noir et blanc. La dimension sera de `700*500` pixels
 2. Ecrire le script qui construit la matrice du drapeau, mais cette fois, avec la couleur de fond rouge. Chaque élément de la matrice sera un tuple (R,V,B)
@@ -463,7 +464,7 @@ On considère une image source de largeur L et de hauteur H et un entier $k > 0$
 
 Un *agrandissement* de coefficient `k` de l’image source est une image cible de dimensions $(k\times L,k \times H)$ dont le pixel de coordonnées $(x, y)$ prend la valeur du pixel en $(x//k, y//k)$ dans l’image source.
 
-{{< img src="../images/agrandissement.png" caption="image issue du site de frederic-junier.gitlab.io" >}}
+{{< img src="../images/agrandissement.png" width="600" caption="image issue du site de frederic-junier.gitlab.io" >}}
 
 1. On considère l'image `3*3` de matrice `M = [[1,0,1],[0,1,0],[1,1,1]]`. Quelle sera la dimension de l'image cible si le coefficient `k` est égal à 2?
 2. Représenter la matrice `M_cible` avec ses valeurs calculées à partir de celles de `M`
