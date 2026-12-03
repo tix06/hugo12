@@ -4,10 +4,14 @@ description: format matriciel, module PIL, drapeaux pays
 weight: 13
 ---
 
-* creation d'images numeriques version 1: [Lien](../img_num1)
-* creation d'images numeriques version 2: [Lien](../img_num11)
-* traitement d'une image: detourage, filtre, incrustation: [Lien](../img_num2)
-* tuto pour detourer une image avec Gimp: [Lien](/competences_num/images_num/page1)
+* Cours sur les matrices et images numeriques: [Lien](/NSI_1/donnees/page8)
+
+*travaux pratiques:*
+
+* creation d'images numeriques version 1: [Lien](/nsi_1/ihm/img_num1/)
+* creation d'images numeriques version 2: [Lien](/nsi_1/ihm/img_num11)
+* traitement d'une image: detourage, filtre, incrustation: [Lien](/nsi_1/ihm/img_num2)
+* tuto pour detourer une image avec Gimp: [Lien](/docs/images_num/page1/)
 
 # Créer des images numeriques - Partie 1
 Les images numériques matricielles sont des tableaux de pixels. On peut concevoir images de *synthèse* à partir d'instructions en python (ou autre langage). Des librairies comme `PIL` permettent de manipuler les pixels comme les données d'une table.
@@ -79,8 +83,9 @@ hauteur=420
 f=open('red_square.ppm','w') 
 
 ############ entête du fichier ##################
-f.write('P3'+'\n') # P1 était le code pour un pbm format ascii
-			  # P3 correspond au ppm format ascii
+f.write('P3'+'\n') 
+# P1 était le code pour un pbm format ascii
+# P3 correspond au ppm format ascii
 f.write(str(largeur)+' '+str(hauteur)+'\n')
 # valeur max pour l'intensité des couleurs :
 f.write('255'+'\n')
@@ -99,7 +104,7 @@ def rectangle(couleur,h,l) :
 	>>> rectangle('0 0 0',largeur,hauteur)
 	"""
 	for i in range(h*l) :
-			f.write(couleur+'\n')
+        f.write(couleur+'\n')
 ```
 
 * Puis appel de la fonction et fermeture du fichier:
@@ -125,8 +130,7 @@ hauteur=420
 f=open('red_square.ppm','w') 
 
 ############ entête du fichier ##################
-f.write('P3'+'\n') # P1 était le code pour un pbm format ascii
-			  # P3 correspond au ppm format ascii
+f.write('P3'+'\n')
 f.write(str(largeur)+' '+str(hauteur)+'\n')
 # valeur max pour l'intensité des couleurs :
 f.write('255'+'\n')
@@ -141,7 +145,7 @@ def rectangle(couleur,h,l) :
 	>>> rectangle('0 0 0',largeur,hauteur)
 	"""
 	for i in range(h*l) :
-			f.write(couleur+'\n')
+        f.write(couleur+'\n')
 ######## appel fonction ############################			
 rectangle('255 0 0',largeur,hauteur)
 ########### fermeture fichier ######################
@@ -168,69 +172,13 @@ Attention à bien modifier le nom du fichier généré. Le nommer par exemple `d
 
 {{< img src="../images/img3.png" link="../images/img3.png" caption="drapeau belge. Utiliser une boucle bornée pour créer le drapeau ligne par ligne." >}}
 
-## motifs périodiques
-> * pour chaque nouveau défi, vous allez créer un NOUVEAU fichier python.
-> * Donner un nom explicite au fichier, par exemple `pixart1.py` pour le premier défi, `pixart2.py` pour le 2e...
-
-Dans chaque nouveau fichier, vous allez écrire le script qui va créer les images suivantes, à partir des matrices de valeurs binaires, `mat`. Dans cette matrice, vous placerez les valeurs en liste (une liste par ligne), et placerez ces lignes dans la matrice `mat`. Une valeur 0 pourra coder par exemple le bleu, et la valeur 1 le rouge (l'image ne contient que 2 couleurs).
-
-* pixart1.ppm
-
-{{< img src="../images/pixart1.png" >}}
-
-```python
-from PIL import Image
-largeur=12
-hauteur=12
-
-f=open('pixart1.ppm','w') 
-
-############ entête du fichier ##################
-f.write('P3'+'\n') 
-f.write(str(largeur)+' '+str(hauteur)+'\n')
-# valeur max pour l'intensité des couleurs :
-f.write('255'+'\n')
-############### creation matrice ################
-mat = []
-for i in range(hauteur):
-    ligne = []
-    for j in range(largeur):
-        ligne.append(0)
-        ligne.append(...
-    mat.append(...
-#########  declaration de la fonction ############
-def creation_image(M,h,l) :
-    """ 
-    @variable couleur: str
-    couleur est un triplet d'entiers, code RGB
-    @example: dessiner un pixel entierement noir
-    >>> couleur = '0 0 0'
-    """
-    for i in range(h) :
-        for j in range(l):
-            if M[i][j] == 1:
-                couleur = '255 0 0'
-            else:
-                couleur = '0 0 255'
-            f.write(couleur+'\n')
-######## appel fonction ############################	
-creation_image(mat,largeur,hauteur)		
-########### fermeture fichier ######################
-f.close()
-```
-
-* pixart2.ppm
-
-{{< img src="../images/pixart2.png" >}}
-
-Pour chacune de ces images, vous complèterez le script de la [fiche de cours](/pdf/NSI_1/python_grille.pdf).
 
 # Lecture puis traitement des pixels de l'image - Partie 2
 ## Lire les pixels de l'image
 Dans cette activité, nous allons utiliser la fonction de lecture des couleurs des pixels d'une image. Puis transformer cette image par effet mirroir. Les chatons devront regarder à DROITE après transformation.
 
 
-{{< img src="../images/chats.bmp" link="../images/chats.bmp" caption="Image de chatons à télécharger" >}}
+{{< img src="../images/chats.bmp" link="../images/chats.bmp" caption="Image de chatons à télécharger: clic droit et sauvegarder sous..." >}}
 
 
 La fonction getpixel du module PIL.Image. Cette fonction prend en paramètres les coordonnées du pixel à lire, sous forme d'un tuple `(x,y)`. *Exemple:*
@@ -240,7 +188,7 @@ La fonction getpixel du module PIL.Image. Cette fonction prend en paramètres le
 # retourne un tuple constitué des couleurs (R, V, B) du pixel de coordonnée (x,y)
 ```
 
-Voici le programme minimal pour ouvrir l'image et déterminer ses dimensions:
+Voici le programme minimal pour **ouvrir** l'image et déterminer ses dimensions:
 
 ```python
 from PIL import Image
@@ -250,7 +198,7 @@ imageSource=Image.open("chats.bmp")
 largeur,hauteur=imageSource.size
 ```
 
-Pour lire les couleurs de TOUS les pixels, et appliquer une transformation, on va placer les valeurs dans une *matrice*, dans un certain ordre:
+Pour lire les couleurs de TOUS les pixels, et appliquer une transformation, on va placer les valeurs dans une **matrice**, dans un certain ordre:
 
 ```python
 mat = [[0]*largeur for i in range(hauteur)]
@@ -259,10 +207,10 @@ for i in range(hauteur):
         p = imageSource.getpixel((j,i))
         # j correspond à x 
         # et i <=> y
-        mat[i][j]=p
+        mat[i][j]=p # repère (1)
 ```
 
-Puis placer les valeurs de la matrice dans un fichier `.ppm`, comme vu dans les activités précédentes:
+Puis **placer les valeurs** de la matrice dans un **fichier** `.ppm`, comme vu dans les activités précédentes:
 
 ```python
 ####### ecriture du fichier pour la nouvelle image
@@ -293,7 +241,7 @@ creation_image(mat)
 f.close()
 ```
 
-> Comment doit-on placer les pixels dans la matrice pour que les chats regardent de l’autre côté ? Modifier le programme ci-dessus afin d'obtenir cette nouvelle image, avec des petits chats qui regardent à DROITE.
+> Comment doit-on placer les pixels dans la matrice pour que les chats regardent de l’autre côté ? Modifier le programme ci-dessus afin d'obtenir cette nouvelle image, avec des petits chats qui regardent à DROITE: **repère (1)**
 
 ## Pix-Art
 Avec l'image d'origine suivante:
@@ -302,7 +250,7 @@ Avec l'image d'origine suivante:
 
 > Apporter les modifications necessaires pour filtrer les couleurs par zone, de manière selective. On pourra obtenir une nouvelle oeuvre inspirée de l'image suivante:
 
-{{< img src="../images/img4.jpg" caption="Marylin Monroe type Pop-art" >}}
+{{< img src="../images/img4.jpg" link="../images/img4.jpg" caption="Marylin Monroe type Pop-art" >}}
 
 *Aide:* La condition suivante permet de selectionner les pixels de la partie gauche de l'image, **et** qui ont une composante Rouge supérieure à 100:
 
@@ -327,7 +275,6 @@ for i in range(hauteur):
 
 {{< img src="../images/marylin_ITA.png" caption="Extrait de l'oeuvre de Andy Warhol (1967). Marilyn." >}}
 
-Ce TP est une variante de celui proposé à l'adresse [suivante](../img_num11).
 
-# Projet - construire une image à partir de calques
+## Projet - construire une image à partir de calques
 voir l'énoncé [ici](../img_num2)

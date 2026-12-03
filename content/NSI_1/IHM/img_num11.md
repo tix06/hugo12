@@ -1,15 +1,19 @@
 ---
-Title: TP images num version d'origine
+Title: TP images num v2
 description: TP img numeriques version d'origine
 hidden: true
 weight: 14
 ---
 
-* creation d'images numeriques version 1: [Lien](../img_num1)
-* creation d'images numeriques version 2: [Lien](../img_num11)
-* traitement d'une image: detourage, filtre, incrustation: [Lien](../img_num2)
-* tuto pour detourer une image avec Gimp: [Lien](/competences_num/images_num/page1)
+* Cours sur les matrices et images numeriques: [Lien](/NSI_1/donnees/page8)
 
+*travaux pratiques:*
+
+
+* creation d'images numeriques version 1: [Lien](/nsi_1/ihm/img_num1/)
+* creation d'images numeriques version 2: [Lien](/nsi_1/ihm/img_num11)
+* traitement d'une image: detourage, filtre, incrustation: [Lien](/nsi_1/ihm/img_num2)
+* tuto pour detourer une image avec Gimp: [Lien](/docs/images_num/page1/)
 
 # Traitement d'images numeriques en langage python
 *Ce TP est une variante de celui proposé à l'adresse [suivante](../img_num1). Dans cette version, on n'utilisera pas de matrice pour placer les informations de couleur de l'image, ce qui rend le traitement plus direct, mais moins en lien avec le programme de 1ere NSI.*
@@ -91,3 +95,61 @@ Avec l'image d'origine suivante:
 if (x<largeur//2 & p[0] > 100) :
 	# traitement sur p
 ```
+
+# motifs périodiques
+> * pour chaque nouveau défi, vous allez créer un NOUVEAU fichier python.
+> * Donner un nom explicite au fichier, par exemple `pixart1.py` pour le premier défi, `pixart2.py` pour le 2e...
+
+Dans chaque nouveau fichier, vous allez écrire le script qui va créer les images suivantes, à partir des matrices de valeurs binaires, `mat`. Dans cette matrice, vous placerez les valeurs en liste (une liste par ligne), et placerez ces lignes dans la matrice `mat`. Une valeur 0 pourra coder par exemple le bleu, et la valeur 1 le rouge (l'image ne contient que 2 couleurs).
+
+* pixart1.ppm
+
+{{< img src="../images/pixart1.png" >}}
+
+```python
+from PIL import Image
+largeur=12
+hauteur=12
+
+f=open('pixart1.ppm','w') 
+
+############ entête du fichier ##################
+f.write('P3'+'\n') 
+f.write(str(largeur)+' '+str(hauteur)+'\n')
+# valeur max pour l'intensité des couleurs :
+f.write('255'+'\n')
+############### creation matrice ################
+mat = []
+for i in range(hauteur):
+    ligne = []
+    for j in range(largeur):
+        ligne.append(0)
+        ligne.append(...
+    mat.append(...
+#########  declaration de la fonction ############
+def creation_image(M,h,l) :
+    """ 
+    @variable couleur: str
+    couleur est un triplet d'entiers, code RGB
+    @example: dessiner un pixel entierement noir
+    >>> couleur = '0 0 0'
+    """
+    for i in range(h) :
+        for j in range(l):
+            if M[i][j] == 1:
+                couleur = '255 0 0'
+            else:
+                couleur = '0 0 255'
+            f.write(couleur+'\n')
+######## appel fonction ############################    
+creation_image(mat,largeur,hauteur)     
+########### fermeture fichier ######################
+f.close()
+```
+
+* pixart2.ppm
+
+{{< img src="../images/pixart2.png" >}}
+
+Pour chacune de ces images, vous complèterez le script de la [fiche de cours](/pdf/NSI_1/python_grille.pdf).
+

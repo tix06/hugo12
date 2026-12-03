@@ -19,7 +19,7 @@ weight: 36
 
 *Et plusieurs notebooks:*
 
-* Piles, Files, exercices issus de la banque de sujets d'EP: [Lien capytale.fr](https://capytale2.ac-paris.fr/web/c/0a47-1458602)
+* Piles, Files, exercices issus de la banque de sujets d'EP: [Lien capytale.fr](https://capytale2.ac-paris.fr/web/c/2e71-13355513/atr)
 * Listes chainées sur [capytale2.ac-paris.fr](https://capytale2.ac-paris.fr/web/c/e3b8-4712390)
 
 # Structures de données: rappels
@@ -63,7 +63,7 @@ Le problème est que celle-ci ne s'effectue pas en temps constant.
 La *bibliothèque standard* possède toutefois un module nommé `collections`  qui contient quelques structures de données supplémentaires, dont le type `deque`, qui est une implémentation de file:
 
 ```python
-from collection import deque
+from collections import deque
 f = deque()
 f.append("Premier")
 f.append("Deuxieme")
@@ -76,9 +76,141 @@ while f:
 affiche:
 
 ```
+Premier
 Deuxieme
 Troisieme
 ```
+
+
+## Application : ordonnancement des processus et chronogramme
+### Le problème
+Un processeur n'exécute qu'**un seul processus à la fois**. Les processus prêts à s'exécuter attendent dans une **file**, appelée *file des processus prêts*. L'*ordonnanceur* du système d'exploitation choisit à chaque fois le processus en tête de cette file.
+
+Avec la politique du **tourniquet** (*round-robin*), chaque processus s'exécute pendant au plus une durée fixée, le **quantum**. S'il n'a pas terminé, il est interrompu et **remis en queue de file**.
+
+Un **chronogramme** représente, au cours du temps, quel processus occupe le processeur.
+
+### Les données
+On prend 4 processus, et un quantum de **2** unités de temps :
+
+| processus | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|
+| date d'arrivée | 0 | 1 | 2 | 10 |
+| durée | 3 | 4 | 2 | 1 |
+
+> **Notation :** `P2(4)` désigne le processus P2 auquel il reste 4 unités de temps de calcul. La file est écrite avec sa **tête à gauche**.
+
+### Méthode : un cycle de l'ordonnanceur
+À chaque cycle, on applique toujours les mêmes étapes :
+
+1. **Défiler** le processus en tête de la file des prêts : c'est le processus *élu*.
+2. Il s'exécute pendant `d = min(quantum, durée restante)`. On reporte la tranche `debut → fin` sur le chronogramme.
+3. **Enfiler** les processus arrivés pendant cette tranche (date d'arrivée inférieure ou égale à la date de fin de la tranche).
+4. S'il reste du travail au processus élu, l'**enfiler** à nouveau, avec sa durée restante. Il passe donc **après** les nouveaux arrivés.
+
+Si la file des prêts est vide alors que des processus doivent encore arriver, le processeur est **inactif** jusqu'à la prochaine arrivée.
+
+### Construction pas à pas
+**Date 0 :** seul P1 est arrivé.
+
+File des prêts : `P1(3)`
+
+**Cycle 1 :** P1 est élu et s'exécute de **0 à 2**. Il lui reste 1.
+Pendant ce temps, P2 (arrivé à 1) et P3 (arrivé à 2) entrent dans la file, **puis** P1 est remis en queue.
+
+File des prêts : `P2(4) P3(2) P1(1)`
+
+| temps | 0 | 1 |
+|---|---|---|
+| processeur | P1 | P1 |
+
+**Cycle 2 :** P2 est élu et s'exécute de **2 à 4**. Il lui reste 2, il est remis en queue.
+
+File des prêts : `P3(2) P1(1) P2(2)`
+
+| temps | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| processeur | P1 | P1 | P2 | P2 |
+
+**Cycle 3 :** P3 est élu et s'exécute de **4 à 6**. Il a terminé : il quitte le système.
+
+File des prêts : `P1(1) P2(2)`
+
+**Cycle 4 :** P1 est élu. Il ne lui reste que 1 : il s'exécute de **6 à 7** et termine.
+
+File des prêts : `P2(2)`
+
+**Cycle 5 :** P2 est élu, s'exécute de **7 à 9** et termine.
+
+File des prêts : vide
+
+| temps | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| processeur | P1 | P1 | P2 | P2 | P3 | P3 | P1 | P2 | P2 |
+
+**Date 9 :** la file des prêts est vide, mais P4 n'arrive qu'à 10. Le processeur est **inactif** de 9 à 10.
+
+**Date 10 :** P4 arrive. File des prêts : `P4(1)`
+
+**Cycle 6 :** P4 est élu, s'exécute de **10 à 11** et termine. Plus aucun processus : la simulation est finie.
+
+### Récapitulatif : évolution de la file des prêts
+
+| cycle | élu | tranche | reste | file des prêts après le cycle |
+|---|---|---|---|---|
+| (départ) | | | | `P1(3)` |
+| 1 | P1 | 0 → 2 | 1 | `P2(4) P3(2) P1(1)` |
+| 2 | P2 | 2 → 4 | 2 | `P3(2) P1(1) P2(2)` |
+| 3 | P3 | 4 → 6 | 0 | `P1(1) P2(2)` |
+| 4 | P1 | 6 → 7 | 0 | `P2(2)` |
+| 5 | P2 | 7 → 9 | 0 | vide |
+| (inactif) | | 9 → 10 | | `P4(1)` |
+| 6 | P4 | 10 → 11 | 0 | vide |
+
+### Le chronogramme complet
+Chaque colonne représente une unité de temps, de `t` à `t+1`.
+
+* ■ : le processus s'exécute
+* · : le processus est arrivé et attend dans la file
+* case vide : le processus n'est pas encore arrivé, ou il a terminé
+
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **P1** | ■ | ■ | · | · | · | · | ■ | | | | |
+| **P2** | | · | ■ | ■ | · | · | · | ■ | ■ | | |
+| **P3** | | | · | · | ■ | ■ | | | | | |
+| **P4** | | | | | | | | | | | ■ |
+
+Sur une seule ligne, l'occupation du processeur est :
+
+```
+temps       0    1    2    3    4    5    6    7    8    9   10   11
+            |----|----|----|----|----|----|----|----|----|----|----|
+processeur  | P1      | P2      | P3      | P1 | P2      | -- | P4 |
+```
+
+En Python, ce chronogramme peut se représenter par la liste des tranches `(nom, debut, fin)` :
+
+```python
+[("P1", 0, 2), ("P2", 2, 4), ("P3", 4, 6), ("P1", 6, 7), ("P2", 7, 9), ("P4", 10, 11)]
+```
+
+### Lire un chronogramme
+Pour chaque processus, on définit :
+
+* son **temps de séjour** = date de fin − date d'arrivée (le temps total passé dans le système) ;
+* son **temps de réponse** = date du premier passage sur le processeur − date d'arrivée (le temps avant que le programme « réagisse »).
+
+| processus | arrivée | 1er passage | fin | séjour | réponse |
+|---|---|---|---|---|---|
+| P1 | 0 | 0 | 7 | 7 | 0 |
+| P2 | 1 | 2 | 9 | 8 | 1 |
+| P3 | 2 | 4 | 6 | 4 | 2 |
+| P4 | 10 | 10 | 11 | 1 | 0 |
+
+Temps de séjour moyen : (7 + 8 + 4 + 1) / 4 = **5**. Temps de réponse moyen : (0 + 1 + 2 + 0) / 4 = **0,75**.
+
+> **À retenir :** plus le quantum est petit, plus les processus obtiennent vite le processeur (bon temps de réponse), mais plus ils sont souvent interrompus. Avec un quantum supérieur ou égal à la plus grande durée, chaque processus s'exécute d'un seul bloc : on retrouve l'ordonnancement *premier arrivé, premier servi* (FIFO).
 
 
 # Listes
@@ -161,24 +293,24 @@ M3.suiv = None
 ma_liste.tete = M1
 ```
 
-> **Questions:** à votre avis, que vaut `L.tete.val` ?
+> **Questions:** à votre avis, que vaut `ma_liste.tete.val` ?
 
-> et que vaut `L.tete.suiv.val`?
+> et que vaut `ma_liste.tete.suiv.val`?
 
 
-## Interêt et inconvenient par rapport aux listes en python
+## Intérêt et inconvénient par rapport aux listes en python
 L'interface d'une liste chainée fournit des méthodes plus efficaces que la *Pile*, la *File* ou le *tableau*, lorsque l'on veut par exemple: **insérer**, ou **supprimer** un élément dans la séquence.
 
 {{< img src="../images/listeC2.png" alt="insertion liste chainée" caption="insertion dans une liste" >}}
 Cette opération est prévue par l'interface d'une liste chainée => O(n): `inserer_apres(i)`, où `i` est l'indice de l'élément après lequel on veut *insérer*.
 
-Avec une liste python, qui implémente la Pile (voir cours) cela necessite de décaler toutes les valeurs de rang supérieur à `i `. C'est une opération qui est évaluée en O($n^2$) pour sa complexité asymptotique.
+Avec une liste python, qui implémente la Pile (voir cours) cela nécessite de décaler toutes les valeurs de rang supérieur à `i `. C'est une opération qui est évaluée en O(n) pour sa complexité asymptotique.
 
 Il s'agit du même problème lorsque l'on veut *supprimer après `i`*.
 
 Un autre avantage est la possibilité de faire pointer le dernier élément sur le premier de la liste. On créé ainsi une liste *périodique*.
 
-**Inconvénient:** Pour accéder à un *maillon* de rang `i` dans une liste chainée, il faut remonter la liste depuis le premier élément (celui de tête), jusqu'à celui de rang `i`. Et cela se fait avec une complexité asymtotique O(n).
+**Inconvénient:** Pour accéder à un *maillon* de rang `i` dans une liste chainée, il faut remonter la liste depuis le premier élément (celui de tête), jusqu'à celui de rang `i`. Et cela se fait avec une complexité asymptotique O(n).
 
 
 
@@ -325,17 +457,17 @@ A => B => C => D
 
 Ajouter dans votre programme les instructions qui permettront de:
  
-**1.** Créer un nouveau maillon `M2`.
+**1.** Créer un nouveau maillon `M4`.
 
-**2.** Affecter 'B' comme valeur à `M2`.
+**2.** Affecter 'B' comme valeur à `M4`.
 
-**3.** Modifier le lien `M2.suiv` pour que celui-ci pointe vers le 3<sup>e</sup> élément de `ma_liste`. 
+**3.** Modifier le lien `M4.suiv` pour que celui-ci pointe vers le maillon de valeur 'C' (`L.tete.suiv`), qui deviendra le 3<sup>e</sup> élément de `L`. 
 
 **4.** Modifier le lien `L.tete.suiv` pour recréer la liste chainée. (ou bien celui de `M1`, ce qui revient à la même chose).
 
 **5.** Utiliser la fonction `affiche` pour afficher les éléments de `L`.
 
-**6.** Que se passerait-il avec cette fonction `affiche` si on mettait `M4.suiv = M1`? (liste chainée circulaire).
+**6.** Que se passerait-il avec cette fonction `affiche` si on mettait `M3.suiv = M1`? (liste chainée circulaire : le dernier maillon, 'D', pointe sur le premier).
 
 # Correction des exercices
 ## Exercice 1

@@ -5,10 +5,14 @@ hidden: true
 weight: 15
 ---
 
-* creation d'images numeriques version 1: [Lien](../img_num1)
-* creation d'images numeriques version 2: [Lien](../img_num11)
-* traitement d'une image: detourage, filtre, incrustation: [Lien](../img_num2)
-* tuto pour detourer une image avec Gimp: [Lien](/competences_num/images_num/page1)
+* Cours sur les matrices et images numeriques: [Lien](/NSI_1/donnees/page8)
+
+*travaux pratiques:*
+
+* creation d'images numeriques version 1: [Lien](/NSI_1_IHM/img_num1)
+* creation d'images numeriques version 2: [Lien](/NSI_1/IHM/img_num11)
+* traitement d'une image: detourage, filtre, incrustation: [Lien](/NSI_1/IHM/img_num2)
+* tuto pour detourer une image avec Gimp: [Lien](/docs/competences_num/images_num/page1)
 
 
 *Prérequis:* TP images numeriques ([partie1](../img_num1/))

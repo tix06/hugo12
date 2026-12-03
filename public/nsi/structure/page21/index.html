@@ -21,29 +21,29 @@
     <meta itemprop="name" content="Files et Listes :: allophysique">
     <meta itemprop="description" content="autres structures lineaires, File, listes chainees">
     <meta itemprop="dateModified" content="2026-06-23T02:07:44+02:00">
-    <meta itemprop="wordCount" content="1517">
+    <meta itemprop="wordCount" content="2429">
     <title>Files et Listes :: allophysique</title>
-    <link href="/images/logo.png?1796057657" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1796057657" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796057657" defer></script>
-    <script src="/js/search-lunr.js?1796057657" defer></script>
-    <script src="/js/search.js?1796057657" defer></script>
+    <link href="/images/logo.png?1796320607" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1796320607" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796320607" defer></script>
+    <script src="/js/search-lunr.js?1796320607" defer></script>
+    <script src="/js/search.js?1796320607" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1796057657";
+      window.relearn.index_js_url="/searchindex.en.js?1796320607";
     </script>
-    <script src="/js/lunr/lunr.min.js?1796057657" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796057657" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796057657" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1796057657" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796320607" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796320607" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796320607" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1796320607" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1796057657" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796057657" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796057657" rel="stylesheet">
-    <link href="/css/theme.css?1796057657" rel="stylesheet">
-    <link href="/css/format-html.css?1796057657" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1796320607" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796320607" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796320607" rel="stylesheet">
+    <link href="/css/theme.css?1796320607" rel="stylesheet">
+    <link href="/css/format-html.css?1796320607" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -118,13 +118,24 @@
     <li><a href="#definition-et-interface">Definition et interface</a></li>
     <li><a href="#implémentations-en-python-natif">Implémentations en python natif</a></li>
     <li><a href="#implémentation-avec-lextension-deque">Implémentation avec l’extension <code>deque</code></a></li>
+    <li><a href="#application--ordonnancement-des-processus-et-chronogramme">Application : ordonnancement des processus et chronogramme</a>
+      <ul>
+        <li><a href="#le-problème">Le problème</a></li>
+        <li><a href="#les-données">Les données</a></li>
+        <li><a href="#méthode--un-cycle-de-lordonnanceur">Méthode : un cycle de l&rsquo;ordonnanceur</a></li>
+        <li><a href="#construction-pas-à-pas">Construction pas à pas</a></li>
+        <li><a href="#récapitulatif--évolution-de-la-file-des-prêts">Récapitulatif : évolution de la file des prêts</a></li>
+        <li><a href="#le-chronogramme-complet">Le chronogramme complet</a></li>
+        <li><a href="#lire-un-chronogramme">Lire un chronogramme</a></li>
+      </ul>
+    </li>
   </ul>
 
   <ul>
     <li><a href="#principe">Principe</a></li>
     <li><a href="#interface">Interface</a></li>
     <li><a href="#implémentation-en-poo">Implémentation en POO</a></li>
-    <li><a href="#interêt-et-inconvenient-par-rapport-aux-listes-en-python">Interêt et inconvenient par rapport aux listes en python</a></li>
+    <li><a href="#intérêt-et-inconvénient-par-rapport-aux-listes-en-python">Intérêt et inconvénient par rapport aux listes en python</a></li>
   </ul>
 
   <ul>
@@ -195,7 +206,7 @@
 </ul>
 <p><em>Et plusieurs notebooks:</em></p>
 <ul>
-<li>Piles, Files, exercices issus de la banque de sujets d&rsquo;EP: <a href="https://capytale2.ac-paris.fr/web/c/0a47-1458602" rel="external">Lien capytale.fr</a></li>
+<li>Piles, Files, exercices issus de la banque de sujets d&rsquo;EP: <a href="https://capytale2.ac-paris.fr/web/c/2e71-13355513/atr" rel="external">Lien capytale.fr</a></li>
 <li>Listes chainées sur <a href="https://capytale2.ac-paris.fr/web/c/e3b8-4712390" rel="external">capytale2.ac-paris.fr</a></li>
 </ul>
 <h1 id="structures-de-données-rappels">Structures de données: rappels<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
@@ -245,7 +256,7 @@
 <p>Le problème est que celle-ci ne s&rsquo;effectue pas en temps constant.</p>
 <h2 id="implémentation-avec-lextension-deque">Implémentation avec l&rsquo;extension <code>deque</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>La <em>bibliothèque standard</em> possède toutefois un module nommé <code>collections</code>  qui contient quelques structures de données supplémentaires, dont le type <code>deque</code>, qui est une implémentation de file:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">collection</span> <span class="kn">import</span> <span class="n">deque</span>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">collections</span> <span class="kn">import</span> <span class="n">deque</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&#34;Premier&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&#34;Deuxieme&#34;</span><span class="p">)</span>
@@ -254,8 +265,353 @@
 </span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="n">f</span><span class="p">:</span>
 </span></span><span class="line"><span class="cl">  <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">popleft</span><span class="p">())</span></span></span></code></pre></div>
 <p>affiche:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Deuxieme
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">Premier
+</span></span><span class="line"><span class="cl">Deuxieme
 </span></span><span class="line"><span class="cl">Troisieme</span></span></code></pre></div>
+<h2 id="application--ordonnancement-des-processus-et-chronogramme">Application : ordonnancement des processus et chronogramme<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="le-problème">Le problème<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Un processeur n&rsquo;exécute qu&rsquo;<strong>un seul processus à la fois</strong>. Les processus prêts à s&rsquo;exécuter attendent dans une <strong>file</strong>, appelée <em>file des processus prêts</em>. L&rsquo;<em>ordonnanceur</em> du système d&rsquo;exploitation choisit à chaque fois le processus en tête de cette file.</p>
+<p>Avec la politique du <strong>tourniquet</strong> (<em>round-robin</em>), chaque processus s&rsquo;exécute pendant au plus une durée fixée, le <strong>quantum</strong>. S&rsquo;il n&rsquo;a pas terminé, il est interrompu et <strong>remis en queue de file</strong>.</p>
+<p>Un <strong>chronogramme</strong> représente, au cours du temps, quel processus occupe le processeur.</p>
+<h3 id="les-données">Les données<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>On prend 4 processus, et un quantum de <strong>2</strong> unités de temps :</p>
+<table>
+	<thead>
+			<tr>
+					<th>processus</th>
+					<th>P1</th>
+					<th>P2</th>
+					<th>P3</th>
+					<th>P4</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>date d&rsquo;arrivée</td>
+					<td>0</td>
+					<td>1</td>
+					<td>2</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>durée</td>
+					<td>3</td>
+					<td>4</td>
+					<td>2</td>
+					<td>1</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>Notation :</strong> <code>P2(4)</code> désigne le processus P2 auquel il reste 4 unités de temps de calcul. La file est écrite avec sa <strong>tête à gauche</strong>.</p>
+</blockquote>
+<h3 id="méthode--un-cycle-de-lordonnanceur">Méthode : un cycle de l&rsquo;ordonnanceur<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>À chaque cycle, on applique toujours les mêmes étapes :</p>
+<ol>
+<li><strong>Défiler</strong> le processus en tête de la file des prêts : c&rsquo;est le processus <em>élu</em>.</li>
+<li>Il s&rsquo;exécute pendant <code>d = min(quantum, durée restante)</code>. On reporte la tranche <code>debut → fin</code> sur le chronogramme.</li>
+<li><strong>Enfiler</strong> les processus arrivés pendant cette tranche (date d&rsquo;arrivée inférieure ou égale à la date de fin de la tranche).</li>
+<li>S&rsquo;il reste du travail au processus élu, l&rsquo;<strong>enfiler</strong> à nouveau, avec sa durée restante. Il passe donc <strong>après</strong> les nouveaux arrivés.</li>
+</ol>
+<p>Si la file des prêts est vide alors que des processus doivent encore arriver, le processeur est <strong>inactif</strong> jusqu&rsquo;à la prochaine arrivée.</p>
+<h3 id="construction-pas-à-pas">Construction pas à pas<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p><strong>Date 0 :</strong> seul P1 est arrivé.</p>
+<p>File des prêts : <code>P1(3)</code></p>
+<p><strong>Cycle 1 :</strong> P1 est élu et s&rsquo;exécute de <strong>0 à 2</strong>. Il lui reste 1.
+Pendant ce temps, P2 (arrivé à 1) et P3 (arrivé à 2) entrent dans la file, <strong>puis</strong> P1 est remis en queue.</p>
+<p>File des prêts : <code>P2(4) P3(2) P1(1)</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>temps</th>
+					<th>0</th>
+					<th>1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>processeur</td>
+					<td>P1</td>
+					<td>P1</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Cycle 2 :</strong> P2 est élu et s&rsquo;exécute de <strong>2 à 4</strong>. Il lui reste 2, il est remis en queue.</p>
+<p>File des prêts : <code>P3(2) P1(1) P2(2)</code></p>
+<table>
+	<thead>
+			<tr>
+					<th>temps</th>
+					<th>0</th>
+					<th>1</th>
+					<th>2</th>
+					<th>3</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>processeur</td>
+					<td>P1</td>
+					<td>P1</td>
+					<td>P2</td>
+					<td>P2</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Cycle 3 :</strong> P3 est élu et s&rsquo;exécute de <strong>4 à 6</strong>. Il a terminé : il quitte le système.</p>
+<p>File des prêts : <code>P1(1) P2(2)</code></p>
+<p><strong>Cycle 4 :</strong> P1 est élu. Il ne lui reste que 1 : il s&rsquo;exécute de <strong>6 à 7</strong> et termine.</p>
+<p>File des prêts : <code>P2(2)</code></p>
+<p><strong>Cycle 5 :</strong> P2 est élu, s&rsquo;exécute de <strong>7 à 9</strong> et termine.</p>
+<p>File des prêts : vide</p>
+<table>
+	<thead>
+			<tr>
+					<th>temps</th>
+					<th>0</th>
+					<th>1</th>
+					<th>2</th>
+					<th>3</th>
+					<th>4</th>
+					<th>5</th>
+					<th>6</th>
+					<th>7</th>
+					<th>8</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>processeur</td>
+					<td>P1</td>
+					<td>P1</td>
+					<td>P2</td>
+					<td>P2</td>
+					<td>P3</td>
+					<td>P3</td>
+					<td>P1</td>
+					<td>P2</td>
+					<td>P2</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Date 9 :</strong> la file des prêts est vide, mais P4 n&rsquo;arrive qu&rsquo;à 10. Le processeur est <strong>inactif</strong> de 9 à 10.</p>
+<p><strong>Date 10 :</strong> P4 arrive. File des prêts : <code>P4(1)</code></p>
+<p><strong>Cycle 6 :</strong> P4 est élu, s&rsquo;exécute de <strong>10 à 11</strong> et termine. Plus aucun processus : la simulation est finie.</p>
+<h3 id="récapitulatif--évolution-de-la-file-des-prêts">Récapitulatif : évolution de la file des prêts<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th>cycle</th>
+					<th>élu</th>
+					<th>tranche</th>
+					<th>reste</th>
+					<th>file des prêts après le cycle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>(départ)</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td><code>P1(3)</code></td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>P1</td>
+					<td>0 → 2</td>
+					<td>1</td>
+					<td><code>P2(4) P3(2) P1(1)</code></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>P2</td>
+					<td>2 → 4</td>
+					<td>2</td>
+					<td><code>P3(2) P1(1) P2(2)</code></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>P3</td>
+					<td>4 → 6</td>
+					<td>0</td>
+					<td><code>P1(1) P2(2)</code></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>P1</td>
+					<td>6 → 7</td>
+					<td>0</td>
+					<td><code>P2(2)</code></td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>P2</td>
+					<td>7 → 9</td>
+					<td>0</td>
+					<td>vide</td>
+			</tr>
+			<tr>
+					<td>(inactif)</td>
+					<td></td>
+					<td>9 → 10</td>
+					<td></td>
+					<td><code>P4(1)</code></td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>P4</td>
+					<td>10 → 11</td>
+					<td>0</td>
+					<td>vide</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="le-chronogramme-complet">Le chronogramme complet<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Chaque colonne représente une unité de temps, de <code>t</code> à <code>t+1</code>.</p>
+<ul>
+<li>■ : le processus s&rsquo;exécute</li>
+<li>· : le processus est arrivé et attend dans la file</li>
+<li>case vide : le processus n&rsquo;est pas encore arrivé, ou il a terminé</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>0</th>
+					<th>1</th>
+					<th>2</th>
+					<th>3</th>
+					<th>4</th>
+					<th>5</th>
+					<th>6</th>
+					<th>7</th>
+					<th>8</th>
+					<th>9</th>
+					<th>10</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>P1</strong></td>
+					<td>■</td>
+					<td>■</td>
+					<td>·</td>
+					<td>·</td>
+					<td>·</td>
+					<td>·</td>
+					<td>■</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>P2</strong></td>
+					<td></td>
+					<td>·</td>
+					<td>■</td>
+					<td>■</td>
+					<td>·</td>
+					<td>·</td>
+					<td>·</td>
+					<td>■</td>
+					<td>■</td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>P3</strong></td>
+					<td></td>
+					<td></td>
+					<td>·</td>
+					<td>·</td>
+					<td>■</td>
+					<td>■</td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+			</tr>
+			<tr>
+					<td><strong>P4</strong></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td></td>
+					<td>■</td>
+			</tr>
+	</tbody>
+</table>
+<p>Sur une seule ligne, l&rsquo;occupation du processeur est :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">temps       0    1    2    3    4    5    6    7    8    9   10   11
+</span></span><span class="line"><span class="cl">            |----|----|----|----|----|----|----|----|----|----|----|
+</span></span><span class="line"><span class="cl">processeur  | P1      | P2      | P3      | P1 | P2      | -- | P4 |</span></span></code></pre></div>
+<p>En Python, ce chronogramme peut se représenter par la liste des tranches <code>(nom, debut, fin)</code> :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="p">[(</span><span class="s2">&#34;P1&#34;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="s2">&#34;P2&#34;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s2">&#34;P3&#34;</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="s2">&#34;P1&#34;</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="s2">&#34;P2&#34;</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="p">(</span><span class="s2">&#34;P4&#34;</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]</span></span></span></code></pre></div>
+<h3 id="lire-un-chronogramme">Lire un chronogramme<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Pour chaque processus, on définit :</p>
+<ul>
+<li>son <strong>temps de séjour</strong> = date de fin − date d&rsquo;arrivée (le temps total passé dans le système) ;</li>
+<li>son <strong>temps de réponse</strong> = date du premier passage sur le processeur − date d&rsquo;arrivée (le temps avant que le programme « réagisse »).</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>processus</th>
+					<th>arrivée</th>
+					<th>1er passage</th>
+					<th>fin</th>
+					<th>séjour</th>
+					<th>réponse</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P1</td>
+					<td>0</td>
+					<td>0</td>
+					<td>7</td>
+					<td>7</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>P2</td>
+					<td>1</td>
+					<td>2</td>
+					<td>9</td>
+					<td>8</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>P3</td>
+					<td>2</td>
+					<td>4</td>
+					<td>6</td>
+					<td>4</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>P4</td>
+					<td>10</td>
+					<td>10</td>
+					<td>11</td>
+					<td>1</td>
+					<td>0</td>
+			</tr>
+	</tbody>
+</table>
+<p>Temps de séjour moyen : (7 + 8 + 4 + 1) / 4 = <strong>5</strong>. Temps de réponse moyen : (0 + 1 + 2 + 0) / 4 = <strong>0,75</strong>.</p>
+<blockquote>
+<p><strong>À retenir :</strong> plus le quantum est petit, plus les processus obtiennent vite le processeur (bon temps de réponse), mais plus ils sont souvent interrompus. Avec un quantum supérieur ou égal à la plus grande durée, chaque processus s&rsquo;exécute d&rsquo;un seul bloc : on retrouve l&rsquo;ordonnancement <em>premier arrivé, premier servi</em> (FIFO).</p>
+</blockquote>
 <h1 id="listes">Listes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <h2 id="principe">Principe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>Le types abstrait <em>Liste</em> ne concerne pas le type <em>list</em> en python. C&rsquo;est une liste <em>chaînée</em> (ou liste <em>liée</em>): une structure de données composées d’une séquence d’<em>éléments</em> de liste.</p>
@@ -374,12 +730,12 @@ On peut alors créer une liste ainsi :</p>
 </span></span><span class="line"><span class="cl"><span class="n">M3</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="kc">None</span>
 </span></span><span class="line"><span class="cl"><span class="n">ma_liste</span><span class="o">.</span><span class="n">tete</span> <span class="o">=</span> <span class="n">M1</span></span></span></code></pre></div>
 <blockquote>
-<p><strong>Questions:</strong> à votre avis, que vaut <code>L.tete.val</code> ?</p>
+<p><strong>Questions:</strong> à votre avis, que vaut <code>ma_liste.tete.val</code> ?</p>
 </blockquote>
 <blockquote>
-<p>et que vaut <code>L.tete.suiv.val</code>?</p>
+<p>et que vaut <code>ma_liste.tete.suiv.val</code>?</p>
 </blockquote>
-<h2 id="interêt-et-inconvenient-par-rapport-aux-listes-en-python">Interêt et inconvenient par rapport aux listes en python<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="intérêt-et-inconvénient-par-rapport-aux-listes-en-python">Intérêt et inconvénient par rapport aux listes en python<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>L&rsquo;interface d&rsquo;une liste chainée fournit des méthodes plus efficaces que la <em>Pile</em>, la <em>File</em> ou le <em>tableau</em>, lorsque l&rsquo;on veut par exemple: <strong>insérer</strong>, ou <strong>supprimer</strong> un élément dans la séquence.</p>
 <p>
 <figure >
@@ -402,10 +758,10 @@ On peut alors créer une liste ainsi :</p>
 </figure>
 
 Cette opération est prévue par l&rsquo;interface d&rsquo;une liste chainée =&gt; O(n): <code>inserer_apres(i)</code>, où <code>i</code> est l&rsquo;indice de l&rsquo;élément après lequel on veut <em>insérer</em>.</p>
-<p>Avec une liste python, qui implémente la Pile (voir cours) cela necessite de décaler toutes les valeurs de rang supérieur à <code>i </code>. C&rsquo;est une opération qui est évaluée en O($n^2$) pour sa complexité asymptotique.</p>
+<p>Avec une liste python, qui implémente la Pile (voir cours) cela nécessite de décaler toutes les valeurs de rang supérieur à <code>i </code>. C&rsquo;est une opération qui est évaluée en O(n) pour sa complexité asymptotique.</p>
 <p>Il s&rsquo;agit du même problème lorsque l&rsquo;on veut <em>supprimer après <code>i</code></em>.</p>
 <p>Un autre avantage est la possibilité de faire pointer le dernier élément sur le premier de la liste. On créé ainsi une liste <em>périodique</em>.</p>
-<p><strong>Inconvénient:</strong> Pour accéder à un <em>maillon</em> de rang <code>i</code> dans une liste chainée, il faut remonter la liste depuis le premier élément (celui de tête), jusqu&rsquo;à celui de rang <code>i</code>. Et cela se fait avec une complexité asymtotique O(n).</p>
+<p><strong>Inconvénient:</strong> Pour accéder à un <em>maillon</em> de rang <code>i</code> dans une liste chainée, il faut remonter la liste depuis le premier élément (celui de tête), jusqu&rsquo;à celui de rang <code>i</code>. Et cela se fait avec une complexité asymptotique O(n).</p>
 <h1 id="exercices">Exercices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <p>Editeur sur <a href="https://capytale2.ac-paris.fr/web/c/e3b8-4712390" rel="external">capytale2.ac-paris.fr</a></p>
 <h2 id="exercice-1-créer-une-liste-chainée">Exercice 1: Créer une liste chainée<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
@@ -554,12 +910,12 @@ Cette opération est prévue par l&rsquo;interface d&rsquo;une liste chainée =&
 <p>On souhaite maintenant modifier la séquence de <code>L</code> créée dans l&rsquo;exercice 2. On va insérer un élément de valeur <code>B</code> à la $2^e$ position:</p>
 <p>A =&gt; B =&gt; C =&gt; D</p>
 <p>Ajouter dans votre programme les instructions qui permettront de:</p>
-<p><strong>1.</strong> Créer un nouveau maillon <code>M2</code>.</p>
-<p><strong>2.</strong> Affecter &lsquo;B&rsquo; comme valeur à <code>M2</code>.</p>
-<p><strong>3.</strong> Modifier le lien <code>M2.suiv</code> pour que celui-ci pointe vers le 3<sup>e</sup> élément de <code>ma_liste</code>.</p>
+<p><strong>1.</strong> Créer un nouveau maillon <code>M4</code>.</p>
+<p><strong>2.</strong> Affecter &lsquo;B&rsquo; comme valeur à <code>M4</code>.</p>
+<p><strong>3.</strong> Modifier le lien <code>M4.suiv</code> pour que celui-ci pointe vers le maillon de valeur &lsquo;C&rsquo; (<code>L.tete.suiv</code>), qui deviendra le 3<sup>e</sup> élément de <code>L</code>.</p>
 <p><strong>4.</strong> Modifier le lien <code>L.tete.suiv</code> pour recréer la liste chainée. (ou bien celui de <code>M1</code>, ce qui revient à la même chose).</p>
 <p><strong>5.</strong> Utiliser la fonction <code>affiche</code> pour afficher les éléments de <code>L</code>.</p>
-<p><strong>6.</strong> Que se passerait-il avec cette fonction <code>affiche</code> si on mettait <code>M4.suiv = M1</code>? (liste chainée circulaire).</p>
+<p><strong>6.</strong> Que se passerait-il avec cette fonction <code>affiche</code> si on mettait <code>M3.suiv = M1</code>? (liste chainée circulaire : le dernier maillon, &lsquo;D&rsquo;, pointe sur le premier).</p>
 <h1 id="correction-des-exercices">Correction des exercices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <h2 id="exercice-1">Exercice 1<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># correction de l&#39;exercice 1</span>
@@ -978,9 +1334,9 @@ Cette opération est prévue par l&rsquo;interface d&rsquo;une liste chainée =&
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796057657"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796057657" defer></script>
-    <script src="/js/theme.js?1796057657" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796320607"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796320607" defer></script>
+    <script src="/js/theme.js?1796320607" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

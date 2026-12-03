@@ -21,29 +21,29 @@
     <meta itemprop="name" content="images numeriques :: allophysique">
     <meta itemprop="description" content="format matriciel, module PIL, drapeaux pays">
     <meta itemprop="dateModified" content="2026-06-28T17:26:29+02:00">
-    <meta itemprop="wordCount" content="1460">
+    <meta itemprop="wordCount" content="1228">
     <title>images numeriques :: allophysique</title>
-    <link href="/images/logo.png?1796228635" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1796228635" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796228635" defer></script>
-    <script src="/js/search-lunr.js?1796228635" defer></script>
-    <script src="/js/search.js?1796228635" defer></script>
+    <link href="/images/logo.png?1796321159" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1796321159" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796321159" defer></script>
+    <script src="/js/search-lunr.js?1796321159" defer></script>
+    <script src="/js/search.js?1796321159" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1796228635";
+      window.relearn.index_js_url="/searchindex.en.js?1796321159";
     </script>
-    <script src="/js/lunr/lunr.min.js?1796228635" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796228635" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796228635" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1796228635" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796321159" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796321159" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796321159" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1796321159" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1796228635" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796228635" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796228635" rel="stylesheet">
-    <link href="/css/theme.css?1796228635" rel="stylesheet">
-    <link href="/css/format-html.css?1796228635" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1796321159" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796321159" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796321159" rel="stylesheet">
+    <link href="/css/theme.css?1796321159" rel="stylesheet">
+    <link href="/css/format-html.css?1796321159" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -124,12 +124,12 @@
   <ul>
     <li><a href="#rectangle-rouge">Rectangle rouge</a></li>
     <li><a href="#drapeaux-de-pays">Drapeaux de pays</a></li>
-    <li><a href="#motifs-périodiques">motifs périodiques</a></li>
   </ul>
 
   <ul>
     <li><a href="#lire-les-pixels-de-limage">Lire les pixels de l&rsquo;image</a></li>
     <li><a href="#pix-art">Pix-Art</a></li>
+    <li><a href="#projet---construire-une-image-à-partir-de-calques">Projet - construire une image à partir de calques</a></li>
   </ul>
 </nav>
                 </div>
@@ -170,10 +170,14 @@
 <h1 id="images-numeriques">images numeriques</h1>
 
 <ul>
-<li>creation d&rsquo;images numeriques version 1: <a href="../img_num1">Lien</a></li>
-<li>creation d&rsquo;images numeriques version 2: <a href="../img_num11">Lien</a></li>
-<li>traitement d&rsquo;une image: detourage, filtre, incrustation: <a href="../img_num2">Lien</a></li>
-<li>tuto pour detourer une image avec Gimp: <a href="/competences_num/images_num/page1">Lien</a></li>
+<li>Cours sur les matrices et images numeriques: <a href="/nsi_1/donnees/page8/index.html">Lien</a></li>
+</ul>
+<p><em>travaux pratiques:</em></p>
+<ul>
+<li>creation d&rsquo;images numeriques version 1: <a href="/nsi_1/ihm/img_num1/index.html">Lien</a></li>
+<li>creation d&rsquo;images numeriques version 2: <a href="/nsi_1/ihm/img_num11/index.html">Lien</a></li>
+<li>traitement d&rsquo;une image: detourage, filtre, incrustation: <a href="/nsi_1/ihm/img_num2/index.html">Lien</a></li>
+<li>tuto pour detourer une image avec Gimp: <a href="/docs/images_num/page1/index.html">Lien</a></li>
 </ul>
 <h1 id="créer-des-images-numeriques---partie-1">Créer des images numeriques - Partie 1<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <p>Les images numériques matricielles sont des tableaux de pixels. On peut concevoir images de <em>synthèse</em> à partir d&rsquo;instructions en python (ou autre langage). Des librairies comme <code>PIL</code> permettent de manipuler les pixels comme les données d&rsquo;une table.</p>
@@ -277,8 +281,9 @@
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">f</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;red_square.ppm&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">############ entête du fichier ##################</span>
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> <span class="c1"># P1 était le code pour un pbm format ascii</span>
-</span></span><span class="line"><span class="cl">			  <span class="c1"># P3 correspond au ppm format ascii</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> 
+</span></span><span class="line"><span class="cl"><span class="c1"># P1 était le code pour un pbm format ascii</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># P3 correspond au ppm format ascii</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">largeur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39; &#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">hauteur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># valeur max pour l&#39;intensité des couleurs :</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;255&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
@@ -295,7 +300,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="s2">	&gt;&gt;&gt; rectangle(&#39;0 0 0&#39;,largeur,hauteur)
 </span></span></span><span class="line"><span class="cl"><span class="s2">	&#34;&#34;&#34;</span>
 </span></span><span class="line"><span class="cl">	<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="o">*</span><span class="n">l</span><span class="p">)</span> <span class="p">:</span>
-</span></span><span class="line"><span class="cl">			<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">couleur</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></span></span></code></pre></div>
+</span></span><span class="line"><span class="cl">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">couleur</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span></span></span></code></pre></div>
 <ul>
 <li>Puis appel de la fonction et fermeture du fichier:</li>
 </ul>
@@ -313,8 +318,7 @@
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;red_square.ppm&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> 
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="c1">############ entête du fichier ##################</span>
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> <span class="c1"># P1 était le code pour un pbm format ascii</span>
-</span></span><span class="line"><span class="cl">			  <span class="c1"># P3 correspond au ppm format ascii</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">largeur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39; &#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">hauteur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># valeur max pour l&#39;intensité des couleurs :</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;255&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
@@ -329,7 +333,7 @@
 </span></span></span><span class="line"><span class="cl"><span class="s2">	&gt;&gt;&gt; rectangle(&#39;0 0 0&#39;,largeur,hauteur)
 </span></span></span><span class="line"><span class="cl"><span class="s2">	&#34;&#34;&#34;</span>
 </span></span><span class="line"><span class="cl">	<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="o">*</span><span class="n">l</span><span class="p">)</span> <span class="p">:</span>
-</span></span><span class="line"><span class="cl">			<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">couleur</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">couleur</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="c1">######## appel fonction ############################			</span>
 </span></span><span class="line"><span class="cl"><span class="n">rectangle</span><span class="p">(</span><span class="s1">&#39;255 0 0&#39;</span><span class="p">,</span><span class="n">largeur</span><span class="p">,</span><span class="n">hauteur</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="c1">########### fermeture fichier ######################</span>
@@ -394,79 +398,6 @@
     
 </figure>
 
-<h2 id="motifs-périodiques">motifs périodiques<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<blockquote>
-<ul>
-<li>pour chaque nouveau défi, vous allez créer un NOUVEAU fichier python.</li>
-<li>Donner un nom explicite au fichier, par exemple <code>pixart1.py</code> pour le premier défi, <code>pixart2.py</code> pour le 2e&hellip;</li>
-</ul>
-</blockquote>
-<p>Dans chaque nouveau fichier, vous allez écrire le script qui va créer les images suivantes, à partir des matrices de valeurs binaires, <code>mat</code>. Dans cette matrice, vous placerez les valeurs en liste (une liste par ligne), et placerez ces lignes dans la matrice <code>mat</code>. Une valeur 0 pourra coder par exemple le bleu, et la valeur 1 le rouge (l&rsquo;image ne contient que 2 couleurs).</p>
-<ul>
-<li>pixart1.ppm</li>
-</ul>
-
-<figure >
-    
-        <img src="../images/pixart1.png"
-        
-         />
-    
-    
-</figure>
-
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PIL</span> <span class="kn">import</span> <span class="n">Image</span>
-</span></span><span class="line"><span class="cl"><span class="n">largeur</span><span class="o">=</span><span class="mi">12</span>
-</span></span><span class="line"><span class="cl"><span class="n">hauteur</span><span class="o">=</span><span class="mi">12</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;pixart1.ppm&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> 
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="c1">############ entête du fichier ##################</span>
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;P3&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span> 
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">largeur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39; &#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">hauteur</span><span class="p">)</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># valeur max pour l&#39;intensité des couleurs :</span>
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;255&#39;</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="c1">############### creation matrice ################</span>
-</span></span><span class="line"><span class="cl"><span class="n">mat</span> <span class="o">=</span> <span class="p">[]</span>
-</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hauteur</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="n">ligne</span> <span class="o">=</span> <span class="p">[]</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">largeur</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="n">ligne</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">        <span class="n">ligne</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">...</span>
-</span></span><span class="line"><span class="cl">    <span class="n">mat</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="o">...</span>
-</span></span><span class="line"><span class="cl"><span class="c1">#########  declaration de la fonction ############</span>
-</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">creation_image</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">l</span><span class="p">)</span> <span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34; 
-</span></span></span><span class="line"><span class="cl"><span class="s2">    @variable couleur: str
-</span></span></span><span class="line"><span class="cl"><span class="s2">    couleur est un triplet d&#39;entiers, code RGB
-</span></span></span><span class="line"><span class="cl"><span class="s2">    @example: dessiner un pixel entierement noir
-</span></span></span><span class="line"><span class="cl"><span class="s2">    &gt;&gt;&gt; couleur = &#39;0 0 0&#39;
-</span></span></span><span class="line"><span class="cl"><span class="s2">    &#34;&#34;&#34;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="n">couleur</span> <span class="o">=</span> <span class="s1">&#39;255 0 0&#39;</span>
-</span></span><span class="line"><span class="cl">            <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">                <span class="n">couleur</span> <span class="o">=</span> <span class="s1">&#39;0 0 255&#39;</span>
-</span></span><span class="line"><span class="cl">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">couleur</span><span class="o">+</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="c1">######## appel fonction ############################	</span>
-</span></span><span class="line"><span class="cl"><span class="n">creation_image</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span><span class="n">largeur</span><span class="p">,</span><span class="n">hauteur</span><span class="p">)</span>		
-</span></span><span class="line"><span class="cl"><span class="c1">########### fermeture fichier ######################</span>
-</span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></span></span></code></pre></div>
-<ul>
-<li>pixart2.ppm</li>
-</ul>
-
-<figure >
-    
-        <img src="../images/pixart2.png"
-        
-         />
-    
-    
-</figure>
-
-<p>Pour chacune de ces images, vous complèterez le script de la <a href="/pdf/NSI_1/python_grille.pdf">fiche de cours</a>.</p>
 <h1 id="lecture-puis-traitement-des-pixels-de-limage---partie-2">Lecture puis traitement des pixels de l&rsquo;image - Partie 2<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <h2 id="lire-les-pixels-de-limage">Lire les pixels de l&rsquo;image<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>Dans cette activité, nous allons utiliser la fonction de lecture des couleurs des pixels d&rsquo;une image. Puis transformer cette image par effet mirroir. Les chatons devront regarder à DROITE après transformation.</p>
@@ -475,13 +406,13 @@
     <a href="../images/chats.bmp">
         <img src="../images/chats.bmp"
         
-        alt="Image de chatons à télécharger" />
+        alt="Image de chatons à télécharger: clic droit et sauvegarder sous..." />
     </a>
     
     <figcaption>
         
         <p>
-            Image de chatons à télécharger
+            Image de chatons à télécharger: clic droit et sauvegarder sous...
             
                 
             
@@ -493,21 +424,21 @@
 <p>La fonction getpixel du module PIL.Image. Cette fonction prend en paramètres les coordonnées du pixel à lire, sous forme d&rsquo;un tuple <code>(x,y)</code>. <em>Exemple:</em></p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">imageSource</span><span class="o">.</span><span class="n">getpixel</span><span class="p">((</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">))</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># retourne un tuple constitué des couleurs (R, V, B) du pixel de coordonnée (x,y)</span></span></span></code></pre></div>
-<p>Voici le programme minimal pour ouvrir l&rsquo;image et déterminer ses dimensions:</p>
+<p>Voici le programme minimal pour <strong>ouvrir</strong> l&rsquo;image et déterminer ses dimensions:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">PIL</span> <span class="kn">import</span> <span class="n">Image</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">imageSource</span><span class="o">=</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&#34;chats.bmp&#34;</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">largeur</span><span class="p">,</span><span class="n">hauteur</span><span class="o">=</span><span class="n">imageSource</span><span class="o">.</span><span class="n">size</span></span></span></code></pre></div>
-<p>Pour lire les couleurs de TOUS les pixels, et appliquer une transformation, on va placer les valeurs dans une <em>matrice</em>, dans un certain ordre:</p>
+<p>Pour lire les couleurs de TOUS les pixels, et appliquer une transformation, on va placer les valeurs dans une <strong>matrice</strong>, dans un certain ordre:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">mat</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">largeur</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hauteur</span><span class="p">)]</span>
 </span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hauteur</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">largeur</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">        <span class="n">p</span> <span class="o">=</span> <span class="n">imageSource</span><span class="o">.</span><span class="n">getpixel</span><span class="p">((</span><span class="n">j</span><span class="p">,</span><span class="n">i</span><span class="p">))</span>
 </span></span><span class="line"><span class="cl">        <span class="c1"># j correspond à x </span>
 </span></span><span class="line"><span class="cl">        <span class="c1"># et i &lt;=&gt; y</span>
-</span></span><span class="line"><span class="cl">        <span class="n">mat</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">=</span><span class="n">p</span></span></span></code></pre></div>
-<p>Puis placer les valeurs de la matrice dans un fichier <code>.ppm</code>, comme vu dans les activités précédentes:</p>
+</span></span><span class="line"><span class="cl">        <span class="n">mat</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">=</span><span class="n">p</span> <span class="c1"># repère (1)</span></span></span></code></pre></div>
+<p>Puis <strong>placer les valeurs</strong> de la matrice dans un <strong>fichier</strong> <code>.ppm</code>, comme vu dans les activités précédentes:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1">####### ecriture du fichier pour la nouvelle image</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;pixart2.ppm&#39;</span><span class="p">,</span><span class="s1">&#39;w&#39;</span><span class="p">)</span> 
 </span></span><span class="line"><span class="cl">
@@ -535,7 +466,7 @@
 </span></span><span class="line"><span class="cl"><span class="c1">########### fermeture fichier ######################</span>
 </span></span><span class="line"><span class="cl"><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></span></span></code></pre></div>
 <blockquote>
-<p>Comment doit-on placer les pixels dans la matrice pour que les chats regardent de l’autre côté ? Modifier le programme ci-dessus afin d&rsquo;obtenir cette nouvelle image, avec des petits chats qui regardent à DROITE.</p>
+<p>Comment doit-on placer les pixels dans la matrice pour que les chats regardent de l’autre côté ? Modifier le programme ci-dessus afin d&rsquo;obtenir cette nouvelle image, avec des petits chats qui regardent à DROITE: <strong>repère (1)</strong></p>
 </blockquote>
 <h2 id="pix-art">Pix-Art<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>Avec l&rsquo;image d&rsquo;origine suivante:</p>
@@ -564,11 +495,11 @@
 </blockquote>
 
 <figure >
-    
+    <a href="../images/img4.jpg">
         <img src="../images/img4.jpg"
         
         alt="Marylin Monroe type Pop-art" />
-    
+    </a>
     
     <figcaption>
         
@@ -614,8 +545,7 @@
     
 </figure>
 
-<p>Ce TP est une variante de celui proposé à l&rsquo;adresse <a href="../img_num11">suivante</a>.</p>
-<h1 id="projet---construire-une-image-à-partir-de-calques">Projet - construire une image à partir de calques<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h2 id="projet---construire-une-image-à-partir-de-calques">Projet - construire une image à partir de calques<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>voir l&rsquo;énoncé <a href="../img_num2">ici</a></p>
 
   <footer class="footline">
@@ -979,9 +909,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796228635"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796228635" defer></script>
-    <script src="/js/theme.js?1796228635" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796321159"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796321159" defer></script>
+    <script src="/js/theme.js?1796321159" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>
