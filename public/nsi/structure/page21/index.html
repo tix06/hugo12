@@ -21,29 +21,29 @@
     <meta itemprop="name" content="Files et Listes :: allophysique">
     <meta itemprop="description" content="autres structures lineaires, File, listes chainees">
     <meta itemprop="dateModified" content="2026-06-23T02:07:44+02:00">
-    <meta itemprop="wordCount" content="2429">
+    <meta itemprop="wordCount" content="2485">
     <title>Files et Listes :: allophysique</title>
-    <link href="/images/logo.png?1796320607" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1796320607" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796320607" defer></script>
-    <script src="/js/search-lunr.js?1796320607" defer></script>
-    <script src="/js/search.js?1796320607" defer></script>
+    <link href="/images/logo.png?1796568251" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1796568251" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796568251" defer></script>
+    <script src="/js/search-lunr.js?1796568251" defer></script>
+    <script src="/js/search.js?1796568251" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1796320607";
+      window.relearn.index_js_url="/searchindex.en.js?1796568251";
     </script>
-    <script src="/js/lunr/lunr.min.js?1796320607" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796320607" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796320607" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1796320607" defer></script>
+    <script src="/js/lunr/lunr.min.js?1796568251" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796568251" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796568251" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1796568251" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1796320607" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796320607" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796320607" rel="stylesheet">
-    <link href="/css/theme.css?1796320607" rel="stylesheet">
-    <link href="/css/format-html.css?1796320607" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1796568251" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796568251" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796568251" rel="stylesheet">
+    <link href="/css/theme.css?1796568251" rel="stylesheet">
+    <link href="/css/format-html.css?1796568251" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -135,6 +135,12 @@
     <li><a href="#principe">Principe</a></li>
     <li><a href="#interface">Interface</a></li>
     <li><a href="#implémentation-en-poo">Implémentation en POO</a></li>
+    <li><a href="#parcours-dune-liste">Parcours d&rsquo;une liste</a>
+      <ul>
+        <li><a href="#itératif">Itératif</a></li>
+        <li><a href="#récursif">Récursif</a></li>
+      </ul>
+    </li>
     <li><a href="#intérêt-et-inconvénient-par-rapport-aux-listes-en-python">Intérêt et inconvénient par rapport aux listes en python</a></li>
   </ul>
 
@@ -735,8 +741,28 @@ On peut alors créer une liste ainsi :</p>
 <blockquote>
 <p>et que vaut <code>ma_liste.tete.suiv.val</code>?</p>
 </blockquote>
+<h2 id="parcours-dune-liste">Parcours d&rsquo;une liste<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="itératif">Itératif<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">M</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">tete</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">affiche</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">s</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">while</span> <span class="ow">not</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">M</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span>
+</span></span><span class="line"><span class="cl">        <span class="n">s</span> <span class="o">+=</span> <span class="s2">&#34;=&gt;&#34;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">s</span>
+</span></span><span class="line"><span class="cl"><span class="n">affiche</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># &#39;A=&gt;C=&gt;D&#39;</span></span></span></code></pre></div>
+<h3 id="récursif">Récursif<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">affiche2</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">M</span><span class="o">.</span><span class="n">suiv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">M</span><span class="o">.</span><span class="n">val</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">val</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;=&gt;&#39;</span> <span class="o">+</span> <span class="n">affiche2</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">suiv</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">affiche2</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">tete</span><span class="p">)</span>   
+</span></span><span class="line"><span class="cl"><span class="c1"># &#39;A=&gt;B=&gt;C=&gt;D&#39;</span></span></span></code></pre></div>
 <h2 id="intérêt-et-inconvénient-par-rapport-aux-listes-en-python">Intérêt et inconvénient par rapport aux listes en python<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<p>L&rsquo;interface d&rsquo;une liste chainée fournit des méthodes plus efficaces que la <em>Pile</em>, la <em>File</em> ou le <em>tableau</em>, lorsque l&rsquo;on veut par exemple: <strong>insérer</strong>, ou <strong>supprimer</strong> un élément dans la séquence.</p>
+<p>L&rsquo;interface d&rsquo;une liste chainée fournit des méthodes plus efficaces que la <em>Pile</em>, la <em>File</em> ou le <em>tableau</em>, lorsque l&rsquo;on veut par exemple: <strong>insérer</strong>, ou <strong>supprimer</strong> <code>n</code> éléments dans la séquence.</p>
 <p>
 <figure >
     
@@ -758,8 +784,8 @@ On peut alors créer une liste ainsi :</p>
 </figure>
 
 Cette opération est prévue par l&rsquo;interface d&rsquo;une liste chainée =&gt; O(n): <code>inserer_apres(i)</code>, où <code>i</code> est l&rsquo;indice de l&rsquo;élément après lequel on veut <em>insérer</em>.</p>
-<p>Avec une liste python, qui implémente la Pile (voir cours) cela nécessite de décaler toutes les valeurs de rang supérieur à <code>i </code>. C&rsquo;est une opération qui est évaluée en O(n) pour sa complexité asymptotique.</p>
-<p>Il s&rsquo;agit du même problème lorsque l&rsquo;on veut <em>supprimer après <code>i</code></em>.</p>
+<p>Avec une liste python, lorsque l&rsquo;on veut insérer <code>n</code> éléments, toujours au debut de la liste, cela nécessite de décaler toutes les valeurs, à chaque insertion. C&rsquo;est une opération qui est évaluée en $O(n^2)$ pour sa complexité temporelle.</p>
+<p>Il s&rsquo;agit du même problème lorsque l&rsquo;on veut <em>insérer ou supprimer n éléments après <code>i</code></em>.</p>
 <p>Un autre avantage est la possibilité de faire pointer le dernier élément sur le premier de la liste. On créé ainsi une liste <em>périodique</em>.</p>
 <p><strong>Inconvénient:</strong> Pour accéder à un <em>maillon</em> de rang <code>i</code> dans une liste chainée, il faut remonter la liste depuis le premier élément (celui de tête), jusqu&rsquo;à celui de rang <code>i</code>. Et cela se fait avec une complexité asymptotique O(n).</p>
 <h1 id="exercices">Exercices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
@@ -1334,9 +1360,9 @@ Cette opération est prévue par l&rsquo;interface d&rsquo;une liste chainée =&
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796320607"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796320607" defer></script>
-    <script src="/js/theme.js?1796320607" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796568251"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796568251" defer></script>
+    <script src="/js/theme.js?1796568251" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

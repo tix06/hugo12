@@ -298,15 +298,43 @@ ma_liste.tete = M1
 > et que vaut `ma_liste.tete.suiv.val`?
 
 
+## Parcours d'une liste
+### Itératif
+
+```python
+M = L.tete
+def affiche(M):
+    s = str(M.val)
+    while not M.suiv is None:
+        M = M.suiv
+        s += "=>" + str(M.val)
+    return s
+affiche(M)
+# 'A=>C=>D'
+```
+
+### Récursif
+
+```python
+def affiche2(M):
+    if M.suiv is None:
+        return M.val
+    else:
+        return str(M.val) + '=>' + affiche2(M.suiv)
+
+affiche2(L.tete)   
+# 'A=>B=>C=>D'
+```
+
 ## Intérêt et inconvénient par rapport aux listes en python
-L'interface d'une liste chainée fournit des méthodes plus efficaces que la *Pile*, la *File* ou le *tableau*, lorsque l'on veut par exemple: **insérer**, ou **supprimer** un élément dans la séquence.
+L'interface d'une liste chainée fournit des méthodes plus efficaces que la *Pile*, la *File* ou le *tableau*, lorsque l'on veut par exemple: **insérer**, ou **supprimer** `n` éléments dans la séquence.
 
 {{< img src="../images/listeC2.png" alt="insertion liste chainée" caption="insertion dans une liste" >}}
 Cette opération est prévue par l'interface d'une liste chainée => O(n): `inserer_apres(i)`, où `i` est l'indice de l'élément après lequel on veut *insérer*.
 
-Avec une liste python, qui implémente la Pile (voir cours) cela nécessite de décaler toutes les valeurs de rang supérieur à `i `. C'est une opération qui est évaluée en O(n) pour sa complexité asymptotique.
+Avec une liste python, lorsque l'on veut insérer `n` éléments, toujours au debut de la liste, cela nécessite de décaler toutes les valeurs, à chaque insertion. C'est une opération qui est évaluée en $O(n^2)$ pour sa complexité temporelle.
 
-Il s'agit du même problème lorsque l'on veut *supprimer après `i`*.
+Il s'agit du même problème lorsque l'on veut *insérer ou supprimer n éléments après `i`*.
 
 Un autre avantage est la possibilité de faire pointer le dernier élément sur le premier de la liste. On créé ainsi une liste *périodique*.
 

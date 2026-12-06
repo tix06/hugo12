@@ -12,7 +12,7 @@ weight: 15
 * creation d'images numeriques version 1: [Lien](/NSI_1_IHM/img_num1)
 * creation d'images numeriques version 2: [Lien](/NSI_1/IHM/img_num11)
 * traitement d'une image: detourage, filtre, incrustation: [Lien](/NSI_1/IHM/img_num2)
-* tuto pour detourer une image avec Gimp: [Lien](/docs/competences_num/images_num/page1)
+* tuto pour detourer une image avec Gimp: [Lien](/docs/images_num/page1/)
 
 
 *Prérequis:* TP images numeriques ([partie1](../img_num1/))
