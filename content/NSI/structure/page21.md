@@ -13,8 +13,10 @@ weight: 36
 
 * les types abstraits: [Lien](../page1)
 * les Piles: une structure linéaire: [Lien](../page2)
-* exercices en ligne (TP) sur les Piles: [Lien](../page22)
+* TP sur les Piles: [Lien](../page22)
 * autres structures linéaires: [Lien](../page21)
+* TP Files [pdf](/pdf/NSI/enonce_tp_files.pdf)
+* TP Listes chainées [pdf]()
 * TP Jeu de dominos: [Lien](../page33)
 
 *Et plusieurs notebooks:*
