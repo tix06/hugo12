@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QCM matrices de pixels</title>
+<meta name="claude:search" content="Un QCM d'entraînement en Python sur les matrices de pixels : une liste de listes de tuples (R, V, B) générée au hasard. L'élève répond à dix questions sur l'accès à un pixel, à une composante de couleur et sur la modification des tuples. La matrice s'affiche en code Python et en grille de pixels colorés, avec correction expliquée et score final. Exercice de NSI, quiz de programmation, indices de listes imbriquées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair, scolaire, précis — un cahier d'exercices qui corrige avec bienveillance.
+   IDEA: une plaque de pixels sous la loupe : la matrice est un vrai petit écran qu'on indexe.
+   PICTURE: la grille de pixels colorés avec indices de ligne/colonne, à côté du code Python.
+   COLOUR and TYPE: blanc, encre #14161a, accents R/V/B purs pour les canaux ; Space Grotesk + Inter + JetBrains Mono.
+   LAYOUT: matrice à gauche (collante sur grand écran), QCM à droite ; empilé sous 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#5b6270,#9aa2b1);--line:light-dark(#e2e5ea,#2a2f38);--card:light-dark(#f4f5f7,#1a1e25);--r:#e5322d;--g:#1f9d4c;--b:#2563eb;--ok:light-dark(#157a3c,#4ad07e);--ko:light-dark(#c0261f,#ff7b73);--acc:light-dark(#2563eb,#7aa5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.r{color:var(--r)}.g{color:var(--g)}.b{color:var(--b)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(24px,3vw,40px) max(5vw,16px) 8px;max-width:1280px;margin:auto}
+.top h1{font-size:clamp(32px,4.4vw,48px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:66ch}
+.wrap{max-width:1280px;margin:auto;padding:16px max(5vw,16px) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(min-width:901px){.mat{position:sticky;top:16px}}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.mat{background:var(--card);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.mat h2{font-size:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.mat h2 small{font:400 14px Inter,sans-serif;color:var(--mute)}
+.grid{display:grid;gap:4px;margin:16px 0 8px;justify-content:start}
+.grid .ix{font:600 14px "JetBrains Mono",monospace;color:var(--mute);display:grid;place-items:center}
+.px{width:clamp(58px,9vw,78px);aspect-ratio:1;border-radius:8px;border:0;display:grid;place-items:center;align-content:center;font:600 13px/1.25 "JetBrains Mono",monospace;padding:0;transition:transform .15s,box-shadow .15s;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.px:hover,.px:focus-visible{transform:scale(1.06)}
+.px.hl{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--acc);transform:scale(1.06)}
+.read{min-height:28px;font-size:15px;margin:6px 0 14px}
+.read code{background:var(--bg);padding:2px 6px;border-radius:6px}
+pre.py{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;font-size:14px;line-height:1.6}
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--mute)}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--acc)}
+.legend{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+
+<header class="top">
+  <h1>Atteindre et modifier un pixel dans une matrice Python</h1>
+  <p>Une image est une liste de lignes ; chaque ligne est une liste de pixels ; chaque pixel est un tuple <code>(rouge, vert, bleu)</code>. La matrice change à chaque nouvelle série : dix questions, correction immédiate.</p>
+</header>
+
+<main class="wrap">
+  <section class="mat" aria-label="La matrice">
+    <h2>La matrice <code>img</code> <small id="dims"></small></h2>
+    <div id="gridbox">
+      <div class="grid" id="grid"></div>
+      <div class="read" id="read" aria-live="polite">Survolez ou touchez un pixel pour lire <code>img[i][j]</code>.</div>
+    </div>
+    <pre class="py" id="code"></pre>
+    <div class="opts">
+      <label><input type="checkbox" id="showGrid" checked> Afficher la grille de pixels</label>
+      <label><input type="checkbox" id="showCode" checked> Afficher le code Python</label>
+    </div>
+    <p class="legend">Indice de composante : <b class="r">0 = rouge</b>, <b class="g">1 = vert</b>, <b class="b">2 = bleu</b>. Chaque question part de la matrice d'origine.</p>
+  </section>
+
+<style>
+.quiz{min-height:420px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.prog{height:8px;background:var(--line);border-radius:99px;margin:10px 0 22px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r),var(--g),var(--b));transition:width .3s}
+.q h3{font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.25}
+.q h3 code{font-size:.85em;background:var(--card);padding:1px 6px;border-radius:6px}
+.q pre{background:var(--card);border-radius:12px;padding:12px 16px;font-size:15px;margin:16px 0 0}
+.choices{display:grid;gap:10px;margin-top:20px}
+.ch{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,background .15s}
+.ch:hover:not(:disabled){border-color:var(--acc)}
+.ch .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font:600 14px Inter,sans-serif}
+.ch code{font-size:15px}
+.ch:disabled{cursor:default}
+.ch.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.ch.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,var(--bg))}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--card);display:none}
+.fb.on{display:block}
+.fb b.ok{color:var(--ok)}.fb b.ko{color:var(--ko)}
+.fb code{background:var(--bg);padding:1px 5px;border-radius:5px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.end .big{font:700 clamp(56px,8vw,88px)/1 "Space Grotesk",sans-serif;margin:8px 0}
+.end ol{padding-left:22px;margin:18px 0 0}
+.end li{margin:8px 0}
+.end li code{background:var(--card);padding:1px 5px;border-radius:5px}
+.end .s-ok{color:var(--ok);font-weight:600}.end .s-ko{color:var(--ko);font-weight:600}
+</style>
+
+  <section class="quiz" id="quiz" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const N = 10;
+const CH = ['rouge','vert','bleu'], CL = ['r','g','b'];
+let M, R, C, Qs, idx, score, log, hl = null;
+
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tup = t => '(' + t.join(', ') + ')';
+const get = (i,j) => (i>=0 && i<R && j>=0 && j<C) ? M[i][j] : null;
+const randTup = () => [rnd(0,255),rnd(0,255),rnd(0,255)];
+const c = s => '<code>' + esc(s) + '</code>';
+
+function newMatrix(){
+  R = rnd(3,4); C = rnd(3,4);
+  M = Array.from({length:R}, () => Array.from({length:C}, randTup));
+}
+function pos(){ return [rnd(0,R-1), rnd(0,C-1)]; }
+// position where i != j and the transposed pixel exists, when possible
+function pos2(){ for (let t=0;t<40;t++){ const [i,j]=pos(); if (i!==j && j<R && i<C) return [i,j]; } return pos(); }
+
+// build a question: correct answer + candidate wrong answers (deduplicated, padded with filler)
+function make(o){
+  const seen = new Set([o.ok]); const w = [];
+  for (const x of shuffle(o.wrong)) if (x!=null && !seen.has(x)){ seen.add(x); w.push(x); }
+  let guard = 0;
+  while (w.length < 3 && guard++ < 50){ const f = o.fill(); if (!seen.has(f)){ seen.add(f); w.push(f); } }
+  const opts = shuffle([o.ok, ...w.slice(0,3)]);
+  return {q:o.q, code:o.code||'', opts, ans:opts.indexOf(o.ok), expl:o.expl, hl:o.hl, isCode:o.isCode!==false};
+}
+const fillTup = () => tup(randTup());
+const fillNum = () => String(rnd(0,255));
+
+const GEN = [
+  // 1. accès au tuple
+  () => { const [i,j]=pos2(); return make({
+    q:`Quelle expression donne le pixel situé à la ligne ${i}, colonne ${j} ?`,
+    ok:`img[${i}][${j}]`, wrong:[`img[${j}][${i}]`,`img[${i},${j}]`,`img[${i+1}][${j+1}]`,`img(${i})(${j})`],
+    fill:()=>`img[${rnd(0,R)}][${rnd(0,C)}]`, hl:[i,j],
+    expl:`On choisit d'abord la ligne avec ${c(`img[${i}]`)}, puis la colonne dans cette ligne : ${c(`img[${i}][${j}]`)}. Les indices commencent à 0.`});},
+  // 2. valeur d'un tuple
+  () => { const [i,j]=pos2(); const p=M[i][j]; return make({
+    q:`Que vaut ${c(`img[${i}][${j}]`)} ?`, ok:tup(p),
+    wrong:[get(j,i)&&tup(get(j,i)), get(i,j+1)&&tup(get(i,j+1)), get(i+1,j)&&tup(get(i+1,j)), tup(p.slice().reverse()), get(i-1,j-1)&&tup(get(i-1,j-1))],
+    fill:fillTup, hl:[i,j],
+    expl:`Ligne ${i} (la ${i+1}ᵉ ligne), colonne ${j} (le ${j+1}ᵉ tuple de cette ligne) : ${c(tup(p))}.`});},
+  // 3. expression d'un canal
+  () => { const [i,j]=pos2(); const k=rnd(0,2); return make({
+    q:`Quelle expression donne la composante <b class="${CL[k]}">${CH[k]}</b> du pixel ligne ${i}, colonne ${j} ?`,
+    ok:`img[${i}][${j}][${k}]`, wrong:[`img[${i}][${j}][${(k+1)%3}]`,`img[${j}][${i}][${k}]`,`img[${i}][${k}][${j}]`,`img[${i}][${j}][${k+1}]`,`img[${k}][${i}][${j}]`],
+    fill:()=>`img[${rnd(0,R-1)}][${rnd(0,C-1)}][${rnd(0,2)}]`, hl:[i,j],
+    expl:`Trois crochets : ligne, colonne, puis composante. Le ${CH[k]} est à l'indice ${k} du tuple, d'où ${c(`img[${i}][${j}][${k}]`)}.`});},
+  // 4. valeur d'un canal
+  () => { const [i,j]=pos2(); const k=rnd(0,2); const p=M[i][j]; return make({
+    q:`Que vaut ${c(`img[${i}][${j}][${k}]`)} ?`, ok:String(p[k]),
+    wrong:[String(p[(k+1)%3]),String(p[(k+2)%3]),get(j,i)&&String(get(j,i)[k]),get(i,j+1)&&String(get(i,j+1)[k])],
+    fill:fillNum, hl:[i,j],
+    expl:`${c(`img[${i}][${j}]`)} vaut ${c(tup(p))} ; l'indice ${k} donne la composante ${CH[k]} : ${c(p[k])}.`});},
+  // 5. remplacer un pixel
+  () => { const [i,j]=pos2(); const col=pick([['blanc',[255,255,255]],['noir',[0,0,0]],['rouge pur',[255,0,0]],['vert pur',[0,255,0]],['bleu pur',[0,0,255]]]); const t=tup(col[1]); return make({
+    q:`On veut colorer en ${col[0]} le pixel ligne ${i}, colonne ${j}. Quelle instruction convient ?`,
+    ok:`img[${i}][${j}] = ${t}`, wrong:[`img[${i}][${j}] == ${t}`,`img[${j}][${i}] = ${t}`,`img[${i}, ${j}] = ${t}`,`img[${i}][${j}][0:3] = ${col[1][0]}`],
+    fill:()=>`img[${i}] = ${t}`, hl:[i,j],
+    expl:`On affecte (un seul ${c('=')}) un nouveau tuple à la case de la liste : ${c(`img[${i}][${j}] = ${t}`)}. La liste est modifiable, on peut donc remplacer un tuple entier.`});},
+  // 6. modifier un seul canal
+  () => { const [i,j]=pos(); const k=rnd(0,2); const v=pick([0,255,128]);
+    const parts=[0,1,2].map(n=>n===k?String(v):`img[${i}][${j}][${n}]`);
+    const wrongParts=[0,1,2].map(n=>n===(k+1)%3?String(v):`img[${i}][${j}][${n}]`);
+    return make({
+    q:`On veut mettre la composante <b class="${CL[k]}">${CH[k]}</b> du pixel ${c(`img[${i}][${j}]`)} à ${v}, sans changer les deux autres. Quelle instruction convient ?`,
+    ok:`img[${i}][${j}] = (${parts.join(', ')})`, wrong:[`img[${i}][${j}][${k}] = ${v}`,`img[${i}][${j}] = (${wrongParts.join(', ')})`,`img[${i}][${j}] = (${[0,1,2].map(n=>n===k?v:0).join(', ')})`],
+    fill:()=>`img[${i}][${j}][${k}] == ${v}`, hl:[i,j],
+    expl:`Un tuple est <b>non modifiable</b> : ${c(`img[${i}][${j}][${k}] = ${v}`)} provoque une erreur. Il faut reconstruire un nouveau tuple en recopiant les deux autres composantes.`});},
+  // 7. erreur tuple
+  () => { const [i,j]=pos(); const k=rnd(0,2); return make({
+    q:`Que se passe-t-il quand on exécute l'instruction suivante ?`, code:`img[${i}][${j}][${k}] = 255`, isCode:false,
+    ok:`Erreur TypeError : un tuple ne peut pas être modifié`,
+    wrong:[`La composante ${CH[k]} du pixel devient 255`,`Le pixel devient (255, 255, 255)`,`Erreur IndexError : indice hors limites`],
+    fill:()=>`Rien ne se passe`, hl:[i,j],
+    expl:`${c(`img[${i}][${j}]`)} est un tuple, et un tuple est immuable : Python lève ${c("TypeError: 'tuple' object does not support item assignment")}.`});},
+  // 8. len
+  () => { const t=rnd(0,2); const ex=[`len(img)`,`len(img[0])`,`len(img[0][0])`][t]; const ok=[R,C,3][t];
+    const ex2=[`le nombre de lignes`,`le nombre de pixels par ligne (colonnes)`,`le nombre de composantes d'un pixel`][t];
+    return make({
+    q:`Que vaut ${c(ex)} ?`, ok:String(ok), wrong:[String(R),String(C),'3',String(R*C),String(R*C*3)],
+    fill:()=>String(rnd(1,20)), hl:null,
+    expl:`${c(ex)} donne ${ex2} : ${c(ok)}. (La matrice a ${R} lignes de ${C} pixels.)`});},
+  // 9. indices négatifs
+  () => { const t=rnd(0,2); const [ii,jj,ex]=[[R-1,C-1,'img[-1][-1]'],[R-1,0,'img[-1][0]'],[0,C-1,'img[0][-1]']][t]; return make({
+    q:`Que vaut ${c(ex)} ?`, ok:tup(M[ii][jj]),
+    wrong:[tup(M[0][0]),tup(M[R-1][C-1]),tup(M[R-1][0]),tup(M[0][C-1]),'IndexError'],
+    fill:fillTup, hl:[ii,jj],
+    expl:`L'indice ${c('-1')} désigne le dernier élément. ${c(ex)} est donc le pixel ligne ${ii}, colonne ${jj} : ${c(tup(M[ii][jj]))}.`});},
+  // 10. img[i]
+  () => { const i=rnd(0,R-1); return make({
+    q:`Que représente ${c(`img[${i}]`)} ?`, isCode:false,
+    ok:`La ligne ${i} : une liste de ${C} tuples`,
+    wrong:[`La colonne ${i} : une liste de ${R} tuples`,`Le pixel ligne ${i}, colonne ${i}`,`La composante ${CH[i%3]} de chaque pixel`],
+    fill:()=>`Un seul nombre`, hl:null,
+    expl:`Avec un seul crochet on obtient une ligne complète : ${c(`img[${i}]`)} est la liste des ${C} pixels de la ligne ${i}. Il n'existe pas d'écriture directe pour une colonne.`});},
+  // 11. dépaquetage
+  () => { const [i,j]=pos(); const k=rnd(0,2); const p=M[i][j]; const n=['r','v','b'][k]; return make({
+    q:`Après l'instruction ci-dessous, que vaut ${c(n)} ?`, code:`r, v, b = img[${i}][${j}]`,
+    ok:String(p[k]), wrong:[String(p[(k+1)%3]),String(p[(k+2)%3]),tup(p)],
+    fill:fillNum, hl:[i,j],
+    expl:`Le tuple ${c(tup(p))} est « dépaqueté » dans l'ordre : ${c('r')} = ${p[0]}, ${c('v')} = ${p[1]}, ${c('b')} = ${p[2]}.`});},
+  // 12. retrouver la position
+  () => { const [i,j]=pos2(); return make({
+    q:`Le pixel ${c(tup(M[i][j]))} s'obtient par :`,
+    ok:`img[${i}][${j}]`, wrong:[`img[${j}][${i}]`,`img[${i+1}][${j+1}]`,`img[${i}][${j}][0]`,`img[${R*0+i}][${(j+1)%C}]`],
+    fill:()=>`img[${rnd(0,R-1)}][${rnd(0,C-1)}]`, hl:null,
+    expl:`Ce pixel est à la ligne ${i} et à la colonne ${j}, donc ${c(`img[${i}][${j}]`)}.`, hlAfter:[i,j]});},
+  // 13. niveaux de gris
+  () => { const [i,j]=pos(); const p=M[i][j]; const g=Math.floor((p[0]+p[1]+p[2])/3); return make({
+    q:`Que vaut ${c(`img[${i}][${j}]`)} après ce code ?`, code:`r, v, b = img[${i}][${j}]\ng = (r + v + b) // 3\nimg[${i}][${j}] = (g, g, g)`,
+    ok:tup([g,g,g]), wrong:[tup(p),tup([g+1,g+1,g+1]),tup([p[0]+p[1]+p[2],p[0]+p[1]+p[2],p[0]+p[1]+p[2]]),'TypeError'],
+    fill:fillTup, hl:[i,j],
+    expl:`(${p[0]} + ${p[1]} + ${p[2]}) // 3 = ${p[0]+p[1]+p[2]} // 3 = ${g}. On remplace le tuple entier (c'est permis) par ${c(tup([g,g,g]))} : un gris.`});},
+  // 14. tranche de tuple
+  () => { const [i,j]=pos(); const p=M[i][j]; return make({
+    q:`Que vaut ${c(`img[${i}][${j}][:2]`)} ?`, ok:tup(p.slice(0,2)),
+    wrong:[tup(p.slice(1)),tup(p),tup(p.slice(0,1)).replace(')',',)'),String(p[2])],
+    fill:fillTup, hl:[i,j],
+    expl:`${c('[:2]')} prend les indices 0 et 1 (le 2 est exclu) : rouge et vert, soit ${c(tup(p.slice(0,2)))}.`});},
+  // 15. boucle sur une ligne
+  () => { const i=rnd(0,R-1); const k=rnd(0,2); const s=M[i].reduce((a,p)=>a+p[k],0);
+    const sCol = i<C ? M.reduce((a,row)=>a+row[i][k],0) : s+rnd(5,40);
+    return make({
+    q:`Que vaut ${c('s')} à la fin de ce programme ?`, code:`s = 0\nfor pixel in img[${i}]:\n    s = s + pixel[${k}]`,
+    ok:String(s), wrong:[String(sCol),String(M[i][0][0]+M[i][0][1]+M[i][0][2]),String(M[i][C-1][k]),String(M[i].reduce((a,p)=>a+p[(k+1)%3],0))],
+    fill:()=>String(s+rnd(-60,60)), hl:null,
+    expl:`La boucle parcourt les ${C} pixels de la ligne ${i} et additionne leur composante ${CH[k]} : ${M[i].map(p=>p[k]).join(' + ')} = ${s}.`, hlRow:i});},
+];
+
+// ---------- rendering ----------
+const $ = id => document.getElementById(id);
+function lum(p){ return 0.299*p[0]+0.587*p[1]+0.114*p[2]; }
+
+function drawMatrix(){
+  $('dims').textContent = `${R} lignes × ${C} colonnes`;
+  const g = $('grid');
+  g.style.gridTemplateColumns = `28px repeat(${C}, auto)`;
+  let h = '<div></div>';
+  for (let j=0;j<C;j++) h += `<div class="ix">${j}</div>`;
+  for (let i=0;i<R;i++){
+    h += `<div class="ix">${i}</div>`;
+    for (let j=0;j<C;j++){
+      const p=M[i][j], fg = lum(p)>140 ? '#111' : '#fff';
+      const on = hl && hl.some(([a,b])=>a===i&&b===j);
+      h += `<button class="px${on?' hl':''}" data-i="${i}" data-j="${j}" style="background:rgb(${p.join(',')});color:${fg}" aria-label="img[${i}][${j}] = ${tup(p)}"><span>${p[0]}</span><span>${p[1]}</span><span>${p[2]}</span></button>`;
+    }
+  }
+  g.innerHTML = h;
+  const lines = M.map((row,i)=> (i===0?'img = [':'       ') + '[' + row.map(tup).join(', ') + ']' + (i===R-1?']':','));
+  $('code').textContent = lines.join('\n');
+}
+function setHL(list){ hl = list; drawMatrix(); }
+
+function start(fresh){
+  if (fresh || !M) newMatrix();
+  Qs = shuffle(GEN).slice(0,N).map(f=>f());
+  idx = 0; score = 0; log = []; hl = null;
+  drawMatrix(); showQ();
+}
+
+function showQ(){
+  const q = Qs[idx]; setHL(null);
+  const keys='ABCD';
+  $('quiz').innerHTML = `
+    <div class="bar"><span>Question ${idx+1} / ${N}</span><span>Score : <b>${score}</b></span></div>
+    <div class="prog"><i style="width:${idx/N*100}%"></i></div>
+    <div class="q"><h3>${q.q}</h3>${q.code?`<pre>${esc(q.code)}</pre>`:''}</div>
+    <div class="choices">${q.opts.map((o,n)=>`<button class="ch" data-n="${n}"><span class="k">${keys[n]}</span>${q.isCode?`<code>${esc(o)}</code>`:`<span>${esc(o)}</span>`}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div>
+    <div class="act" id="act"></div>`;
+  $('quiz').querySelector('.ch').focus({preventScroll:true});
+}
+
+function answer(n){
+  const q = Qs[idx]; const btns=[...document.querySelectorAll('.ch')];
+  if (btns[0].disabled) return;
+  btns.forEach(b=>b.disabled=true);
+  const good = n===q.ans; if (good) score++;
+  btns[q.ans].classList.add('ok'); if (!good) btns[n].classList.add('ko');
+  log.push({q:q.q, ok:good, rep:q.opts[q.ans]});
+  const cells = q.hl ? [q.hl] : q.hlAfter ? [q.hlAfter] : q.hlRow!=null ? M[q.hlRow].map((_,j)=>[q.hlRow,j]) : null;
+  if (cells) setHL(cells);
+  $('fb').innerHTML = `<b class="${good?'ok':'ko'}">${good?'Exact !':'Pas tout à fait.'}</b> ${q.expl}`;
+  $('fb').classList.add('on');
+  document.querySelector('.bar b').textContent = score;
+  $('act').innerHTML = `<button class="btn" id="next">${idx<N-1?'Question suivante →':'Voir le résultat'}</button>`;
+  $('next').focus({preventScroll:true});
+}
+
+function end(){
+  setHL(null);
+  const msg = score===N?'Parfait, les indices n\'ont plus de secret pour vous.':score>=7?'Très bien, encore un petit effort.':score>=4?'C\'est un début : relisez les corrections et recommencez.':'Revoyez l\'ordre ligne → colonne → composante, puis réessayez.';
+  $('quiz').innerHTML = `<div class="end">
+    <div class="prog"><i style="width:100%"></i></div>
+    <h3 style="font-size:24px">Résultat</h3>
+    <div class="big">${score}<span style="font-size:.45em;color:var(--mute)"> / ${N}</span></div>
+    <p>${msg}</p>
+    <div class="act"><button class="btn" id="again">Nouvelle série (nouvelle matrice)</button><button class="btn alt" id="same">Rejouer avec la même matrice</button></div>
+    <ol>${log.map(l=>`<li><span class="${l.ok?'s-ok':'s-ko'}">${l.ok?'✓':'✗'}</span> ${l.q} — réponse : <code>${esc(l.rep)}</code></li>`).join('')}</ol>
+  </div>`;
+}
+
+// ---------- events ----------
+$('quiz').addEventListener('click', e=>{
+  const ch = e.target.closest('.ch'); if (ch) return answer(+ch.dataset.n);
+  if (e.target.closest('#next')){ idx++; idx<N ? showQ() : end(); return; }
+  if (e.target.closest('#again')) return start(true);
+  if (e.target.closest('#same')) return start(false);
+});
+document.addEventListener('keydown', e=>{
+  if (e.target.tagName==='INPUT') return;
+  const k = 'abcd1234'.indexOf(e.key.toLowerCase());
+  if (k>=0 && document.querySelector('.ch:not(:disabled)')) answer(k%4);
+});
+const showRead = el => { const i=+el.dataset.i, j=+el.dataset.j; $('read').innerHTML = `${c(`img[${i}][${j}]`)} = ${c(tup(M[i][j]))}`; };
+$('grid').addEventListener('mouseover', e=>{ const p=e.target.closest('.px'); if(p) showRead(p); });
+$('grid').addEventListener('focusin', e=>{ const p=e.target.closest('.px'); if(p) showRead(p); });
+$('grid').addEventListener('click', e=>{ const p=e.target.closest('.px'); if(p) showRead(p); });
+$('showGrid').addEventListener('change', e=>{ $('gridbox').style.display = e.target.checked?'':'none'; });
+$('showCode').addEventListener('change', e=>{ $('code').style.display = e.target.checked?'':'none'; });
+
+start(true);
+}
+</script>
+</body>
+</html>
