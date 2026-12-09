@@ -3,7 +3,9 @@ Title: reseaux sociaux
 description: identité numérique, modélisation des liens d'amitié, aspects economiques et sociaux
 ---
 
-{{< img src="../images/BlackMirror.png" link="https://youtu.be/NQHhPfpoLL0?feature=shared&t=390" caption="Black Mirror - Chute Libre S03EP01 commenté" >}}
+{{< img src="../images/mooc_snt_rs.png" width="400" link="https://www.youtube.com/watch?v=u049tRHPb_I" caption="Mooc SNT - petit monde" >}}
+
+{{< img src="../images/BlackMirror.png" width="400" link="https://youtu.be/NQHhPfpoLL0?feature=shared&t=390" caption="Black Mirror - Chute Libre S03EP01 commenté" >}}
 
 *"La Mythocritique transhumanisme dans NoseDive (S3E1 - Black Mirror)". Intervention proposée dans le cadre du 11ème Colloque International "Beyond Humanism", à l'Université Catholique de Lille, le 12 juillet 2019.*
 
@@ -14,7 +16,7 @@ Il permet de communiquer de manière instantanée, et se substituent peu à peu 
 
 L'emergence des reseaux sociaux vient de l'apparition des premiers smartphones, qui ont permis de nouveaux services grâce au partage de photo, video, medias... 
 
-{{< img src="../images/rs6.png" >}}
+{{< img src="../images/rs6.png" width="400"  >}}
 Les applications de type RS ont des fonctionnalités étendues qui sont en convergence (utilisation de hashtag, post de texte, img, video, reactions de type LIKE, interopérabilité…)
 
 
@@ -37,7 +39,7 @@ L’identité numérique est de son côté le lien entre une personne et ses inf
 
 Toute activité sur le Web implique la création de traces. Certaines sont volontaires, d'autres involontaires. Elles sont collectées, partagées entre applications et stockées dans des bases de données. Leur addition construit l'identité numérique de chacun.
 
-{{< img src="../images/rs5.png" >}}
+{{< img src="../images/rs5.png" width="400" >}}
 Une conséquence de l’usage d’un ou plusieurs RS est la constitution d’une veritable identité numérique pour la personne, puisque chaque reaction/publication, surf, se fait avec sa propre identité.
 
 ## e-reputation
@@ -45,7 +47,7 @@ La e-reputation est due à l'identité numérique que l'on se construit, mais au
 
 La **e-réputation** a tendance à définir, aux yeux des autres, ce que vous êtes, **selon la manière dont on parlera de vous**, positivement ou négativement. Cette notoriété Internet peut pencher d’un côté comme de l’autre, en tout cas elle sera très représentative de la manière dont on vous percevra, qui que vous soyez.
 
-{{< img src="../images/rs3.png" >}}
+{{< img src="../images/rs3.png" width="400" >}}
 
 
 Les sites de vente en ligne permettent aux usagers d'être egalement vendeurs. La reputation du vendeur (et de l'acheteur) se construit au fil de ses transactions, grâce aux **notes obtenues**. 
@@ -63,7 +65,7 @@ Pour comprendre comment se propagent les informations, on a cherché un moyen de
 
 Dans un réseau du genre de « Facebook », où l'*amitié* est une relation symétrique, on va donc représenter chaque personne par une bulle (les sommets du graphe) et chaque relation par un lien entre deux bulles (les arêtes du graphes).
 
-{{< img src="../images/RS13.png" >}}
+{{< img src="../images/RS13.png" width="400" >}}
 
 ## Utiliser une représentation visuelle: le graphe
 ### Graphe non orienté
@@ -82,14 +84,14 @@ Dans un réseau du genre de « Facebook », où l'*amitié* est une relation sym
 
 *Corrections : 3 visualisations de la même situation*
 
-{{< img src="../images/RS14.png" >}}
+{{< img src="../images/RS14.png" width="400" >}}
 
 *Seule la 3e visualisation montre clairement que Benoit est l'élément central de ce graphe. On verra plus loin que la seule représentation visuelle ne permet pas toujours de faire des mesures sur le graphe. Il faudra la plupart du temps utiliser un algorithme.*
 
 ### Graphe orienté
 Dans un réseau social comme « X, ex-Twitter », il s’agit de s’abonner à quelqu’un pour suivre ses publications. La relation est à sens unique, si vous suivez quelqu’un cette personne ne vous suit pas forcement.
 
-{{< img src="../images/RS15.png" >}}
+{{< img src="../images/RS15.png" width="400" >}}
 
 La flèche traduit alors une relation. Cela peut être, au choix:
 
@@ -100,7 +102,7 @@ De tels graphes permettent ainsi aux sites de réseaux sociaux de vous proposer 
 
 *Exemple:*
 
-{{< img src="../images/Neptune-Metaphactory.png" >}}
+{{< img src="../images/Neptune-Metaphactory.png" width="400" >}}
 
 > 1. D’après le diagramme précédent, quelle visite pourrait-on conseiller à Bob ?
 > 2. Supposons que Bill et Alice visitent la tour Eiffel en même temps, et que leurs données de géolocalisation sont partagées avec l'application de reseau social. Que pourrait faire l'appli?
@@ -108,7 +110,7 @@ De tels graphes permettent ainsi aux sites de réseaux sociaux de vous proposer 
 ## Mesures sur un graphe
 Pour le graphe non orienté suivant, comportant une centaine de sommets, on établit 2 représentations:
 
-{{< img src="../images/RS16.png" caption="a gauche: graphe non organisé, a droite: organisé" >}}
+{{< img src="../images/RS16.png" width="400" caption="a gauche: graphe non organisé, a droite: organisé" >}}
 
 Le graphe de droite est organisé en plaçant tous les sommets sur une *couronne*.
 
@@ -119,14 +121,14 @@ Le graphe de gauche montre que certains sommets sont plus connectés que d'autre
 
 On donne 2 représentations d'un nouveau reseau:
 
-{{< img src="../images/RS17.png" >}}
+{{< img src="../images/RS17.png" width="400" >}}
 
 > 3. Que fait apparaître cette organisation des sommets?
 > 4. Quelle peut être la conséquence de ces regroupements sur les réseaux sociaux, et dans un contexte élargi : à la vie offline?
 
 
 ### Definitions
-{{< img src="../images/rs8.png" >}}
+{{< img src="../images/rs8.png" width="400" >}}
 **La distance** entre deux sommets d'un graphe est le nombre minimum d'arêtes pour aller du sommet à un autre. La distance entre a et f est 2.
 
 **L'écartement d'un sommet** est la distance maximale existant entre ce sommet et les autres sommets du graphe. Pour le sommet a, la plus grande distance avec un autre sommet est 2. L'écartement est donc de 2.
@@ -143,7 +145,7 @@ Le *rayon* et les *centres* du graphe vont permettre d'identifier les presonnes 
 
 > A vous de jouer. Pour simplifier, imaginons un réseau social ne possédant que 7 abonnés :
 
-{{< img src="../images/rs9.png" >}}
+{{< img src="../images/rs9.png" width="400" >}}
 1. Déterminez-le (ou les) centre(s) du graphe ci-contre.
 2. En déduire le rayon du graphe.
 3. Déterminer le diamètre du graphe.
@@ -163,7 +165,7 @@ Ce tableau, permet-il de repondre plus facilement aux 3 premieres questions?
 ## Experience de Milgram
 > Milgram envoie soixante lettres à des recrues de la ville d'Omaha dans le Nebraska. Il leur demande de faire suivre cette lettre à un agent de change, vivant à une adresse fournie, dans la ville de Sharon dans le Massachusetts. Les participants pouvaient seulement passer les lettres, de main à main, à des connaissances personnelles qu'ils pensaient être capables d'atteindre l'objectif.
 
-{{< img src="../images/rs10.gif" link="https://interstices.info/routage-dans-les-petits-mondes" caption="" >}}
+{{< img src="../images/rs10.gif" width="400" link="https://interstices.info/routage-dans-les-petits-mondes" caption="" >}}
 *Remarque*: Une des difficultés dans la conduite de ces études tient à la supposition que les gens dans la chaîne sont compétents pour découvrir le lien entre les deux personnes servant de terminaux. Ceci est plus evident avec des *communautés*, dans lequel le chemin entre usagers va exister et être relativement court. Mais il n'est pas certain que le monde lui-même soit un *petit monde*
 
 ## Le cas des influenceurs
@@ -177,12 +179,12 @@ Quels éléments permettent aux algorithmes des réseaux sociaux de produire des
 ## Petits mondes
 Sur le document suivant, on voit que les groupes à centre d'intérêt spécifique, ou communautaires peuvent avoir des liens fragiles entre-eux.
 
-{{< img src="../images/rs7.png" >}}
+{{< img src="../images/rs7.png" width="400" >}}
 > En 2015 à Bombey, en Inde, le gouvernement a interdit la consommation de viande. La situation a fait polemique dans le pays et notamment sur Twitter, où le hashtag `#BeefBar`a été largement repris.
 
 > Sur le document suivant, on a colorié en vert et en rouge les tweets pour et contre l'interdiction de la consommation de viande. On constate un lien étroit entre les opinions et l'appartenance à une communauté. *extrait du livre Delagrave SNT p135.*
 
-{{< img src="../images/rs11.png" >}}
+{{< img src="../images/rs11.png" width="400" >}}
 Les reseaux sociaux conduisent fréquemment à rester dans un "petit monde" où l'on est en relation avant tout avec des personnes qui nous ressemblent et pensent comme nous, au risque d'un certain repli sur soi.
 
 # Aspects économiques et controverses
@@ -224,8 +226,8 @@ Les **reseaux sociaux** peuvent repondre à un besoin de reconnaissance. Cela pe
 
 *La vidéo, intitulée "Social Network", nous permet de suivre la journée d'un jeune homme en mettant en avant toutes les interactions sociales qu'il a au cours de cette journée.*
 
-{{< img src="../images/rs_video1.png" link="https://youtu.be/QBHMO7PRqs0" caption="Beomseok Yang: SOCIAL NETWORK" >}}
-{{< img src="../images/rs_video2.png" link="https://youtu.be/0EFHbruKEmw" caption="Are You Living an Insta Lie? Social Media Vs. Reality" >}}
+{{< img src="../images/rs_video1.png" width="400" link="https://youtu.be/QBHMO7PRqs0" caption="Beomseok Yang: SOCIAL NETWORK" >}}
+{{< img src="../images/rs_video2.png" width="400" link="https://youtu.be/0EFHbruKEmw" caption="Are You Living an Insta Lie? Social Media Vs. Reality" >}}
 
 Les reseaux sociaux mettent en place des fonctionnalités addictives pour vous faire passer plus de temps sur leur plateforme. Il est prouvé que passer plus de 30 min par jour sur ces reseaux sociaux augmente l'anxiété et le sentiment de solitude.
 
@@ -268,3 +270,5 @@ grâce à l'arrêt de la Cour de justice de l'Union européeenne du 13 mai 2014,
 ## Autres videos
 * Black mirror Et si c'etait vrai: [youtube](https://www.youtube.com/watch?v=9dUQbuwGYj8)
 * fun video: [youtube - Amazing mind reader reveals his gift - video - le mentaliste](https://youtu.be/F7pYHN9iC9I)
+* ARTE: Scroller rend-il bête: [youtube](https://www.youtube.com/watch?v=DW4KaUyvUeA)
+

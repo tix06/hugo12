@@ -157,7 +157,16 @@ Utilisez les 2 images suivantes pour en créer une nouvelle, artificielle, en in
 
 {{< img src="../images/apesanteur.jpeg" caption="une station spatiale" >}}
 
-# Liens
+# Segmentation de particules
+L'image suivante est une suspension de particules dans un fluide (une huile). C'est une observation au microscope. Les particules ont un diamètre de $100\micron m$. Ce type de suspension est utilisée en *rhéologie*, une branche de la physique qui dérive de la physique des fluides.
+
+La *segmentation* consiste à detecter les contours des particules. 
+
+Télécharger l'image, et écrire un programme qui créé une image ne contenant que les contours des particules. Chaque particule doit devenir être un cercle. Le fond de l'image, ainsi que celui des particules devra être blanc.
+
+{{< img src="../images/partCA100.png" width="400" link="../images/partCA100.png" >}}
+
+## Liens
 * effets speciaux: [tpeeffetsspeciauxnumeriques.wordpress.com](https://tpeeffetsspeciauxnumeriques.wordpress.com/2016/12/08/lincrustation-sur-fond-vert-ou-fond-bleu/)
 <!--
 * remerciements à [www.zonensi.fr](https://www.zonensi.fr/NSI/Premiere/C04/ImagesBMP/ImagesBMP.pdf) pour l'idée du premier exercice
