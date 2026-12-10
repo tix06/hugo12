@@ -5,7 +5,7 @@ weight: 82
 ---
 
 # Etape 1: Courbe de transit
-## Outil de navigation: explorateur Python
+## Outil de navigation: explorateur Python *(en option)*
 On souhaite créer un outil de navigation qui permettra de se deplacer dans l'arborescence des dossiers et fichiers. Cela permettra de selectionner le-s fichier-s à traiter depuis la console python, sans modifier le code du programme.
 
 *Exemple*:
@@ -34,9 +34,11 @@ On utilisera principalement:
 Ouvrir et executer le fichier avec un IDE python quelconque. Pour le tracé de graphiques, il est recommandé d'utiliser *IDLE (Python GUI)* de la distribution Winpython.
 
 ## Ouverture du fichier csv
+On utilisera le notebook à l'adresse: [Capytale](https://capytale2.ac-paris.fr/web/c/bfd3-13548761/atr)
+
 Voici un exemple de fichier de données: [TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv](/scripts/astro/TIC323295479-01_20240617_ASTEP-ANTARCTICA_R_measurements.csv)
 
-Pour chacun des fichiers de données, ouvrir une nouvelle cellule du notebook et adapter le script suivant:
+Pour charger un fichier de données, on pourra adapter le script suivant:
 
 ```python
 import csv
