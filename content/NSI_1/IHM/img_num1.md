@@ -8,6 +8,7 @@ weight: 13
 
 *travaux pratiques:*
 
+* revenir sur les bases en jouant: boucles, pixels: [algorea serious game](https://parcours.algorea.org/fr/a/motif-art;a=0;pa=0)
 * creation d'images numeriques version 1: [Lien](/nsi_1/ihm/img_num1/)
 * creation d'images numeriques version 2: [Lien](/nsi_1/ihm/img_num11)
 * traitement d'une image: detourage, filtre, incrustation: [Lien](/nsi_1/ihm/img_num2)
