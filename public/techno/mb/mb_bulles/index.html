@@ -21,29 +21,29 @@
     <meta itemprop="name" content="niveau a bulles :: allophysique">
     <meta itemprop="description" content="microbit capteur de direction, inclinaison, jeu du snake">
     <meta itemprop="dateModified" content="2026-06-30T18:43:08+02:00">
-    <meta itemprop="wordCount" content="942">
+    <meta itemprop="wordCount" content="992">
     <title>niveau a bulles :: allophysique</title>
-    <link href="/images/logo.png?1795977404" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1795977404" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1795977404" defer></script>
-    <script src="/js/search-lunr.js?1795977404" defer></script>
-    <script src="/js/search.js?1795977404" defer></script>
+    <link href="/images/logo.png?1797258553" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797258553" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797258553" defer></script>
+    <script src="/js/search-lunr.js?1797258553" defer></script>
+    <script src="/js/search.js?1797258553" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1795977404";
+      window.relearn.index_js_url="/searchindex.en.js?1797258553";
     </script>
-    <script src="/js/lunr/lunr.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1795977404" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1795977404" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797258553" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797258553" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797258553" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1797258553" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1795977404" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1795977404" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1795977404" rel="stylesheet">
-    <link href="/css/theme.css?1795977404" rel="stylesheet">
-    <link href="/css/format-html.css?1795977404" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797258553" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797258553" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797258553" rel="stylesheet">
+    <link href="/css/theme.css?1797258553" rel="stylesheet">
+    <link href="/css/format-html.css?1797258553" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -123,7 +123,14 @@
         <li><a href="#programmer-une-fonction-avec-paramètres">Programmer une fonction avec paramètres</a></li>
       </ul>
     </li>
-    <li><a href="#prolongement-le-snake">Prolongement: Le SNAKE</a></li>
+    <li><a href="#prolongement-le-snake">Prolongement: Le SNAKE</a>
+      <ul>
+        <li><a href="#1-afficher-à-partir-des-coordonnées">1. afficher à partir des coordonnées</a></li>
+        <li><a href="#2-déplacer">2. déplacer</a></li>
+        <li><a href="#3-utiliser-des-fonctions">3. utiliser des fonctions</a></li>
+        <li><a href="#4-aller-plus-loin">4. Aller plus loin</a></li>
+      </ul>
+    </li>
   </ul>
 </nav>
                 </div>
@@ -170,6 +177,9 @@
     
         <img src="../images/bulles.png"
         
+            width="300"
+            
+        
          />
     
     
@@ -197,6 +207,9 @@
 <figure >
     
         <img src="../images/diag_incli.png"
+        
+            width="400"
+            
         
         alt="diagramme de décision if ... elif ... else" />
     
@@ -236,7 +249,7 @@
 <p>Le corps du programme devrait alors ressembler au script suivant:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">microbit</span> <span class="kn">import</span> <span class="o">*</span>
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">deplace</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">pos_X</span><span class="p">,</span> <span class="n">pos_Y</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">	<span class="c1"># a completer</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># a completer</span>
 </span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">pos_X</span><span class="p">,</span><span class="n">pos_Y</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span><span class="mi">2</span>
@@ -245,24 +258,48 @@
 </span></span><span class="line"><span class="cl">    <span class="n">incli_X</span> <span class="o">=</span> <span class="n">accelerometer</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">    <span class="n">incli_Y</span> <span class="o">=</span> <span class="n">accelerometer</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">incli_X</span> <span class="p">)</span> <span class="o">&gt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">incli_Y</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">incli_X</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;D&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">incli_X</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">20</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="c1">#display.show(&#34;G&#34;)</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;G&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;-&#34;</span>
-</span></span><span class="line"><span class="cl">    <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">incli_Y</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">20</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;B&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">elif</span> <span class="n">incli_Y</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;H&#34;</span>
-</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">            <span class="n">direction</span> <span class="o">=</span> <span class="s2">&#34;-&#34;</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># structure conditionnelle pour</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># afficher D, G, H, B</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># selon l&#39;inclinaison la plus forte</span>
+</span></span><span class="line"><span class="cl">        <span class="c1"># ou bien &#34;-&#34; si horizontal</span>
 </span></span><span class="line"><span class="cl">    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">deplace</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="n">sleep</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="n">display</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
 </span></span><span class="line"><span class="cl">    <span class="n">display</span><span class="o">.</span><span class="n">set_pixel</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span></span></span></code></pre></div>
+<!--
+```python
+# CORRECTION
+from microbit import *
+def deplace(direction, pos_X, pos_Y):
+	# a completer
+    return pos_X,pos_Y
+
+x, y = 2,2
+
+while True:
+    incli_X = accelerometer.get_x()
+    incli_Y = accelerometer.get_y()
+    if abs(incli_X ) > abs(incli_Y):
+        if incli_X > 20:
+            direction = "D"
+        elif incli_X < -20:
+            #display.show("G")
+            direction = "G"
+        else:
+            direction = "-"
+    else:
+        if incli_Y < -20:
+            direction = "B"
+        elif incli_Y > 20:
+            direction = "H"
+        else:
+            direction = "-"
+    x, y = deplace(direction, x, y)
+    sleep(100)
+    display.clear()
+    display.set_pixel(x,y,9)
+```
+-->
 <h3 id="programmer-une-fonction-avec-paramètres">Programmer une fonction avec paramètres<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>La fonction sert à modifier les valeurs des paramètres <code>pos_X</code> et <code>pos_Y</code> selon celle de <code>direction</code>.</p>
 <ul>
@@ -273,7 +310,7 @@
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">deplace</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">pos_X</span><span class="p">,</span> <span class="n">pos_Y</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">	<span class="c1"># a completer</span>
 </span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="n">pos_X</span><span class="p">,</span> <span class="n">pos_Y</span></span></span></code></pre></div>
-<p>Il faudra donc programmer une série de conditions sur <code>direction</code> pour modifier les valeurs de position (augmenter ou diminuer d&rsquo;une unité <code>pos_X</code> ou <code>pos_Y</code>).</p>
+<p>La fonction va modifier les coordonnées du pixel (augmenter ou diminuer d&rsquo;une unité <code>pos_X</code> ou <code>pos_Y</code>).</p>
 <p><strong>Problème de depassement</strong>: Les valeurs admises pour <code>pos_X</code> et <code>pos_Y</code> doivent être comprises en 0 et 4, sinon cela génère un <code>Value Error</code> lorsque l&rsquo;on veut afficher le pixel à l&rsquo;ecran avec <code>display.set_pixel(x,y,9)</code>.</p>
 <p>Votre fonction doit aussi prendre en compte cette possibilité et ne pas retourner de valeur <code>&lt;0</code> ou <code>&gt;4</code>.</p>
 
@@ -300,19 +337,31 @@
 <p><strong>sauvegarder</strong> le fichier <code>.py</code></p>
 <h2 id="prolongement-le-snake">Prolongement: Le SNAKE<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <p>On peut augmenter la complexité du programme en affichant un serpent à l&rsquo;écran comme dans le jeu <em>snake</em>. Les coordonnées des pixels du serpent sont alors stockées dans une Liste <code>[(x1,y1),(x2,y2),...]</code> pour permettre leur affichage:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">serpent</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">	<span class="n">display</span><span class="o">.</span><span class="n">set_pixel</span><span class="p">(</span><span class="n">coord</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">coord</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="mi">9</span><span class="p">)</span></span></span></code></pre></div>
+<h3 id="1-afficher-à-partir-des-coordonnées">1. afficher à partir des coordonnées<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">for</span> <span class="n">xi</span><span class="p">,</span><span class="n">yi</span> <span class="ow">in</span> <span class="n">serpent</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">	<span class="n">display</span><span class="o">.</span><span class="n">set_pixel</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span><span class="n">yi</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span></span></span></code></pre></div>
 
 <figure >
     
         <img src="../images/snake.GIF"
+        
+            width="400"
+            
         
          />
     
     
 </figure>
 
-<p>A chaque déplacement, cela ajoute un pixel à la fin de la liste. Il s&rsquo;agit de la tête du serpent. Il faut alors retirer le premier pixel (<code>serpent[0]</code>) si l&rsquo;on veut que sa longueur reste constante.</p>
+<h3 id="2-déplacer">2. déplacer<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>A chaque déplacement, cela insère un pixel au debut de la liste <code>serpent</code>. Il s&rsquo;agit de la tête du serpent.</p>
+<p>Pour <strong>insérer</strong> un élément en tête de liste, on peut utiliser la méthode de liste <code>insert(indice,valeur)</code>. <em>Exemple:</em></p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">L</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl"><span class="n">L</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,(</span><span class="s2">&#34;a&#34;</span><span class="p">,</span><span class="s2">&#34;b&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">L</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># affiche</span>
+</span></span><span class="line"><span class="cl"><span class="p">[(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span></span></span></code></pre></div>
+<p>Il faut ensuite retirer le dernier pixel (<code>serpent[-1]</code>) si l&rsquo;on veut que sa longueur reste constante:</p>
 
 <figure >
     
@@ -333,6 +382,13 @@
     
 </figure>
 
+<p>Pour <strong>retirer</strong> un élément de la liste, on peut utiliser la méthode de liste <code>pop()</code>:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">L</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl"><span class="n">L</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">L</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># affiche</span>
+</span></span><span class="line"><span class="cl"><span class="p">[(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span></span></span></code></pre></div>
+<h3 id="3-utiliser-des-fonctions">3. utiliser des fonctions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>Dans la boucle principale, une fois que la variable <code>direction</code>a été mise à jour, on ajoutera les lignes suivantes pour la gestion du deplacement du serpent:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl">    <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span>  <span class="n">tete</span><span class="p">(</span><span class="n">serpent</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">direction</span> <span class="o">!=</span> <span class="s2">&#34;-&#34;</span><span class="p">:</span>
@@ -351,13 +407,10 @@
 </span></span><span class="line"><span class="cl">   <span class="c1"># sous la forme d&#39;un tupple (x,y)</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">ajoute_tete</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">   <span class="c1"># ajoute un tupple (x,y) a la fin de la liste S </span>
+</span></span><span class="line"><span class="cl">   <span class="c1"># ajoute un tuple (x,y) au debut liste S, avec append</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">supprime_queue</span><span class="p">(</span><span class="n">S</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">   <span class="c1"># decale toutes les valeurs de la liste S vers la gauche:</span>
-</span></span><span class="line"><span class="cl">   <span class="c1"># a l&#39;aide d&#39;une boucle bornee sur les indices i:</span>
-</span></span><span class="line"><span class="cl">   <span class="c1"># copie toutes les valeurs S[i+1] dans S[i]</span>
-</span></span><span class="line"><span class="cl">   <span class="c1"># puis supprime le dernier element</span>
+</span></span><span class="line"><span class="cl">   <span class="c1"># supprime le dernier element</span>
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">affiche</span><span class="p">(</span><span class="n">S</span><span class="p">):</span>
 </span></span><span class="line"><span class="cl">   <span class="c1"># affiche tous les pixels du serpent</span>
@@ -367,6 +420,8 @@
 <li><em>interface</em>: Ce que réalisent les fonctions associées au type construit. Comment on les utilise.</li>
 <li><em>implémentation</em>: Programmation de ces fonctions.</li>
 </ul>
+<h3 id="4-aller-plus-loin">4. Aller plus loin<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Programmer le [jeu retro complet du Snake](<a href="https://fr.wikipedia.org/wiki/Snake_(genre_de_jeu_vid" rel="external">https://fr.wikipedia.org/wiki/Snake_(genre_de_jeu_vid</a>éo), avec l&rsquo;apparition d&rsquo;une <em>pomme</em> que le serpent doit <em>manger</em> pour gagner le jeu, sans se mordre la queue.</p>
 <h1 id="annexe">Annexe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">serpent</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)]</span>
 </span></span><span class="line"><span class="cl">
@@ -766,9 +821,9 @@
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1795977404"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1795977404" defer></script>
-    <script src="/js/theme.js?1795977404" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797258553"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797258553" defer></script>
+    <script src="/js/theme.js?1797258553" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

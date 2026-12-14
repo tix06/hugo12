@@ -37,7 +37,8 @@ G = 6.67e-11                   # m3 kg−1 s−2
 UA = 149597870700              # m
 ```
 
-## Planète TOI 270-01
+## Exploiter la courbe de transit
+Les résultats sont donnés pour la **Planète TOI 270-01**. Il faudra adapter les calculs ci-dessous pour votre exoplanète.
 
 > Utilisez le *notebook* pour placer les valeurs de *delta* et *tau* mesurées sur la [courbe de transit](../page13)
 
@@ -65,26 +66,37 @@ Le résultat du calcul peut nécessiter l'écriture d'un format particulier pour
 ```python
 ## Calcul du rayon planétaire    
 Rp = np.sqrt(delta) * R_star
-print("Rp = {:.3e} m.".format(Rp))    
-print("Rp = {:5.3f} REarth.".format(Rp/REarth)) 
+print("Rp = {:.3e} m".format(Rp))    
+print("Rp = {:5.3f} REarth".format(Rp/REarth)) 
+```
+
+> Executer: **Maj + Enter**
+
+```
 # ---- affichage console --- #
-Rp = 1.708e+07 m.
-Rp = 2.681 REarth. 
+Rp = 1.708e+07 m
+Rp = 2.681 REarth
 ```
 
 ### Vitesse exoplanète Vp
 $$V_p = \tfrac{2 \times R_{star}}{\tau}$$
 
-On peut vérifier que l'on obtient:
+En langage python, le calcul sera: 
 
 ```python
+Vp = 2*R_star / tau
+```
+
+> Executer: **Maj + Enter**
+
+```
 # ---- affichage console --- #
-Vp = 1.120e+05 m/s.
-Vp = 2382.170 V_merc.
+Vp = 1.120e+05 m/s
+Vp = 2382.170 V_merc
 ```
 
 ### Rayon orbite planete
-$$r = \tfrac{G \times M_star}{V_p^2}$$
+$$r = \tfrac{G \times M_{star}}{V_p^2}$$
 
 ### Periode revolution
 $$T = \tfrac{2\pi \times r}{V_p}$$
@@ -99,6 +111,11 @@ h = (T-jours*24*3600)//3600
 m = (T-jours*24*3600-h*3600)//60
 s = T-jours*24*3600-h*3600-m*60
 print("{:3.0f} j, {:3.0f} h, {:3.0f} min {:3.2f} s".format(jours,h,m,s))
+```
+
+> Executer: **Maj + Enter**
+
+```
 # ---- affichage console --- #
 2 j,  11 h,  22 min 43.12 s
 ```

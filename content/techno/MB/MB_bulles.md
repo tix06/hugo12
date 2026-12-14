@@ -7,7 +7,7 @@ weight: 15
 # Acceleromètre et niveau à bulles
 *But: Programmer une série d'instructions conditionnelles et une fonction en Python.*
 
-{{< img src="../images/bulles.png" >}}
+{{< img src="../images/bulles.png" width="300" >}}
 
 ## Editeur
 Choisir l'editeur **MU** en mode *BBC microbit*
@@ -40,7 +40,7 @@ Compléter le script avec les tests qui permettront d'afficher "D", "G", "H", "B
 
 On pourra se conformer au diagramme ci-dessous:
 
-{{< img src="../images/diag_incli.png" caption="diagramme de décision if ... elif ... else" >}}
+{{< img src="../images/diag_incli.png" width="400" caption="diagramme de décision if ... elif ... else" >}}
 
 **Flasher**. La lettre qui est affichée depend alors de l'inclinaison!
 
@@ -78,6 +78,31 @@ Le corps du programme devrait alors ressembler au script suivant:
 ```python
 from microbit import *
 def deplace(direction, pos_X, pos_Y):
+    # a completer
+    return pos_X,pos_Y
+
+x, y = 2,2
+
+while True:
+    incli_X = accelerometer.get_x()
+    incli_Y = accelerometer.get_y()
+    if abs(incli_X ) > abs(incli_Y):
+        # structure conditionnelle pour
+        # afficher D, G, H, B
+        # selon l'inclinaison la plus forte
+        # ou bien "-" si horizontal
+    x, y = deplace(direction, x, y)
+    sleep(100)
+    display.clear()
+    display.set_pixel(x,y,9)
+```
+
+
+<!--
+```python
+# CORRECTION
+from microbit import *
+def deplace(direction, pos_X, pos_Y):
 	# a completer
     return pos_X,pos_Y
 
@@ -106,6 +131,7 @@ while True:
     display.clear()
     display.set_pixel(x,y,9)
 ```
+-->
 
 ### Programmer une fonction avec paramètres
 La fonction sert à modifier les valeurs des paramètres `pos_X` et `pos_Y` selon celle de `direction`.
@@ -120,7 +146,7 @@ def deplace(direction, pos_X, pos_Y):
 	return pos_X, pos_Y
 ```
 
-Il faudra donc programmer une série de conditions sur `direction` pour modifier les valeurs de position (augmenter ou diminuer d'une unité `pos_X` ou `pos_Y`).
+La fonction va modifier les coordonnées du pixel (augmenter ou diminuer d'une unité `pos_X` ou `pos_Y`).
 
 **Problème de depassement**: Les valeurs admises pour `pos_X` et `pos_Y` doivent être comprises en 0 et 4, sinon cela génère un `Value Error` lorsque l'on veut afficher le pixel à l'ecran avec `display.set_pixel(x,y,9)`.
 
@@ -135,18 +161,43 @@ Votre fonction doit aussi prendre en compte cette possibilité et ne pas retourn
 ## Prolongement: Le SNAKE
 On peut augmenter la complexité du programme en affichant un serpent à l'écran comme dans le jeu *snake*. Les coordonnées des pixels du serpent sont alors stockées dans une Liste `[(x1,y1),(x2,y2),...]` pour permettre leur affichage:
 
+### 1. afficher à partir des coordonnées
 ```python
-for coord in serpent:
-	display.set_pixel(coord[0],coord[1],9)
+for xi,yi in serpent:
+	display.set_pixel(xi,yi,9)
 ```
 
-{{< img src="../images/snake.GIF" caption="" >}}
+{{< img src="../images/snake.GIF" width="400" caption="" >}}
 
-A chaque déplacement, cela ajoute un pixel à la fin de la liste. Il s'agit de la tête du serpent. Il faut alors retirer le premier pixel (`serpent[0]`) si l'on veut que sa longueur reste constante.
+### 2. déplacer
+A chaque déplacement, cela insère un pixel au debut de la liste `serpent`. Il s'agit de la tête du serpent. 
+
+Pour **insérer** un élément en tête de liste, on peut utiliser la méthode de liste `insert(indice,valeur)`. *Exemple:*
+
+```python
+L=[(0,0),(1,1),(2,2)]
+L.insert(0,("a","b"))
+L
+# affiche
+[('a', 'b'), (0, 0), (1, 1), (2, 2)]
+```
+
+
+Il faut ensuite retirer le dernier pixel (`serpent[-1]`) si l'on veut que sa longueur reste constante:
 
 {{< img src="../images/depl_snake.png" caption="deplacement du serpent vers le bas" >}}
 
+Pour **retirer** un élément de la liste, on peut utiliser la méthode de liste `pop()`:
 
+```python
+L = [('a', 'b'), (0, 0), (1, 1), (2, 2)]
+L.pop()
+L
+# affiche
+[('a', 'b'), (0, 0), (1, 1)]
+```
+
+### 3. utiliser des fonctions
 Dans la boucle principale, une fois que la variable `direction`a été mise à jour, on ajoutera les lignes suivantes pour la gestion du deplacement du serpent:
 
 ```python
@@ -173,13 +224,10 @@ Dans la boucle principale, une fois que la variable `direction`a été mise à j
     # sous la forme d'un tupple (x,y)
 
 def ajoute_tete(S, x, y):
-    # ajoute un tupple (x,y) a la fin de la liste S 
+    # ajoute un tuple (x,y) au debut liste S, avec append
 
 def supprime_queue(S):
-    # decale toutes les valeurs de la liste S vers la gauche:
-    # a l'aide d'une boucle bornee sur les indices i:
-    # copie toutes les valeurs S[i+1] dans S[i]
-    # puis supprime le dernier element
+    # supprime le dernier element
 
 def affiche(S):
     # affiche tous les pixels du serpent
@@ -191,6 +239,10 @@ def affiche(S):
 
  * *interface*: Ce que réalisent les fonctions associées au type construit. Comment on les utilise.
  * *implémentation*: Programmation de ces fonctions.
+
+
+### 4. Aller plus loin
+Programmer le [jeu retro complet du Snake](https://fr.wikipedia.org/wiki/Snake_(genre_de_jeu_vidéo), avec l'apparition d'une *pomme* que le serpent doit *manger* pour gagner le jeu, sans se mordre la queue.
 
 # Annexe
 [^1]: boucle principale du programme `snake.py`

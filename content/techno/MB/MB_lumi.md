@@ -8,14 +8,14 @@ weight: 19
 ## Le projet 
 Le projet consiste à créer un motif lumineux sur la grille de DEL de la carte micro:bit. La nature du motif et l'intensité des DEL dépendra de la lumière ambiante: l'affichage sera plus lumineux si l'environnement est sombre.
 
-{{< img src="../images/soleillune.png" caption="clair- obscur" >}}
+{{< img src="../images/soleillune.png" width="400" caption="clair- obscur" >}}
 
 ## Prise en main du capteur
 Pour ce projet, le panneau de DEL peut être utilisé en capteur de luminosité basique en inversant la polarisation des DEL. 
 
 Celles-ci sont alors utilisées comme capteur de lumière.
 
-{{< img src="../images/DEL_lumi.png" >}}
+{{< img src="../images/DEL_lumi.png" width="400" >}}
 
 Le capteur de lumière de la micro:bit mesure la lumière dans une gamme allant de 0 (très sombre) à 255 (très lumineuse).
 
@@ -80,7 +80,7 @@ img = Image(motif)
 display.show(img)
 ```
 
-{{< img src="../images/lumi2.jpg" >}}
+{{< img src="../images/lumi2.jpg" width="400" >}}
 
 Le script suivant donne un carré de plus faible intensité:
 
@@ -91,7 +91,7 @@ img = Image(motif)
 display.show(img)
 ```
 
-{{< img src="../images/lumi1.jpg" >}}
+{{< img src="../images/lumi1.jpg" width="400" >}}
 
 
 > Adapter le script 1 pour afficher un carré très lumineux lorsqu'il fait sombre, ou faiblement lumineux lorsqu'il fait clair. Appeler ce nouveau script: *script 2*
@@ -167,7 +167,7 @@ def intensite(lumi):
 	>>> print(I)
 	9
 	"""
-	return int((255 - lumi)/255*9)
+	return ...
 ```
 
 2. La fonction `carre` qui prendra en paramètre la valeur `I`, retourne une chaine de caractères dans le bon format pour dessiner les contours d'un *carré* vide en son centre.
@@ -192,9 +192,17 @@ def carre(I):
 ## Prolongement 2: motif animé
 On pourra remplacer l'image fixe par une animation. Il faudra alterner avec 3 images successives, et attendre un delai de 100ms entre chaque. Utiliser pour cela la fonction `sleep(100)` entre chaque affichage.
 
-{{< img src="../images/lumi3.GIF" >}}
+{{< img src="../images/lumi3.GIF" width="400" >}}
 
 Et ajuster l'intensité lumineuse du motif affiché selon l'éclairage mesuré (voir script 4).
+
+# Portfolio
+*[Cahier de labo]*: Quelle instructions vont:
+
+* mesurer la luminosité ambiante?
+* réaliser un temps de pause dans le programme?
+* afficher un motif personnalisé?
+* gérer l'intensité lumineuse de l'affichage de ce motif?
 
 
 # Documentation

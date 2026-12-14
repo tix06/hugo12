@@ -21,29 +21,29 @@
     <meta itemprop="name" content="dataframes :: allophysique">
     <meta itemprop="description" content="calcul des caracteristique de l&#39;exoplanete">
     <meta itemprop="dateModified" content="2026-06-23T10:10:19+02:00">
-    <meta itemprop="wordCount" content="621">
+    <meta itemprop="wordCount" content="658">
     <title>dataframes :: allophysique</title>
-    <link href="/images/logo.png?1796194589" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1796194589" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1796194589" defer></script>
-    <script src="/js/search-lunr.js?1796194589" defer></script>
-    <script src="/js/search.js?1796194589" defer></script>
+    <link href="/images/logo.png?1797266777" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797266777" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797266777" defer></script>
+    <script src="/js/search-lunr.js?1797266777" defer></script>
+    <script src="/js/search.js?1797266777" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1796194589";
+      window.relearn.index_js_url="/searchindex.en.js?1797266777";
     </script>
-    <script src="/js/lunr/lunr.min.js?1796194589" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1796194589" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1796194589" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1796194589" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797266777" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797266777" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797266777" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1797266777" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1796194589" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796194589" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796194589" rel="stylesheet">
-    <link href="/css/theme.css?1796194589" rel="stylesheet">
-    <link href="/css/format-html.css?1796194589" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797266777" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797266777" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797266777" rel="stylesheet">
+    <link href="/css/theme.css?1797266777" rel="stylesheet">
+    <link href="/css/format-html.css?1797266777" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -116,7 +116,7 @@
 <nav class="TableOfContents">
   <ul>
     <li><a href="#importer-les-données-et-librairies-utiles">Importer les données et librairies utiles</a></li>
-    <li><a href="#planète-toi-270-01">Planète TOI 270-01</a>
+    <li><a href="#exploiter-la-courbe-de-transit">Exploiter la courbe de transit</a>
       <ul>
         <li><a href="#rayon-planete-a-partir-de-delta">Rayon planete a partir de delta</a></li>
         <li><a href="#vitesse-exoplanète-vp">Vitesse exoplanète Vp</a></li>
@@ -196,7 +196,8 @@
 </span></span><span class="line"><span class="cl"><span class="c1"># Constantes physiques</span>
 </span></span><span class="line"><span class="cl"><span class="n">G</span> <span class="o">=</span> <span class="mf">6.67e-11</span>                   <span class="c1"># m3 kg−1 s−2</span>
 </span></span><span class="line"><span class="cl"><span class="n">UA</span> <span class="o">=</span> <span class="mi">149597870700</span>              <span class="c1"># m</span></span></span></code></pre></div>
-<h2 id="planète-toi-270-01">Planète TOI 270-01<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="exploiter-la-courbe-de-transit">Exploiter la courbe de transit<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Les résultats sont donnés pour la <strong>Planète TOI 270-01</strong>. Il faudra adapter les calculs ci-dessous pour votre exoplanète.</p>
 <blockquote>
 <p>Utilisez le <em>notebook</em> pour placer les valeurs de <em>delta</em> et <em>tau</em> mesurées sur la <a href="../page13">courbe de transit</a></p>
 </blockquote>
@@ -215,27 +216,37 @@ Le résultat du calcul peut nécessiter l&rsquo;écriture d&rsquo;un format part
 </blockquote>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1">## Calcul du rayon planétaire    </span>
 </span></span><span class="line"><span class="cl"><span class="n">Rp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span> <span class="o">*</span> <span class="n">R_star</span>
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Rp = </span><span class="si">{:.3e}</span><span class="s2"> m.&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">Rp</span><span class="p">))</span>    
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Rp = </span><span class="si">{:5.3f}</span><span class="s2"> REarth.&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">Rp</span><span class="o">/</span><span class="n">REarth</span><span class="p">))</span> 
-</span></span><span class="line"><span class="cl"><span class="c1"># ---- affichage console --- #</span>
-</span></span><span class="line"><span class="cl"><span class="n">Rp</span> <span class="o">=</span> <span class="mf">1.708e+07</span> <span class="n">m</span><span class="o">.</span>
-</span></span><span class="line"><span class="cl"><span class="n">Rp</span> <span class="o">=</span> <span class="mf">2.681</span> <span class="n">REarth</span><span class="o">.</span> </span></span></code></pre></div>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Rp = </span><span class="si">{:.3e}</span><span class="s2"> m&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">Rp</span><span class="p">))</span>    
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Rp = </span><span class="si">{:5.3f}</span><span class="s2"> REarth&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">Rp</span><span class="o">/</span><span class="n">REarth</span><span class="p">))</span> </span></span></code></pre></div>
+<blockquote>
+<p>Executer: <strong>Maj + Enter</strong></p>
+</blockquote>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># ---- affichage console --- #
+</span></span><span class="line"><span class="cl">Rp = 1.708e+07 m
+</span></span><span class="line"><span class="cl">Rp = 2.681 REarth</span></span></code></pre></div>
 <h3 id="vitesse-exoplanète-vp">Vitesse exoplanète Vp<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-$$V_p = \tfrac{2 \times R_{star}}{\tau}$$<p>On peut vérifier que l&rsquo;on obtient:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># ---- affichage console --- #</span>
-</span></span><span class="line"><span class="cl"><span class="n">Vp</span> <span class="o">=</span> <span class="mf">1.120e+05</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span><span class="o">.</span>
-</span></span><span class="line"><span class="cl"><span class="n">Vp</span> <span class="o">=</span> <span class="mf">2382.170</span> <span class="n">V_merc</span><span class="o">.</span></span></span></code></pre></div>
+$$V_p = \tfrac{2 \times R_{star}}{\tau}$$<p>En langage python, le calcul sera:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">Vp</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">R_star</span> <span class="o">/</span> <span class="n">tau</span></span></span></code></pre></div>
+<blockquote>
+<p>Executer: <strong>Maj + Enter</strong></p>
+</blockquote>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># ---- affichage console --- #
+</span></span><span class="line"><span class="cl">Vp = 1.120e+05 m/s
+</span></span><span class="line"><span class="cl">Vp = 2382.170 V_merc</span></span></code></pre></div>
 <h3 id="rayon-orbite-planete">Rayon orbite planete<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-$$r = \tfrac{G \times M_star}{V_p^2}$$<h3 id="periode-revolution">Periode revolution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+$$r = \tfrac{G \times M_{star}}{V_p^2}$$<h3 id="periode-revolution">Periode revolution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 $$T = \tfrac{2\pi \times r}{V_p}$$<p><em>Format numérique</em>:</p>
 <p>Une fois que l&rsquo;on obtient T, en secondes, il peut être utile de représenter cette valeur en jours, heures, min, s:</p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">jours</span> <span class="o">=</span> <span class="n">T</span><span class="o">//</span><span class="p">(</span><span class="mi">3600</span><span class="o">*</span><span class="mi">24</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">T</span><span class="o">-</span><span class="n">jours</span><span class="o">*</span><span class="mi">24</span><span class="o">*</span><span class="mi">3600</span><span class="p">)</span><span class="o">//</span><span class="mi">3600</span>
 </span></span><span class="line"><span class="cl"><span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">T</span><span class="o">-</span><span class="n">jours</span><span class="o">*</span><span class="mi">24</span><span class="o">*</span><span class="mi">3600</span><span class="o">-</span><span class="n">h</span><span class="o">*</span><span class="mi">3600</span><span class="p">)</span><span class="o">//</span><span class="mi">60</span>
 </span></span><span class="line"><span class="cl"><span class="n">s</span> <span class="o">=</span> <span class="n">T</span><span class="o">-</span><span class="n">jours</span><span class="o">*</span><span class="mi">24</span><span class="o">*</span><span class="mi">3600</span><span class="o">-</span><span class="n">h</span><span class="o">*</span><span class="mi">3600</span><span class="o">-</span><span class="n">m</span><span class="o">*</span><span class="mi">60</span>
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;</span><span class="si">{:3.0f}</span><span class="s2"> j, </span><span class="si">{:3.0f}</span><span class="s2"> h, </span><span class="si">{:3.0f}</span><span class="s2"> min </span><span class="si">{:3.2f}</span><span class="s2"> s&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">jours</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">s</span><span class="p">))</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># ---- affichage console --- #</span>
-</span></span><span class="line"><span class="cl"><span class="mi">2</span> <span class="n">j</span><span class="p">,</span>  <span class="mi">11</span> <span class="n">h</span><span class="p">,</span>  <span class="mi">22</span> <span class="nb">min</span> <span class="mf">43.12</span> <span class="n">s</span></span></span></code></pre></div>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;</span><span class="si">{:3.0f}</span><span class="s2"> j, </span><span class="si">{:3.0f}</span><span class="s2"> h, </span><span class="si">{:3.0f}</span><span class="s2"> min </span><span class="si">{:3.2f}</span><span class="s2"> s&#34;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">jours</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">s</span><span class="p">))</span></span></span></code></pre></div>
+<blockquote>
+<p>Executer: <strong>Maj + Enter</strong></p>
+</blockquote>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># ---- affichage console --- #
+</span></span><span class="line"><span class="cl">2 j,  11 h,  22 min 43.12 s</span></span></code></pre></div>
 <blockquote>
 <p>Faire ces mêmes calculs pour chaque planète observable.</p>
 </blockquote>
@@ -678,9 +689,9 @@ $$T = \tfrac{2\pi \times r}{V_p}$$<p><em>Format numérique</em>:</p>
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1796194589"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796194589" defer></script>
-    <script src="/js/theme.js?1796194589" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797266777"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797266777" defer></script>
+    <script src="/js/theme.js?1797266777" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>

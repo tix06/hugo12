@@ -25,17 +25,17 @@ Elle possède dans sa version 2:
 La programmation se fait depuis un navigateur web en Block Editor pour les débutants ou en langage MicroPython pour les utilisateurs plus expérimentés.
 Le programme se télécharge depuis l'IDE en ligne et se copie simplement dans la micro:bit comme dans une clé USB (cordon USB vers micro-USB non inclus).
 
-# Utiliser l'editeur en ligne python.microbit.org
+## Utiliser l'editeur en ligne python.microbit.org
 Aller sur l'editeur à l'adresse suivante : [https://python.microbit.org/v/2.0](https://python.microbit.org/v/2.0)
 
-{{< img src="../images/editoronline.png" >}}
+{{< img src="../images/editoronline.png" width="400" >}}
 1. Saisir le script dans la fenêtre d'edition.
 2. Lui donner un nom (champ en haut à droite : *script name*).
 3. Charger le programme sur le disque dur de l'ordinateur : *Download* (l'extension est .hex)
 4. Deplacer le programme sur la carte microbit à l'aide de l'explorateur de fichiers.
 
-# Utiliser l'editeur Mu
-{{< img src="../images/helloworld.png" >}}
+## Utiliser l'editeur Mu
+{{< img src="../images/helloworld.png" width="400" >}}
 * Bouton **Mode** : <img src="../images/mu_mode.png" width="50px"> choisir l'editeur BBC microbit <img src="../images/mu_microbit.png" width="200px">
 * Saisir le script dans la fenêtre de script.
 * Faites une copie de votre script : <img src="../images/mu_save.png" width="50px">
@@ -43,15 +43,15 @@ Aller sur l'editeur à l'adresse suivante : [https://python.microbit.org/v/2.0](
 
 L'editeur aide à la saisie grâce à l'autocompletion. Selectionner le mot en python et valider avec la touche *Enter* du clavier.
 
-{{< img src="../images/autocompletion1.png" >}}
-{{< img src="../images/autocompletion2.png" >}}
+{{< img src="../images/autocompletion1.png" width="400" >}}
+{{< img src="../images/autocompletion2.png" width="400" >}}
 Lorsque l'on tape le nom d'une fonction qui est documentée, l'aide apparait à l'écran. C'est très utile pour savoir si la fonction prend des paramètres : 
 
-{{< img src="../images/documentation.png" >}}
+{{< img src="../images/documentation.png" width="400" >}}
 ## gestion des erreurs de syntaxe
 Une fois le programme chargé, il peut y avoir une erreur de syntaxe qui empêche son fonctionnement. Le message s'affiche sur l'écran de la carte microbit. Mais il peut être plus facile de lire ce message sur l'écran de l'ordinateur. Le bouton **REPL** fournit une console python avec affichage des messages à l'execution.
 
-{{< img src="../images/repl.png" >}}
+{{< img src="../images/repl.png" width="400" >}}
 # Un premier programme `Hello World`
 **Entrées/Sorties :**
 
@@ -72,7 +72,7 @@ while True:
 
 Ici, le programme affiche l'un ou l'autre des smileys, selon si le bouton A est pressé ou relâché.
 
-{{< img src="../images/mu_happy.png" caption="smiley HAPPY" >}}
+{{< img src="../images/mu_happy.png" width="400" caption="smiley HAPPY" >}}
 > Liste des images : [https://microbit-micropython.readthedocs.io/fr/latest/tutorials/images.html](https://microbit-micropython.readthedocs.io/fr/latest/tutorials/images.html)
 
 <br>
@@ -98,15 +98,25 @@ for x in range(5):
 x,y : int, valeur de 0 à 4<br>
 b : int, 0 à 9 (intensité lumineuse de la diode en x,y)
 
-# Application: *Dessine ton LOGO* (SNT)
-Lien vers {{< a link="/SNT/img_num/page3/" caption="l'énoncé en ligne" >}}
+# Portfolio
+*[Cahier de labo]*: Quelle instructions vont:
 
-Lien vers le{{< a link="/pdf/SNT/TP_intro_MB.pdf" caption="Document pdf à rendre" >}}
-{{< img src="../images/TP.png" >}}
+* Gérer le fonctionnement en continu du programme?
+* d'utiliser les boutons de la carte microbit?
+* afficher de manière statique un caractère, un logo de la banque d'images?
+* créer un affichage déroulant?
 
-# Application: *Capteur de luminosité* (1ere NSI)
+# Suite
+<!--
+## Application: *Dessine ton LOGO* (SNT)
+Lien vers {{< a link="/SNT/img_num/page3/" width="400" caption="l'énoncé en ligne" >}}
+
+Lien vers le{{< a link="/pdf/SNT/TP_intro_MB.pdf" width="400" caption="Document pdf à rendre" >}}
+{{< img src="../images/TP.png" width="400" >}}
+-->
+### Application 1: *Capteur de luminosité* (1ere NSI)
 Lien vers {{< a link="../MB_lumi/" caption="l'énoncé en ligne" >}}
-# Application: *niveau à bulle 2D* (Term NSI)
+### Application 2: *niveau à bulle et jeu utilisant l'acceleromètere* (1ere et Term NSI)
 Lien vers {{< a link="../MB_bulles/" caption="l'énoncé en ligne" >}}
 
 
