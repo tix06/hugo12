@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatismes : parcourir une liste chaînée</title>
+<style>
+  :root {
+    --fond: #f6f7fb;
+    --carte: #ffffff;
+    --texte: #1f2430;
+    --doux: #5b6272;
+    --bord: #d9dce5;
+    --accent: #3b5bdb;
+    --accent-clair: #e8edff;
+    --ok: #2b8a3e;
+    --ok-clair: #e6f4ea;
+    --ko: #c92a2a;
+    --ko-clair: #fdecec;
+    --code-fond: #1e2230;
+    --code-texte: #e6e9f2;
+    --mot: #c792ea;
+    --fn: #82aaff;
+    --chaine: #c3e88d;
+    --commentaire: #8a93a8;
+    --const: #f78c6c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.55;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  header h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--doux); }
+  .carte {
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 20px;
+  }
+  h2 { font-size: 1.25rem; margin: 0 0 8px; }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+  .consigne { color: var(--doux); margin-top: 0; }
+  pre.code {
+    background: var(--code-fond);
+    color: var(--code-texte);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin: 10px 0;
+  }
+  .mot { color: var(--mot); }
+  .fn { color: var(--fn); }
+  .chaine { color: var(--chaine); }
+  .com { color: var(--commentaire); font-style: italic; }
+  .const { color: var(--const); }
+  pre.code select {
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: #2b3145;
+    color: #ffffff;
+    border: 2px dashed #7c8bb5;
+    border-radius: 5px;
+    padding: 1px 4px;
+    cursor: pointer;
+  }
+  pre.code select:focus { outline: 2px solid var(--fn); outline-offset: 1px; }
+  pre.code select.juste { border: 2px solid #69db7c; background: #24452d; }
+  pre.code select.faux { border: 2px solid #ff8787; background: #4a2626; }
+  .num {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 4px;
+    margin-right: 2px;
+    border-radius: 4px;
+    background: #3b4260;
+    color: #c5cbe0;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .schema {
+    font-family: ui-monospace, Consolas, monospace;
+    background: var(--accent-clair);
+    border-radius: 8px;
+    padding: 10px 14px;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 0.9rem;
+  }
+  .explications { margin: 8px 0 0; padding-left: 0; list-style: none; }
+  .explications li {
+    border-left: 4px solid var(--bord);
+    padding: 6px 10px;
+    margin: 6px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .explications li.juste { border-color: var(--ok); background: var(--ok-clair); }
+  .explications li.faux { border-color: var(--ko); background: var(--ko-clair); }
+  .question { margin: 16px 0; padding: 14px 16px; border: 1px solid var(--bord); border-radius: 8px; }
+  .question p.enonce { margin: 0 0 8px; font-weight: 600; }
+  .question code, .explications code, .consigne code, p code, li code {
+    font-family: ui-monospace, Consolas, monospace;
+    background: #eef0f6;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  .choix label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .choix label:hover { background: #f1f3f9; }
+  .choix input { margin-top: 5px; }
+  .choix label.juste { background: var(--ok-clair); outline: 2px solid var(--ok); }
+  .choix label.faux { background: var(--ko-clair); outline: 2px solid var(--ko); }
+  .retour { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #f1f3f9; }
+  .retour.visible { display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+  }
+  button:hover { filter: brightness(1.08); }
+  button.secondaire { background: #e4e7ef; color: var(--texte); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .score { font-weight: 700; }
+  .bilan { text-align: center; }
+  .bilan .grand { font-size: 2rem; font-weight: 800; margin: 4px 0; }
+  .alerte { color: var(--ko); font-weight: 600; }
+  @media (max-width: 600px) {
+    pre.code { font-size: 0.82rem; }
+    pre.code select { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Automatismes : parcourir une liste chaînée</h1>
+  <p>Projet <em>Les mondes de Pixel</em> · Terminale NSI · 2 exercices</p>
+</header>
+
+<!-- ============================================================ -->
+<section class="carte">
+  <h2>Rappel : les classes du jeu</h2>
+  <p class="consigne">Chaque univers du jeu est un <strong>maillon</strong>. La liste chaînée garde une référence vers le premier maillon (<code>debut</code>) et vers le dernier (<code>fin</code>).</p>
+<pre class="code"><span class="mot">class</span> <span class="fn">Maillon</span>:
+    <span class="mot">def</span> <span class="fn">__init__</span>(self, univers):
+        self.nom = univers[<span class="chaine">"nom"</span>]
+        self.defi = univers[<span class="chaine">"defi"</span>]
+        self.reponse = univers[<span class="chaine">"reponse"</span>]
+        self.resolu = <span class="const">False</span>
+        self.sortie_decouverte = <span class="const">False</span>
+        self.suiv = <span class="const">None</span>     <span class="com"># maillon suivant</span>
+        self.prec = <span class="const">None</span>     <span class="com"># maillon précédent</span>
+
+
+<span class="mot">class</span> <span class="fn">Liste</span>:
+    <span class="mot">def</span> <span class="fn">__init__</span>(self):
+        self.debut = <span class="const">None</span>    <span class="com"># premier maillon</span>
+        self.fin = <span class="const">None</span>      <span class="com"># dernier maillon</span></pre>
+  <p>Avec les univers fournis, la liste <code>jeu</code> ressemble à ceci :</p>
+  <div class="schema">jeu.debut                                              jeu.fin
+   |                                                      |
+   v                                                      v
+[souterrains] &lt;--&gt; [désert de dunes] &lt;--&gt; [forêt suspendue] --&gt; None</div>
+</section>
+
+<!-- ============================================================ -->
+<section class="carte" id="ex1">
+  <h2>Exercice 1 – Afficher les univers</h2>
+  <p class="consigne">On veut écrire la méthode <code>afficher(self)</code> de la classe <code>Liste</code>, qui affiche le nom de chaque univers, du premier au dernier. La liste est supposée non vide.</p>
+
+  <h3>A. Compléter la méthode</h3>
+  <p class="consigne">Choisir le bon contenu dans chaque champ.</p>
+<pre class="code">    <span class="mot">def</span> <span class="fn">afficher</span>(self):
+        M = <span class="num">1</span><select data-champ="1-1" data-reponse="self.debut" aria-label="champ 1">
+            <option value="">……</option><option>self</option><option>self.fin</option><option>self.debut</option><option>Maillon()</option></select>
+        <span class="mot">while</span> <span class="num">2</span><select data-champ="1-2" data-reponse="not M.suiv is None" aria-label="champ 2">
+            <option value="">……</option><option>M.suiv is None</option><option>not M.suiv is None</option><option>not self.debut is None</option><option>M.suiv</option></select>:
+            <span class="fn">print</span>(<span class="num">3</span><select data-champ="1-3" data-reponse="M.nom" aria-label="champ 3">
+            <option value="">……</option><option>M</option><option>self.nom</option><option>M.suiv.nom</option><option>M.nom</option></select>)
+            <span class="num">4</span><select data-champ="1-4" data-reponse="M = M.suiv" aria-label="champ 4">
+            <option value="">……</option><option>M.suiv = M</option><option>M = M.suiv</option><option>self.debut = M.suiv</option><option>M = self.debut.suiv</option></select>
+        <span class="fn">print</span>(<span class="num">5</span><select data-champ="1-5" data-reponse="M.nom" aria-label="champ 5">
+            <option value="">……</option><option>M.nom</option><option>M.suiv.nom</option><option>self.fin.suiv</option><option>None</option></select>)</pre>
+  <ul class="explications" id="expl-1"></ul>
+
+  <h3>B. Comprendre la méthode</h3>
+  <div id="qcm-1"></div>
+
+  <div class="actions">
+    <button type="button" id="verif-1">Vérifier l'exercice 1</button>
+    <span class="score" id="score-1"></span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="carte" id="ex2">
+  <h2>Exercice 2 – La méthode <code>jouer(self)</code></h2>
+  <p class="consigne">La méthode <code>jouer(self)</code> fait traverser au joueur tous les univers, du premier au dernier. Elle reprend le même principe que <code>afficher</code> : un maillon courant <code>M</code> qui avance dans la liste.</p>
+  <p class="consigne">On dispose de la fonction <code>jouer_univers(M)</code> de l'interface : elle pose au joueur les questions de l'univers <code>M</code>, puis met à jour <code>M.resolu</code> et <code>M.sortie_decouverte</code>. Le joueur ne passe à l'univers suivant que s'il a <strong>résolu le défi et découvert la sortie</strong>. Sinon, il rejoue le même univers.</p>
+
+  <h3>A. Compléter la méthode</h3>
+<pre class="code">    <span class="mot">def</span> <span class="fn">jouer</span>(self):
+        M = <span class="num">1</span><select data-champ="2-1" data-reponse="self.debut" aria-label="champ 1">
+            <option value="">……</option><option>self.debut</option><option>self.fin</option><option>None</option><option>self.debut.suiv</option></select>
+        <span class="mot">while</span> <span class="num">2</span><select data-champ="2-2" data-reponse="not M.suiv is None" aria-label="champ 2">
+            <option value="">……</option><option>not M is None</option><option>M.resolu</option><option>not M.suiv is None</option><option>M.suiv is None</option></select>:
+            jouer_univers(M)
+            <span class="mot">if</span> <span class="num">3</span><select data-champ="2-3" data-reponse="M.resolu and M.sortie_decouverte" aria-label="champ 3">
+            <option value="">……</option><option>M.resolu or M.sortie_decouverte</option><option>M.resolu and M.sortie_decouverte</option><option>not M.resolu</option><option>M.suiv is None</option></select>:
+                <span class="num">4</span><select data-champ="2-4" data-reponse="M = M.suiv" aria-label="champ 4">
+            <option value="">……</option><option>M = M.prec</option><option>M.suiv = M</option><option>M = M.suiv</option><option>M = self.debut</option></select>
+        <span class="com"># M est maintenant le dernier univers</span>
+        <span class="mot">while</span> <span class="num">5</span><select data-champ="2-5" data-reponse="not (M.resolu and M.sortie_decouverte)" aria-label="champ 5">
+            <option value="">……</option><option>M.resolu and M.sortie_decouverte</option><option>not M.suiv is None</option><option>not (M.resolu and M.sortie_decouverte)</option><option>M is None</option></select>:
+            jouer_univers(M)
+        <span class="fn">print</span>(<span class="chaine">"Bravo, tu as terminé tous les univers !"</span>)</pre>
+  <ul class="explications" id="expl-2"></ul>
+
+  <h3>B. Comprendre la méthode</h3>
+  <div id="qcm-2"></div>
+
+  <div class="actions">
+    <button type="button" id="verif-2">Vérifier l'exercice 2</button>
+    <span class="score" id="score-2"></span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section class="carte bilan" id="bilan">
+  <h2>Bilan</h2>
+  <p class="grand" id="score-total">– / –</p>
+  <p id="message-total">Vérifiez les deux exercices pour obtenir votre score.</p>
+  <div class="actions" style="justify-content:center">
+    <button type="button" class="secondaire" id="recommencer">Recommencer</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ------------------------------------------------------------------
+// Explications des champs à compléter
+// ------------------------------------------------------------------
+const EXPLICATIONS_CHAMPS = {
+  "1-1": "On part du premier maillon : <code>M = self.debut</code>. On utilise une variable <code>M</code> pour ne pas modifier <code>self.debut</code>, sinon on perdrait le début de la liste.",
+  "1-2": "On continue tant que <code>M</code> a un suivant : <code>not M.suiv is None</code>. La boucle s'arrête quand <code>M</code> est le dernier maillon.",
+  "1-3": "On affiche le nom de l'univers courant : <code>M.nom</code>. <code>M</code> seul afficherait l'objet, pas son nom.",
+  "1-4": "On passe au maillon suivant : <code>M = M.suiv</code>. C'est <code>M</code> qui change, la liste n'est pas modifiée.",
+  "1-5": "À la sortie de la boucle, <code>M</code> est le dernier maillon, qui n'a pas encore été affiché : <code>print(M.nom)</code>.",
+  "2-1": "Comme pour <code>afficher</code>, le joueur commence au premier univers : <code>M = self.debut</code>.",
+  "2-2": "On reste dans la boucle tant que l'univers courant n'est pas le dernier : <code>not M.suiv is None</code>.",
+  "2-3": "Pour quitter l'univers, il faut le défi résolu <strong>et</strong> la sortie découverte : <code>M.resolu and M.sortie_decouverte</code>.",
+  "2-4": "Si les conditions sont remplies, le joueur avance : <code>M = M.suiv</code>. Sinon, <code>M</code> ne change pas et le joueur rejoue le même univers.",
+  "2-5": "Le dernier univers est joué après la boucle (comme le dernier <code>print</code> de <code>afficher</code>) : on rejoue tant qu'il n'est <strong>pas</strong> terminé, d'où <code>not (M.resolu and M.sortie_decouverte)</code>."
+};
+
+// ------------------------------------------------------------------
+// Questions à choix multiples
+// ------------------------------------------------------------------
+const QCM = {
+  1: [
+    {
+      enonce: "Que produit <code>jeu.afficher()</code> avec la liste du rappel ?",
+      choix: [
+        "souterrains, puis désert de dunes (la forêt n'est pas affichée)",
+        "souterrains, désert de dunes, forêt suspendue",
+        "forêt suspendue, désert de dunes, souterrains",
+        "souterrains, affiché sans fin"
+      ],
+      bonne: 1,
+      explication: "La boucle affiche les deux premiers univers, puis le <code>print</code> placé après la boucle affiche le dernier : on obtient les trois univers dans l'ordre."
+    },
+    {
+      enonce: "Pourquoi y a-t-il un <code>print(M.nom)</code> après la boucle ?",
+      choix: [
+        "Il est inutile, il affiche une deuxième fois le dernier univers",
+        "Pour afficher <code>None</code> à la fin de la liste",
+        "Parce que la boucle s'arrête sur le dernier maillon sans l'avoir affiché",
+        "Pour revenir au début de la liste"
+      ],
+      bonne: 2,
+      explication: "La condition <code>not M.suiv is None</code> devient fausse quand <code>M</code> est le dernier maillon : on sort de la boucle avant de l'avoir affiché."
+    },
+    {
+      enonce: "On oublie la ligne <code>M = M.suiv</code>. Que se passe-t-il ?",
+      choix: [
+        "La méthode affiche « souterrains » sans jamais s'arrêter",
+        "La méthode affiche seulement « souterrains », puis s'arrête",
+        "Python signale une erreur",
+        "La méthode n'affiche rien"
+      ],
+      bonne: 0,
+      explication: "<code>M</code> reste sur le premier maillon : la condition de la boucle reste toujours vraie. C'est une boucle infinie."
+    },
+    {
+      enonce: "Pourquoi écrit-on <code>M = M.suiv</code> plutôt que <code>self.debut = self.debut.suiv</code> ?",
+      choix: [
+        "Les deux sont équivalents",
+        "<code>self.debut</code> ne peut pas être modifié en Python",
+        "Pour aller plus vite",
+        "Sinon, on perdrait la référence vers le premier maillon : la liste serait « vidée » après l'affichage"
+      ],
+      bonne: 3,
+      explication: "Modifier <code>self.debut</code> déplacerait le début de la liste. Après l'affichage, <code>jeu.debut</code> désignerait le dernier univers. La variable <code>M</code> sert justement à parcourir la liste sans la modifier."
+    }
+  ],
+  2: [
+    {
+      enonce: "Dans le premier univers, le joueur résout le défi mais ne trouve pas la sortie. Quel univers joue-t-il ensuite ?",
+      choix: [
+        "Le désert de dunes",
+        "De nouveau les souterrains",
+        "La forêt suspendue",
+        "Aucun : la partie est terminée"
+      ],
+      bonne: 1,
+      explication: "La condition <code>M.resolu and M.sortie_decouverte</code> est fausse : <code>M</code> ne change pas, et au tour de boucle suivant <code>jouer_univers(M)</code> rejoue les souterrains."
+    },
+    {
+      enonce: "On remplace <code>and</code> par <code>or</code> dans le test du <code>if</code>. Quelle est la conséquence ?",
+      choix: [
+        "Aucune",
+        "Le joueur ne peut plus jamais avancer",
+        "Le joueur peut passer à l'univers suivant en ayant seulement résolu le défi, ou seulement trouvé la sortie",
+        "Python signale une erreur"
+      ],
+      bonne: 2,
+      explication: "Avec <code>or</code>, une seule des deux conditions suffit pour avancer : la règle du jeu n'est plus respectée."
+    },
+    {
+      enonce: "Règle des vies : le joueur a perdu toutes ses vies et doit revenir à l'univers précédent. Quelle instruction convient ?",
+      choix: [
+        "<code>M = M.prec</code>, à condition que <code>M.prec</code> ne soit pas <code>None</code>",
+        "<code>M.prec = M</code>",
+        "<code>M = M.prec</code>, sans autre précaution",
+        "<code>M = self.debut</code>"
+      ],
+      bonne: 0,
+      explication: "C'est le lien <code>prec</code> de la liste doublement chaînée qui permet de reculer. Dans le premier univers, <code>M.prec</code> vaut <code>None</code> : il faut traiter ce cas limite, sinon <code>M</code> vaudrait <code>None</code> et le jeu planterait."
+    },
+    {
+      enonce: "Règle du passage secret : le joueur saute l'univers suivant. Quelle instruction le fait avancer de deux univers <strong>sans modifier la liste</strong> ?",
+      choix: [
+        "<code>M.suiv = M.suiv.suiv</code>",
+        "<code>M = M.suiv.suiv</code>",
+        "<code>M = M.suiv + 2</code>",
+        "<code>self.debut = M.suiv.suiv</code>"
+      ],
+      bonne: 1,
+      explication: "<code>M = M.suiv.suiv</code> déplace seulement le joueur. <code>M.suiv = M.suiv.suiv</code> modifierait un lien : l'univers sauté serait supprimé de la liste ! Attention aussi au cas où <code>M.suiv.suiv</code> n'existe pas."
+    }
+  ]
+};
+
+// ------------------------------------------------------------------
+// Construction des questions
+// ------------------------------------------------------------------
+function construireQCM(numEx) {
+  const zone = document.getElementById("qcm-" + numEx);
+  zone.innerHTML = "";
+  QCM[numEx].forEach((q, i) => {
+    const bloc = document.createElement("div");
+    bloc.className = "question";
+    const nom = "q" + numEx + "-" + i;
+    let html = `<p class="enonce">${numEx}.${i + 1} – ${q.enonce}</p><div class="choix">`;
+    q.choix.forEach((c, j) => {
+      html += `<label><input type="radio" name="${nom}" value="${j}"> <span>${c}</span></label>`;
+    });
+    html += `</div><div class="retour" id="retour-${nom}"></div>`;
+    bloc.innerHTML = html;
+    zone.appendChild(bloc);
+  });
+}
+
+// ------------------------------------------------------------------
+// Vérification d'un exercice
+// ------------------------------------------------------------------
+const scores = {};
+
+function verifier(numEx) {
+  const selects = document.querySelectorAll(`#ex${numEx} select`);
+  const questions = QCM[numEx];
+
+  // tout doit être rempli
+  const champsVides = [...selects].filter(s => s.value === "").length;
+  const questionsVides = questions.filter((q, i) =>
+    !document.querySelector(`input[name="q${numEx}-${i}"]:checked`)).length;
+  const zoneScore = document.getElementById("score-" + numEx);
+  if (champsVides + questionsVides > 0) {
+    zoneScore.innerHTML = `<span class="alerte">Il reste ${champsVides} champ(s) et ${questionsVides} question(s) sans réponse.</span>`;
+    return;
+  }
+
+  let points = 0;
+  const total = selects.length + questions.length;
+
+  // champs du code
+  const liste = document.getElementById("expl-" + numEx);
+  liste.innerHTML = "";
+  selects.forEach((s, k) => {
+    const juste = s.value === s.dataset.reponse;
+    if (juste) points++;
+    s.classList.add(juste ? "juste" : "faux");
+    s.disabled = true;
+    const li = document.createElement("li");
+    li.className = juste ? "juste" : "faux";
+    li.innerHTML = `<strong>Champ ${k + 1} : ${juste ? "juste" : "faux"}.</strong> `
+      + (juste ? "" : `Réponse attendue : <code>${s.dataset.reponse}</code>. `)
+      + EXPLICATIONS_CHAMPS[s.dataset.champ];
+    liste.appendChild(li);
+  });
+
+  // questions
+  questions.forEach((q, i) => {
+    const nom = `q${numEx}-${i}`;
+    const coche = document.querySelector(`input[name="${nom}"]:checked`);
+    const choisi = Number(coche.value);
+    const juste = choisi === q.bonne;
+    if (juste) points++;
+    document.querySelectorAll(`input[name="${nom}"]`).forEach(inp => {
+      inp.disabled = true;
+      const v = Number(inp.value);
+      if (v === q.bonne) inp.parentElement.classList.add("juste");
+      else if (v === choisi) inp.parentElement.classList.add("faux");
+    });
+    const retour = document.getElementById("retour-" + nom);
+    retour.innerHTML = `<strong>${juste ? "Juste" : "Faux"}.</strong> ${q.explication}`;
+    retour.classList.add("visible");
+  });
+
+  scores[numEx] = { points, total };
+  zoneScore.textContent = `Score : ${points} / ${total}`;
+  document.getElementById("verif-" + numEx).disabled = true;
+  majBilan();
+}
+
+function majBilan() {
+  const totalEx = Object.keys(QCM).length;
+  const faits = Object.values(scores);
+  const pts = faits.reduce((a, s) => a + s.points, 0);
+  const tot = faits.reduce((a, s) => a + s.total, 0);
+  document.getElementById("score-total").textContent = `${pts} / ${tot}`;
+  const msg = document.getElementById("message-total");
+  if (faits.length < totalEx) {
+    msg.textContent = "Il reste un exercice à vérifier.";
+  } else if (pts === tot) {
+    msg.textContent = "Parfait ! Vous maîtrisez le parcours d'une liste chaînée.";
+  } else if (pts >= 0.7 * tot) {
+    msg.textContent = "Bien ! Relisez les explications des réponses fausses.";
+  } else {
+    msg.textContent = "Relisez les explications, puis recommencez.";
+  }
+}
+
+function recommencer() {
+  document.querySelectorAll("select").forEach(s => {
+    s.value = "";
+    s.disabled = false;
+    s.classList.remove("juste", "faux");
+  });
+  Object.keys(QCM).forEach(n => {
+    construireQCM(n);
+    document.getElementById("expl-" + n).innerHTML = "";
+    document.getElementById("score-" + n).textContent = "";
+    document.getElementById("verif-" + n).disabled = false;
+    delete scores[n];
+  });
+  document.getElementById("score-total").textContent = "– / –";
+  document.getElementById("message-total").textContent = "Vérifiez les deux exercices pour obtenir votre score.";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ------------------------------------------------------------------
+// Démarrage
+// ------------------------------------------------------------------
+Object.keys(QCM).forEach(n => {
+  construireQCM(n);
+  document.getElementById("verif-" + n).addEventListener("click", () => verifier(n));
+});
+document.getElementById("recommencer").addEventListener("click", recommencer);
+</script>
+</body>
+</html>
