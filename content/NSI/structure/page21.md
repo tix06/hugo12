@@ -15,9 +15,10 @@ weight: 36
 * les Piles: une structure linéaire: [Lien](../page2)
 * TP sur les Piles: [Lien](../page22)
 * autres structures linéaires: [Lien](../page21)
-* TP Files [pdf](/pdf/NSI/enonce_tp_files.pdf)
-* TP Listes chainées [pdf]()
-* TP Jeu de dominos: [Lien](../page33)
+* TP Files [pdf](/pdf/NSI/files_enonce_tp.pdf)
+* TP Listes chainées [pdf](/pdf/NSI/listes_chainees_enonce_tp.pdf)
+* TP Jeu de dominos: en console: [Lien](../page33), version [pdf](/pdf/NSI/POO_exercices_2024.pdf), avec interface [graphique](/nsi/tp/page4/)
+* mini projet sur les listes chainées: [pdf](/scripts/listes_superMario/guide_projet_mondes_de_pixel.pdf)
 
 *Et plusieurs notebooks:*
 

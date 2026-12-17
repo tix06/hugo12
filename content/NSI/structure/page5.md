@@ -20,7 +20,7 @@ Ce cours comporte plusieurs pages:
 # Graphes
 Les graphes et les arbres permettent de construire des schémas qui mettent en évidence une structure sur des données.
 
-{{< img src="../images/graphe_intro.png" alt="modelisation reseau social" caption="graphe modelisant un reseau social" >}}
+{{< img src="../images/graphe_intro.png" width="400" alt="modelisation reseau social" caption="graphe modelisant un reseau social" >}}
 
 ## Complexité et morphologie d'un graphe - définitions
 
@@ -36,7 +36,7 @@ L'ensemble E de liens peut être vu comme une relation **R** sur V &#xD7; V. Il 
 
 * Lorsque cette relation n'est pas symétrique, le graphe est dit **orienté**. On parle alors *d'arc* entre deux sommets.
 
-{{< img src="../images/fig54.png" alt="graphe orienté/non orienté" caption="graphe orienté/non orienté" >}}
+{{< img src="../images/fig54.png" width="400" alt="graphe orienté/non orienté" caption="graphe orienté/non orienté" >}}
 Un **chemin** C est une **suite consécutive d'arêtes**: C = {s<sub>0</sub>s<sub>1</sub>, s<sub>1</sub>s<sub>2</sub>, ..., s<sub>k-1</sub>s<sub>k</sub>} avec C &sub; E.
 
 
@@ -46,17 +46,17 @@ Un graphe peut servir à modéliser un reseau d'ordinateurs, un reseau social, l
 
 Lorsqu'un graphe non orienté est en *un seul morceau*, c'est à dire lorsqu'il existe pour tous sommets s<sub>1</sub> et s<sub>2</sub> un chemin les reliant, le graphe est dit **connexe**.
 
-{{< img src="../images/connexe.png" alt="graphes connexe/non connexe" caption="graphes connexe/non connexe" >}}
+{{< img src="../images/connexe.png" width="400" alt="graphes connexe/non connexe" caption="graphes connexe/non connexe" >}}
 
 
 Des **poids** peuvent être associés aux liens d'un graphe, par exemple pour représenter la distance. Il s'agit alors d'un **graphe pondéré**.
 
 
-{{< img src="../images/fig1.png" alt="exemple de graphe pondéré" caption="exemple de graphe pondéré" >}}
+{{< img src="../images/fig1.png" width="400" alt="exemple de graphe pondéré" caption="exemple de graphe pondéré" >}}
 Et lorsqu'un chemin mène d'un sommet s à lui-même, on parle de **cycle**.
 
 
-{{< img src="../images/fig7.png" alt="cycle dans un graphe" caption="cycle dans un graphe" >}}
+{{< img src="../images/fig7.png" width="400" alt="cycle dans un graphe" caption="cycle dans un graphe" >}}
 
 ## Mesures sur un graphe
 * **Ordre**: le nombre de ses sommets
@@ -114,7 +114,7 @@ $$\begin{pmatrix} 0 & 1 & 1 & 0 \\\ 1 & 0 & 1 & 1 \\\ 1 & 1 & 0 & 1 \\\ 0 & 1 & 
 Avec la premiere sous-liste [0, 1, 1, 0] le sommet 0 est lié aux sommets 1 et 2, ce qui est signifié par le *1* aux index 1 et 2.
 
 
-{{< img src="../images/fig51.png" alt="graphe correspondant à la matrice M" caption="graphe correspondant à la matrice M" >}}
+{{< img src="../images/fig51.png" width="400" alt="graphe correspondant à la matrice M" caption="graphe correspondant à la matrice M" >}}
 Cette représentation en matrice est particulièrement adaptée aux *graphes pondérés*. On remplace alors le *1* dans la matrice par le poids de l'arête.
 
 > *Question:* représenter le graphe pondéré dont la matrice d'adjacence est donnée ci-dessous:
@@ -126,17 +126,17 @@ Une matrice d'adjacence peut aussi indiquer la distance entre sommets. Soit le r
 
 
 
-{{< img src="../images/reseau1.png" caption="un reseau social" >}}
+{{< img src="../images/reseau1.png" width="400" caption="un reseau social" >}}
 
 Exemple issu de la page [PythonLycee - auteur Franck CHEVRIER](https://notebook.basthon.fr/?from=https://raw.githubusercontent.com/PythonLycee/PyLyc/master/SNT_Graphes_Reseaux_Sociaux_vd.ipynb)
 
 Simplifions la représentation de ce reseau social en un *Graphe*:
 
-{{< img src="../images/reseau2.png" caption="avec etiquettes aux sommets" >}}
+{{< img src="../images/reseau2.png" width="400" caption="avec etiquettes aux sommets" >}}
 
 Et utilisons la matrice d'adjacence pour indiquer le plus cours chemin  d'un sommet à l'autre.
 
-{{< img src="../images/reseau3.png" caption="matrice des distances entre sommets" >}}
+{{< img src="../images/reseau3.png" width="400" caption="matrice des distances entre sommets" >}}
 
 Ainsi, une fois la matrice établie, nous pouvons en déduire le **diamètre** de ce graphe (*plus grande longueur entre 2 sommets du graphe*). Ici, cette distance vaut 3.
 
@@ -148,13 +148,13 @@ On utilisera un *dictionnaire* comme structure de données. Les clés étant les
 D = {'a': [ 'b', 'c'], 'b': [ 'a', 'c', 'd'], 'c': [ 'a', 'b', 'd'], 'd' : [ 'b', 'c']}
 
 
-{{< img src="../images/fig52.png" alt="graphe correspondant au dictionnaire D" caption="graphe correspondant au dictionnaire D" >}}
+{{< img src="../images/fig52.png" width="400" alt="graphe correspondant au dictionnaire D" caption="graphe correspondant au dictionnaire D" >}}
 > *Question:* Représenter la matrice d'adjacence équivalente.
 
 ### Liste (chainée) de successeurs
 Cette représentation est particulièrement adaptée aux *graphes orientés*.
 
-{{< img src="../images/fig55.png" alt="graphe orienté" caption="graphe orienté" >}}
+{{< img src="../images/fig55.png" width="400" alt="graphe orienté" caption="graphe orienté" >}}
 On peut représenter un graphe avec une liste chaînée des successeurs: 
 
 *sommet => liste de sommets liés suivants*
@@ -172,19 +172,19 @@ Le sommet 0 aura alors 2 successeurs, les noeuds 1 et 2.
 
 L'implémentation utilise le même principe que pour une [liste chainée linéaire](/docs/NSI/structure/page21/). Sauf qu'ici, le nombre de successeur est supposé être supérieur à 1. 
 
-Il y aura alors plus d'un attribut `suiv`. Supposons que le *degré sortant maximum* est égal à 3:
+On utilisera alors une liste pour l'attribut `suiv`.  
 
 ```python
 class Sommet:
-	def __init__(self,val,suiv1=None,suiv2=None,suiv3=None):
+	def __init__(self,val):
 		self.val = val # etiquette du sommet
-		self.suiv1 = suiv1
-		self.suiv2 = suiv2
-		self.suiv3 = suiv3
+		self.suiv = []
 
 S2 = Sommet(2)
 S1 = Sommet(1)
-S0 = Sommet(0,1,2)
+S0 = Sommet(0)
+S0.suiv.append(1)
+S0.suiv.append(2)
 ```
 
 ### Liste (chainée) de predecesseurs
@@ -203,11 +203,12 @@ Il peut être necessaire d'établir aussi, pour chaque sommet, une liste de pred
 > *Question:* Compléter la liste de prédécesseurs
 
 
-# Modéliser le réseau internet
+## Suite
+* **Modéliser le réseau internet**
 
 [Lien vers la page: réseau internet](/docs/NSI/architecture/page3/)
 
-# Cas particulier d'un arbre: un graphe hierarchique
+* **Cas particulier d'un arbre: un graphe hierarchique**
 
 [Lien vers la page *arbres*](/docs/NSI/structure/page4/)
 

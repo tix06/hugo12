@@ -26,7 +26,7 @@ La programmation se fait depuis un navigateur web en Block Editor pour les débu
 Le programme se télécharge depuis l'IDE en ligne et se copie simplement dans la micro:bit comme dans une clé USB (cordon USB vers micro-USB non inclus).
 
 ## Utiliser l'editeur en ligne python.microbit.org
-Aller sur l'editeur à l'adresse suivante : [https://python.microbit.org/v/2.0](https://python.microbit.org/v/2.0)
+Aller sur l'editeur à l'adresse suivante : [https://python.microbit.org/v/2.0](https://python.microbit.org/v/3.0)
 
 {{< img src="../images/editoronline.png" width="400" >}}
 1. Saisir le script dans la fenêtre d'edition.
@@ -102,8 +102,9 @@ b : int, 0 à 9 (intensité lumineuse de la diode en x,y)
 *[Cahier de labo]*: Quelle instructions vont:
 
 * Gérer le fonctionnement en continu du programme?
-* d'utiliser les boutons de la carte microbit?
+* permettre d'utiliser les boutons de la carte microbit?
 * afficher de manière statique un caractère, un logo de la banque d'images?
+* allumer un pixel à la position x,y d'intensité maximale, à l'écran?
 * créer un affichage déroulant?
 
 # Suite
@@ -114,9 +115,12 @@ Lien vers {{< a link="/SNT/img_num/page3/" width="400" caption="l'énoncé en li
 Lien vers le{{< a link="/pdf/SNT/TP_intro_MB.pdf" width="400" caption="Document pdf à rendre" >}}
 {{< img src="../images/TP.png" width="400" >}}
 -->
-### Application 1: *Capteur de luminosité* (1ere NSI)
+* **Application 1: *Capteur de luminosité* (1ere NSI)**
+
 Lien vers {{< a link="../MB_lumi/" caption="l'énoncé en ligne" >}}
-### Application 2: *niveau à bulle et jeu utilisant l'acceleromètere* (1ere et Term NSI)
+
+* **Application 2: *niveau à bulle et jeu utilisant l'acceleromètere* (1ere et Term NSI)**
+
 Lien vers {{< a link="../MB_bulles/" caption="l'énoncé en ligne" >}}
 
 
