@@ -21,29 +21,29 @@
     <meta itemprop="name" content="graphes :: allophysique">
     <meta itemprop="description" content="graphes, morphologie, implementation">
     <meta itemprop="dateModified" content="2026-06-23T02:07:44+02:00">
-    <meta itemprop="wordCount" content="1354">
+    <meta itemprop="wordCount" content="3217">
     <title>graphes :: allophysique</title>
-    <link href="/images/logo.png?1797611491" rel="icon" type="image/png">
-    <link href="/css/auto-complete/auto-complete.min.css?1797611491" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1797611491" defer></script>
-    <script src="/js/search-lunr.js?1797611491" defer></script>
-    <script src="/js/search.js?1797611491" defer></script>
+    <link href="/images/logo.png?1797618014" rel="icon" type="image/png">
+    <link href="/css/auto-complete/auto-complete.min.css?1797618014" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1797618014" defer></script>
+    <script src="/js/search-lunr.js?1797618014" defer></script>
+    <script src="/js/search.js?1797618014" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1797611491";
+      window.relearn.index_js_url="/searchindex.en.js?1797618014";
     </script>
-    <script src="/js/lunr/lunr.min.js?1797611491" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1797611491" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1797611491" defer></script>
-    <script src="/js/lunr/lunr.fr.min.js?1797611491" defer></script>
+    <script src="/js/lunr/lunr.min.js?1797618014" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1797618014" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1797618014" defer></script>
+    <script src="/js/lunr/lunr.fr.min.js?1797618014" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['fr'];
     </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1797611491" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797611491" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797611491" rel="stylesheet">
-    <link href="/css/theme.css?1797611491" rel="stylesheet">
-    <link href="/css/format-html.css?1797611491" rel="stylesheet" id="R-format-style">
+    <link href="/fonts/fontawesome/css/all.min.css?1797618014" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1797618014" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1797618014" rel="stylesheet">
+    <link href="/css/theme.css?1797618014" rel="stylesheet">
+    <link href="/css/format-html.css?1797618014" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -115,23 +115,43 @@
                 <div class="topbar-content-wrapper">
 <nav class="TableOfContents">
   <ul>
-    <li><a href="#complexité-et-morphologie-dun-graphe---définitions">Complexité et morphologie d&rsquo;un graphe - définitions</a></li>
-    <li><a href="#mesures-sur-un-graphe">Mesures sur un graphe</a></li>
-    <li><a href="#application-choisir-la-structure-de-donnée-adaptée">Application: Choisir la structure de donnée adaptée</a></li>
-    <li><a href="#implémentations">Implémentations</a>
+    <li><a href="#1-définitions">1. Définitions</a>
       <ul>
-        <li><a href="#liste-de-voisins-et-matrice-dadjacence">Liste de voisins et matrice d&rsquo;adjacence</a>
-          <ul>
-            <li><a href="#liste-de-voisins"><strong>Liste de voisins</strong></a></li>
-            <li><a href="#liste-d"><strong>Liste d’adjacence</strong></a></li>
-          </ul>
-        </li>
-        <li><a href="#matrice-de-distance-entre-sommets">Matrice de distance entre sommets</a></li>
-        <li><a href="#graphe-avec-étiquette">Graphe avec étiquette</a></li>
-        <li><a href="#liste-chainée-de-successeurs">Liste (chainée) de successeurs</a></li>
-        <li><a href="#liste-chainée-de-predecesseurs">Liste (chainée) de predecesseurs</a></li>
+        <li><a href="#11-graphe">1.1 Graphe</a></li>
+        <li><a href="#12-graphe-orienté-non-orienté">1.2 Graphe orienté, non orienté</a></li>
+        <li><a href="#13-graphe-pondéré">1.3 Graphe pondéré</a></li>
+        <li><a href="#application--choisir-le-graphe-adapté">Application : choisir le graphe adapté</a></li>
       </ul>
     </li>
+    <li><a href="#2-vocabulaire">2. Vocabulaire</a>
+      <ul>
+        <li><a href="#21-voisins-successeurs-degré">2.1 Voisins, successeurs, degré</a></li>
+        <li><a href="#22-chemins-et-cycles">2.2 Chemins et cycles</a></li>
+        <li><a href="#23-connexité-graphe-complet">2.3 Connexité, graphe complet</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-mesures-sur-un-graphe">3. Mesures sur un graphe</a>
+      <ul>
+        <li><a href="#31-somme-des-degrés">3.1 Somme des degrés</a></li>
+        <li><a href="#32-graphe-complet-et-densité">3.2 Graphe complet et densité</a></li>
+        <li><a href="#33-exemple">3.3 Exemple</a></li>
+        <li><a href="#34-matrice-des-distances-et-diamètre">3.4 Matrice des distances et diamètre</a></li>
+        <li><a href="#35-les-sept-ponts-de-königsberg--graphes-eulériens">3.5 Les sept ponts de Königsberg : graphes eulériens</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-implémentations">4. Implémentations</a>
+      <ul>
+        <li><a href="#41-linterface">4.1 L&rsquo;interface</a></li>
+        <li><a href="#42-matrice-dadjacence">4.2 Matrice d&rsquo;adjacence</a></li>
+        <li><a href="#43-liste-dadjacence-liste-de-voisins">4.3 Liste d&rsquo;adjacence (liste de voisins)</a></li>
+        <li><a href="#44-graphe-avec-étiquettes--dictionnaire-dadjacence">4.4 Graphe avec étiquettes : dictionnaire d&rsquo;adjacence</a></li>
+        <li><a href="#45-graphe-orienté--listes-de-successeurs-et-de-prédécesseurs">4.5 Graphe orienté : listes de successeurs et de prédécesseurs</a></li>
+        <li><a href="#46-comparer-les-représentations">4.6 Comparer les représentations</a></li>
+        <li><a href="#passer-dune-représentation-à-une-autre">Passer d&rsquo;une représentation à une autre</a></li>
+        <li><a href="#47-une-classe-graphe">4.7 Une classe <code>Graphe</code></a></li>
+      </ul>
+    </li>
+    <li><a href="#à-retenir">À retenir</a></li>
     <li><a href="#suite">Suite</a></li>
   </ul>
 
@@ -188,7 +208,7 @@
 <li><a href="../../architecture/page3/">Protocoles de routage</a></li>
 </ul>
 <h1 id="graphes">Graphes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
-<p>Les graphes et les arbres permettent de construire des schémas qui mettent en évidence une structure sur des données.</p>
+<p>Les graphes et les arbres permettent de construire des schémas qui mettent en évidence une structure sur des données.</p>
 
 <figure >
     
@@ -203,7 +223,7 @@
     <figcaption>
         
         <p>
-            graphe modelisant un reseau social
+            graphe modélisant un réseau social
             
                 
             
@@ -212,18 +232,25 @@
     
 </figure>
 
-<h2 id="complexité-et-morphologie-dun-graphe---définitions">Complexité et morphologie d&rsquo;un graphe - définitions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<p>On appelle <strong>graphe</strong> la donnée d&rsquo;un ensemble fini V de points (ou sommets du graphe, <em>vertices</em> en anglais) et d&rsquo;un ensemble E de liens entre ces points.</p>
-$$G = (V,E)$$<p>L&rsquo;ensemble E de liens peut être vu comme une relation <strong>R</strong> sur V × V. Il peut être représenté par une matrice d&rsquo;adjacence.</p>
+<blockquote>
+<p><strong>Au programme de Terminale NSI</strong> : graphes, structures relationnelles. Sommets, arcs, arêtes, graphes orientés ou non orientés. Modéliser des situations sous forme de graphes. Écrire les implémentations correspondantes d&rsquo;un graphe : matrice d&rsquo;adjacence, liste de successeurs / de prédécesseurs. Passer d&rsquo;une représentation à une autre.</p>
+<p>Les parcours (en largeur, en profondeur) sont traités dans la page <a href="../page65/">algorithmes de parcours des graphes</a>.</p>
+</blockquote>
+<h2 id="1-définitions">1. Définitions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="11-graphe">1.1 Graphe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>On appelle <strong>graphe</strong> la donnée d&rsquo;un ensemble fini V de points (les <strong>sommets</strong> du graphe, <em>vertices</em> en anglais) et d&rsquo;un ensemble E de liens entre ces points (<em>edges</em>).</p>
+$$G = (V,E)$$<p>L&rsquo;ensemble E de liens peut être vu comme une relation <strong>R</strong> sur V × V.</p>
+<p>Un graphe peut servir à modéliser un réseau d&rsquo;ordinateurs, un réseau social, les distances entre villes par la route, les états successifs d&rsquo;un jeu&hellip;</p>
+<h3 id="12-graphe-orienté-non-orienté">1.2 Graphe orienté, non orienté<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <ul>
 <li>
-<p>Lorsque cette relation est symétrique (c&rsquo;est à dire que l&rsquo;existence d&rsquo;un lien entre un sommet s<sub>1</sub> et un sommet s<sub>2</sub> est réciproque) le graphe est dit <strong>non orienté</strong>. Un lien est appelé une <strong>arête</strong>.</p>
+<p>Lorsque la relation est <strong>symétrique</strong> (l&rsquo;existence d&rsquo;un lien entre un sommet s<sub>1</sub> et un sommet s<sub>2</sub> est réciproque), le graphe est dit <strong>non orienté</strong>. Un lien est appelé une <strong>arête</strong>, et se dessine par un segment. <em>Exemple : la relation « être ami avec » sur Facebook.</em></p>
 </li>
 <li>
-<p>Lorsque cette relation n&rsquo;est pas symétrique, le graphe est dit <strong>orienté</strong>. On parle alors <em>d&rsquo;arc</em> entre deux sommets.</p>
+<p>Lorsque la relation n&rsquo;est <strong>pas symétrique</strong>, le graphe est dit <strong>orienté</strong>. Un lien est appelé un <strong>arc</strong>, et se dessine par une flèche. <em>Exemple : la relation « suivre » sur Twitter/X.</em></p>
 </li>
 </ul>
-<p>
+
 <figure >
     
         <img src="../images/fig54.png"
@@ -246,35 +273,9 @@ $$G = (V,E)$$<p>L&rsquo;ensemble E de liens peut être vu comme une relation <st
     
 </figure>
 
-Un <strong>chemin</strong> C est une <strong>suite consécutive d&rsquo;arêtes</strong>: C = {s<sub>0</sub>s<sub>1</sub>, s<sub>1</sub>s<sub>2</sub>, &hellip;, s<sub>k-1</sub>s<sub>k</sub>} avec C ⊂ E.</p>
-<p>Des <strong>poids</strong> peuvent être associés aux liens d&rsquo;un graphe, par exemple pour représenter la distance. Il s&rsquo;agit alors d&rsquo;un <strong>graphe pondéré</strong>.</p>
-<p>Un graphe peut servir à modéliser un reseau d&rsquo;ordinateurs, un reseau social, les distances entre villes par la route&hellip;</p>
-<p>Lorsqu&rsquo;un graphe non orienté est en <em>un seul morceau</em>, c&rsquo;est à dire lorsqu&rsquo;il existe pour tous sommets s<sub>1</sub> et s<sub>2</sub> un chemin les reliant, le graphe est dit <strong>connexe</strong>.</p>
+<h3 id="13-graphe-pondéré">1.3 Graphe pondéré<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Des <strong>poids</strong> peuvent être associés aux liens d&rsquo;un graphe, par exemple pour représenter une distance, une durée ou un coût. Il s&rsquo;agit alors d&rsquo;un <strong>graphe pondéré</strong>.</p>
 
-<figure >
-    
-        <img src="../images/connexe.png"
-        
-            width="400"
-            
-        
-        alt="graphes connexe/non connexe" />
-    
-    
-    <figcaption>
-        
-        <p>
-            graphes connexe/non connexe
-            
-                
-            
-        </p>
-    </figcaption>
-    
-</figure>
-
-<p>Des <strong>poids</strong> peuvent être associés aux liens d&rsquo;un graphe, par exemple pour représenter la distance. Il s&rsquo;agit alors d&rsquo;un <strong>graphe pondéré</strong>.</p>
-<p>
 <figure >
     
         <img src="../images/fig1.png"
@@ -297,7 +298,37 @@ Un <strong>chemin</strong> C est une <strong>suite consécutive d&rsquo;arêtes<
     
 </figure>
 
-Et lorsqu&rsquo;un chemin mène d&rsquo;un sommet s à lui-même, on parle de <strong>cycle</strong>.</p>
+<h3 id="application--choisir-le-graphe-adapté">Application : choisir le graphe adapté<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<blockquote>
+<p><em>Question:</em> Pour chacun des exemples suivants, choisir le type de graphe adapté parmi: graphe orienté/non orienté, pondéré, non connexe, sans cycle. Préciser également ce que représentera un <em>sommet</em>, et ce qui sera une <em>arête</em> (ou un <em>arc</em>).</p>
+</blockquote>
+<ul>
+<li>un réseau de villes reliées par des routes, comportant l&rsquo;information de leur longueur (en km). Toutes les villes sont supposées être reliées par au moins une route. Ces routes sont toutes en double sens.</li>
+<li>un réseau social de type Facebook, où les participants ont des liens d&rsquo;<em>amitié</em> entre eux. Ce lien est réciproque (si Marcel est ami avec Justine, alors Justine est aussi amie avec Marcel). Les sous-réseaux ne sont pas tous reliés entre eux. (Il existe au moins deux groupes A et B complètement indépendants: aucune des personnes de A n&rsquo;est amie avec celles de B).</li>
+<li>un réseau social de type Twitter/X: les participants ont des <em>followers</em>. Cette relation n&rsquo;est pas réciproque. Les followers suivent les participants qui partagent les mêmes centres d&rsquo;intérêt.</li>
+<li>une partie de jeu de morpion (tic-tac-toe), où les états de la partie sont liés aux états suivants possibles.</li>
+</ul>
+<h2 id="2-vocabulaire">2. Vocabulaire<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="21-voisins-successeurs-degré">2.1 Voisins, successeurs, degré<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Deux sommets reliés par une arête sont <strong>adjacents</strong> : on dit aussi qu&rsquo;ils sont <strong>voisins</strong>.</li>
+<li>Dans un graphe orienté, s&rsquo;il existe un arc de u vers v, on dit que v est un <strong>successeur</strong> de u, et que u est un <strong>prédécesseur</strong> de v.</li>
+<li>Le <strong>degré</strong> d&rsquo;un sommet s est le nombre d&rsquo;arêtes qui relient ce sommet à d&rsquo;autres sommets (une boucle, arête d&rsquo;un sommet vers lui-même, compte double).</li>
+<li>Pour un <em>graphe orienté</em>, on distingue :
+<ul>
+<li>le <strong>degré sortant</strong> : nombre d&rsquo;arcs qui <strong>partent</strong> du sommet (nombre de successeurs) ;</li>
+<li>le <strong>degré entrant</strong> : nombre d&rsquo;arcs <strong>dirigés vers</strong> le sommet (nombre de prédécesseurs).</li>
+</ul>
+</li>
+</ul>
+<p><em>Exemple : sur Twitter/X, le degré entrant d&rsquo;un utilisateur est son nombre de followers, son degré sortant est le nombre de comptes qu&rsquo;il suit.</em></p>
+<h3 id="22-chemins-et-cycles">2.2 Chemins et cycles<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Un <strong>chemin</strong> est une suite d&rsquo;arêtes consécutives : s<sub>0</sub>s<sub>1</sub>, s<sub>1</sub>s<sub>2</sub>, &hellip;, s<sub>k-1</sub>s<sub>k</sub>, où chaque s<sub>i</sub>s<sub>i+1</sub> appartient à E. On le note plus simplement s<sub>0</sub> – s<sub>1</sub> – &hellip; – s<sub>k</sub>. Dans un graphe orienté, les arcs doivent être parcourus dans le sens des flèches. <em>(En mathématiques, on réserve souvent le mot <strong>chaîne</strong> aux graphes non orientés et le mot <strong>chemin</strong> aux graphes orientés.)</em></li>
+<li>La <strong>longueur</strong> d&rsquo;un chemin est son nombre d&rsquo;arêtes.</li>
+<li>Un chemin est <strong>fermé</strong> si son sommet de départ et son sommet d&rsquo;arrivée sont identiques.</li>
+<li>Un <strong>cycle</strong> est un chemin fermé dont <strong>toutes les arêtes sont distinctes</strong>.</li>
+</ul>
 
 <figure >
     
@@ -321,65 +352,27 @@ Et lorsqu&rsquo;un chemin mène d&rsquo;un sommet s à lui-même, on parle de <s
     
 </figure>
 
-<h2 id="mesures-sur-un-graphe">Mesures sur un graphe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p><em>Exemple, sur le graphe ci-dessous (fig51) :</em></p>
 <ul>
-<li><strong>Ordre</strong>: le nombre de ses sommets</li>
-<li><strong>taille</strong> : le nombre de ses arêtes</li>
-<li><strong>degré</strong> d&rsquo;un sommet <strong>s</strong>: nombre d&rsquo;arêtes qui relient ce sommet à d&rsquo;autres sommets.</li>
+<li>0 – 1 – 3 est un chemin de longueur 2 ;</li>
+<li>0 – 1 – 2 – 0 est un cycle de longueur 3 ;</li>
+<li>0 – 1 – 0 est un chemin fermé, mais <strong>pas un cycle</strong> : l&rsquo;arête 0–1 est utilisée deux fois.</li>
 </ul>
-<p>Pour un <em>graphe orienté</em>, le <strong>degré</strong> d&rsquo;un sommet est le nombre d&rsquo;arcs qui sont <strong>dirigés vers</strong> ce sommet.</p>
-<ul>
-<li>un graphe est dit <strong>complet</strong> si tous ses sommets sont connectés entre eux deux-à-deux. Pour <strong>N</strong> sommets, cela correspond à un nombre d&rsquo;arcs égal à: (graphe non orienté)</li>
-</ul>
-$$\tfrac{N \times (N-1)}{2}$$<ul>
-<li>La <strong>densité</strong> D d&rsquo;un graphe est une indication générale de sa connectivité et indique s&rsquo;il y a beaucoup ou peu d&rsquo;arêtes. C&rsquo;est le rapport entre le nombre d&rsquo;arêtes existantes et leur nombre possible:</li>
-</ul>
-$$D = \tfrac{2.A}{N \times (N-1)}$$<p>Le graphe est <em>creux</em> si sa densité est proche de zero, et <em>dense</em> si elle se rapproche de 1.</p>
-<ul>
-<li><strong>Diamètre</strong> d&rsquo;un graphe: plus longue distance entre sommets du graphe. Voir plus loin.</li>
-</ul>
-<h2 id="application-choisir-la-structure-de-donnée-adaptée">Application: Choisir la structure de donnée adaptée<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<blockquote>
-<p><em>Question:</em> Pour chacun des exemples suivants, choisir le type de graphe adapté parmi: graphe orienté/non orienté, pondéré, non connexe, sans cycle. Précisez également ce que représentera un <em>sommet</em>, et ce qui sera une <em>arête</em>.</p>
-</blockquote>
-<ul>
-<li>un reseau de villes reliées par des routes, comportant l&rsquo;information de leur longueur (en km). Toutes les villes sont supposées être reliées par au moins une route. Ces routes sont toutes en double sens.</li>
-<li>un reseau social de type Facebook, où les participants ont des liens d&rsquo;<em>amitié</em> entre-eux. Ce lien est réciproque (si Marcel est ami avec Justine, alors Justine est aussi amie avec Marcel). Les sous-reseaux ne sont pas tous reliés entre eux. (Il existe au moins deux groupes A et B complètement indépendants: aucune des personnes de A n&rsquo;est amie avec celles de B).</li>
-<li>un reseau social de type Twitter: les participants ont des <em>folowers</em>. Cette relation n&rsquo;est pas réciproque. Les folowers suivent les participants qui partagent les même centres d&rsquo;intérêt.</li>
-<li>une partie de jeu de morpion (tic-tac-toe), où les états de la partie sont liés aux états suivants possibles.</li>
-</ul>
-<h2 id="implémentations">Implémentations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
-<p>Plusieurs modes de représentation sont possibles pour stocker des graphes: matrices d&rsquo;adjacence, listes des voisins, des successeurs ou des prédécesseurs. On peut les classer en 2 catégories:</p>
-<ul>
-<li>Les représentations matricielles</li>
-<li>Les représentations sous forme de liste chainée</li>
-</ul>
-<h3 id="liste-de-voisins-et-matrice-dadjacence">Liste de voisins et matrice d&rsquo;adjacence<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<h4 id="liste-de-voisins"><strong>Liste de voisins</strong><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<p>Un exemple simple présente ici un graphe créé à partir d&rsquo;une liste de voisins:
-[[1, 2], [0, 2, 3], [0, 1, 3], [1, 2]]</p>
-<p>La première sous-liste correspond aux liens que forme le sommet 0. Ici, c&rsquo;est donc avec les sommets 1 et 2.</p>
-<p>C&rsquo;est aussi la représentation d&rsquo;une <em>liste chainée</em>.</p>
-<h4 id="liste-d"><strong>Liste d&rsquo;adjacence</strong><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
-<p>Cette liste L peut aussi être mise sous forme d&rsquo;une matrice M:</p>
-<p><code>M = [[0, 1, 1, 0], [1, 0, 1, 1], [1, 1, 0, 1], [0, 1, 1, 0]]</code></p>
-<p>ce qui forme une matrice, en présentant les sous-listes l&rsquo;une sous l&rsquo;autre:</p>
-$$\begin{pmatrix} 0 & 1 & 1 & 0 \\\ 1 & 0 & 1 & 1 \\\ 1 & 1 & 0 & 1 \\\ 0 & 1 & 1 & 0 \end{pmatrix}$$<p>Avec la premiere sous-liste [0, 1, 1, 0] le sommet 0 est lié aux sommets 1 et 2, ce qui est signifié par le <em>1</em> aux index 1 et 2.</p>
-<p>
+
 <figure >
     
         <img src="../images/fig51.png"
         
-            width="400"
+            width="300"
             
         
-        alt="graphe correspondant à la matrice M" />
+        alt="graphe exemple" />
     
     
     <figcaption>
         
         <p>
-            graphe correspondant à la matrice M
+            graphe exemple, utilisé dans toute la suite
             
                 
             
@@ -388,12 +381,102 @@ $$\begin{pmatrix} 0 & 1 & 1 & 0 \\\ 1 & 0 & 1 & 1 \\\ 1 & 1 & 0 & 1 \\\ 0 & 1 & 
     
 </figure>
 
-Cette représentation en matrice est particulièrement adaptée aux <em>graphes pondérés</em>. On remplace alors le <em>1</em> dans la matrice par le poids de l&rsquo;arête.</p>
+<h3 id="23-connexité-graphe-complet">2.3 Connexité, graphe complet<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Lorsqu&rsquo;un graphe non orienté est en <em>un seul morceau</em>, c&rsquo;est-à-dire lorsqu&rsquo;il existe, <strong>pour tout couple</strong> de sommets s<sub>1</sub> et s<sub>2</sub>, un chemin les reliant, le graphe est dit <strong>connexe</strong>.</li>
+</ul>
+
+<figure >
+    
+        <img src="../images/connexe.png"
+        
+            width="400"
+            
+        
+        alt="graphes connexe/non connexe" />
+    
+    
+    <figcaption>
+        
+        <p>
+            graphes connexe/non connexe
+            
+                
+            
+        </p>
+    </figcaption>
+    
+</figure>
+
+<ul>
+<li>Un graphe orienté est <strong>fortement connexe</strong> si, pour tout couple de sommets (u, v), il existe un chemin de u vers v <strong>et</strong> un chemin de v vers u.</li>
+<li>Un graphe est <strong>complet</strong> si tous ses sommets sont adjacents deux à deux.</li>
+</ul>
 <blockquote>
-<p><em>Question:</em> représenter le graphe pondéré dont la matrice d&rsquo;adjacence est donnée ci-dessous:</p>
+<p>Un <strong>arbre</strong> est un cas particulier de graphe : un graphe non orienté, <strong>connexe</strong> et <strong>sans cycle</strong>, dans lequel on a choisi un sommet appelé <strong>racine</strong>. Voir la page <a href="/docs/NSI/structure/page4/">arbres</a>.</p>
 </blockquote>
-$$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 & 10 & 10 & 0 \end{pmatrix}$$<h3 id="matrice-de-distance-entre-sommets">Matrice de distance entre sommets<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<p>Une matrice d&rsquo;adjacence peut aussi indiquer la distance entre sommets. Soit le reseau social ci-dessous:</p>
+<h2 id="3-mesures-sur-un-graphe">3. Mesures sur un graphe<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>On note <strong>N</strong> le nombre de sommets et <strong>A</strong> le nombre d&rsquo;arêtes du graphe.</p>
+<ul>
+<li><strong>Ordre</strong> : le nombre de ses sommets, N.</li>
+<li><strong>Taille</strong> : le nombre de ses arêtes (ou de ses arcs), A.</li>
+<li><strong>Degré</strong> d&rsquo;un sommet : voir 2.1.</li>
+<li><strong>Distance</strong> entre deux sommets : longueur du <strong>plus court</strong> chemin qui les relie.</li>
+<li><strong>Diamètre</strong> : la <strong>plus grande distance</strong> entre deux sommets du graphe.</li>
+</ul>
+<h3 id="31-somme-des-degrés">3.1 Somme des degrés<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p><strong>Propriété</strong> (lemme des poignées de main) : dans un graphe non orienté, la somme des degrés de tous les sommets est égale à <strong>deux fois</strong> le nombre d&rsquo;arêtes.</p>
+<p>En effet, chaque arête a deux extrémités : elle est comptée une fois dans le degré de chacune d&rsquo;elles.</p>
+<p><em>Conséquence</em> : la somme des degrés est toujours paire. Par exemple, dans un groupe de 5 personnes, il est impossible que chacune ait exactement 3 amis, car 5 × 3 = 15 est impair.</p>
+<h3 id="32-graphe-complet-et-densité">3.2 Graphe complet et densité<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Dans un graphe <strong>complet non orienté</strong> à N sommets, chaque sommet est relié aux N − 1 autres et chaque arête est comptée deux fois. Le nombre d&rsquo;arêtes est donc :</p>
+$$\tfrac{N \times (N-1)}{2}$$<p>Pour un graphe <strong>orienté complet</strong> (un arc dans chaque sens, sans boucle), il y a N × (N − 1) arcs.</p>
+<p>La <strong>densité</strong> D d&rsquo;un graphe est une indication générale de sa connectivité : elle indique s&rsquo;il y a beaucoup ou peu d&rsquo;arêtes. C&rsquo;est le rapport entre le nombre d&rsquo;arêtes existantes et leur nombre maximal possible. Pour un graphe non orienté :</p>
+$$D = \tfrac{2 \times A}{N \times (N-1)}$$<p>Pour un graphe orienté, D = A / (N × (N − 1)).</p>
+<p>La densité est comprise entre 0 et 1. Le graphe est <em>creux</em> si sa densité est proche de zéro, et <em>dense</em> si elle se rapproche de 1. Un graphe complet a une densité égale à 1.</p>
+<h3 id="33-exemple">3.3 Exemple<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Sur le graphe exemple (fig51), dont les arêtes sont 0–1, 0–2, 1–2, 1–3 et 2–3 :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Mesure</th>
+					<th>Valeur</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ordre</td>
+					<td>N = 4</td>
+			</tr>
+			<tr>
+					<td>Taille</td>
+					<td>A = 5</td>
+			</tr>
+			<tr>
+					<td>Degrés</td>
+					<td>deg(0) = 2, deg(1) = 3, deg(2) = 3, deg(3) = 2. Somme : 10 = 2 × 5</td>
+			</tr>
+			<tr>
+					<td>Densité</td>
+					<td>2 × 5 / (4 × 3) = 10/12 ≈ 0,83 : graphe plutôt dense</td>
+			</tr>
+			<tr>
+					<td>Distances</td>
+					<td>1 pour tous les couples de sommets adjacents ; d(0, 3) = 2 (chemin 0 – 1 – 3)</td>
+			</tr>
+			<tr>
+					<td>Diamètre</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>Morphologie</td>
+					<td>non orienté, connexe, non complet (0 et 3 ne sont pas voisins), avec cycles</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="34-matrice-des-distances-et-diamètre">3.4 Matrice des distances et diamètre<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Pour un graphe plus grand, on peut ranger toutes les distances dans un tableau : la <strong>matrice des distances</strong>. À la ligne i et à la colonne j, on écrit la distance entre les sommets i et j. <em>Attention : ce n&rsquo;est pas une matrice d&rsquo;adjacence (voir 4.2), qui n&rsquo;indique que les liens directs.</em></p>
+<p>Soit le réseau social ci-dessous:</p>
 
 <figure >
     
@@ -402,13 +485,13 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
             width="400"
             
         
-        alt="un reseau social" />
+        alt="un réseau social" />
     
     
     <figcaption>
         
         <p>
-            un reseau social
+            un réseau social
             
                 
             
@@ -418,7 +501,7 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
 </figure>
 
 <p>Exemple issu de la page <a href="https://notebook.basthon.fr/?from=https://raw.githubusercontent.com/PythonLycee/PyLyc/master/SNT_Graphes_Reseaux_Sociaux_vd.ipynb" rel="external">PythonLycee - auteur Franck CHEVRIER</a></p>
-<p>Simplifions la représentation de ce reseau social en un <em>Graphe</em>:</p>
+<p>Simplifions la représentation de ce réseau social en un <em>graphe</em>:</p>
 
 <figure >
     
@@ -427,13 +510,13 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
             width="400"
             
         
-        alt="avec etiquettes aux sommets" />
+        alt="avec étiquettes aux sommets" />
     
     
     <figcaption>
         
         <p>
-            avec etiquettes aux sommets
+            avec étiquettes aux sommets
             
                 
             
@@ -442,7 +525,7 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
     
 </figure>
 
-<p>Et utilisons la matrice d&rsquo;adjacence pour indiquer le plus cours chemin  d&rsquo;un sommet à l&rsquo;autre.</p>
+<p>Et construisons la matrice des distances, qui indique la longueur du plus court chemin d&rsquo;un sommet à l&rsquo;autre :</p>
 
 <figure >
     
@@ -466,11 +549,93 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
     
 </figure>
 
-<p>Ainsi, une fois la matrice établie, nous pouvons en déduire le <strong>diamètre</strong> de ce graphe (<em>plus grande longueur entre 2 sommets du graphe</em>). Ici, cette distance vaut 3.</p>
-<p><em>Dans un graphe plus grand, la détermination du plus court chemin entre 2 sommets necessite une méthode basée sur un algorithme. Par exemple, l&rsquo;algorithme <a href="/docs/SNT_2nde/pages/pages_algo/graphes/page2/">BFS</a> ou bien l&rsquo;agorithme de <a href="/docs/SNT_2nde/pages/pages_algo/graphes/page4/">Dijkstra</a></em>.</p>
-<h3 id="graphe-avec-étiquette">Graphe avec étiquette<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<p>On utilisera un <em>dictionnaire</em> comme structure de données. Les clés étant les étiquettes des sommets, et les valeurs, la liste des sommets adjacents:</p>
-<p>D = {&lsquo;a&rsquo;: [ &lsquo;b&rsquo;, &lsquo;c&rsquo;], &lsquo;b&rsquo;: [ &lsquo;a&rsquo;, &lsquo;c&rsquo;, &rsquo;d&rsquo;], &lsquo;c&rsquo;: [ &lsquo;a&rsquo;, &lsquo;b&rsquo;, &rsquo;d&rsquo;], &rsquo;d&rsquo; : [ &lsquo;b&rsquo;, &lsquo;c&rsquo;]}</p>
+<p>Une fois la matrice établie, on lit le <strong>diamètre</strong> du graphe : c&rsquo;est la plus grande valeur du tableau. Ici, il vaut 3.</p>
+<p>Les cases qui contiennent 1 correspondent aux sommets directement liés : on retrouve ainsi la matrice d&rsquo;adjacence.</p>
+<p><em>Dans un graphe plus grand, la détermination du plus court chemin entre 2 sommets nécessite un algorithme. Par exemple, l&rsquo;algorithme <a href="/docs/SNT_2nde/pages/pages_algo/graphes/page2/">BFS</a> ou bien l&rsquo;algorithme de <a href="/docs/SNT_2nde/pages/pages_algo/graphes/page4/">Dijkstra</a></em>.</p>
+<h3 id="35-les-sept-ponts-de-königsberg--graphes-eulériens">3.5 Les sept ponts de Königsberg : graphes eulériens<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p><strong>Théorème d&rsquo;Euler</strong> (pour un graphe connexe) :</p>
+<ul>
+<li>il existe un <strong>cycle</strong> qui passe une et une seule fois par chaque arête si et seulement si <strong>tous les sommets sont de degré pair</strong> ;</li>
+<li>il existe un <strong>chemin</strong> qui passe une et une seule fois par chaque arête si et seulement si <strong>0 ou 2 sommets</strong> sont de degré impair. S&rsquo;il y en a deux, le chemin commence par l&rsquo;un et se termine par l&rsquo;autre.</li>
+</ul>
+<p>Le graphe des ponts de Königsberg a 4 sommets de degré impair (3, 3, 3 et 5) : la promenade est impossible, avec ou sans retour au point de départ.</p>
+<h2 id="4-implémentations">4. Implémentations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Plusieurs représentations sont possibles pour stocker un graphe en mémoire. On les classe en 2 catégories:</p>
+<ul>
+<li>les représentations <strong>matricielles</strong> : la matrice d&rsquo;adjacence ;</li>
+<li>les représentations par <strong>listes d&rsquo;adjacence</strong> : listes des voisins, des successeurs ou des prédécesseurs, sous forme de liste de listes ou de dictionnaire.</li>
+</ul>
+<h3 id="41-linterface">4.1 L&rsquo;interface<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Quelle que soit l&rsquo;implémentation choisie, on souhaite disposer des opérations suivantes :</p>
+<table>
+	<thead>
+			<tr>
+					<th>Opération</th>
+					<th>Rôle</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>ajouter_sommet(G, s)</code></td>
+					<td>ajoute le sommet s au graphe</td>
+			</tr>
+			<tr>
+					<td><code>ajouter_arete(G, s, t)</code></td>
+					<td>ajoute l&rsquo;arête s–t (ou l&rsquo;arc s → t pour un graphe orienté)</td>
+			</tr>
+			<tr>
+					<td><code>sont_voisins(G, s, t)</code></td>
+					<td>renvoie <code>True</code> si s et t sont directement liés</td>
+			</tr>
+			<tr>
+					<td><code>voisins(G, s)</code></td>
+					<td>renvoie la liste des voisins (ou des successeurs) de s</td>
+			</tr>
+	</tbody>
+</table>
+<p>Toutes les représentations ci-dessous concernent le graphe exemple (fig51).</p>
+<h3 id="42-matrice-dadjacence">4.2 Matrice d&rsquo;adjacence<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Les sommets sont numérotés de 0 à N − 1. On construit un tableau à N lignes et N colonnes : la case de la ligne i et de la colonne j vaut 1 si les sommets i et j sont liés, 0 sinon.</p>
+$$\begin{pmatrix} 0 & 1 & 1 & 0 \\\ 1 & 0 & 1 & 1 \\\ 1 & 1 & 0 & 1 \\\ 0 & 1 & 1 & 0 \end{pmatrix}$$<p>En Python, on utilise une liste de listes, en présentant les sous-listes l&rsquo;une sous l&rsquo;autre :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">M</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span></span></span></code></pre></div>
+<p>Avec la première sous-liste <code>[0, 1, 1, 0]</code>, le sommet 0 est lié aux sommets 1 et 2, ce qui est signifié par le <em>1</em> aux index 1 et 2. La case ligne i, colonne j s&rsquo;obtient avec <code>M[i][j]</code>.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">sont_voisins</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">ajouter_arete</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="n">M</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>    <span class="c1"># graphe non orienté : on remplit les deux cases</span></span></span></code></pre></div>
+<ul>
+<li><strong>Graphe non orienté</strong> : la matrice est <strong>symétrique</strong> par rapport à sa diagonale (<code>M[i][j] == M[j][i]</code>). Le degré du sommet i est la somme de la ligne i.</li>
+<li><strong>Graphe orienté</strong> : la matrice n&rsquo;est en général pas symétrique. Convention : <code>M[i][j] = 1</code> signifie qu&rsquo;il y a un arc <strong>de i vers j</strong>. La <strong>ligne</strong> i donne alors les successeurs de i, et la <strong>colonne</strong> j les prédécesseurs de j.</li>
+<li><strong>Graphe pondéré</strong> : cette représentation est particulièrement adaptée aux graphes pondérés. On remplace le <em>1</em> par le poids de l&rsquo;arête. La valeur 0 signifie alors « pas d&rsquo;arête » (si un poids peut valoir 0, on utilise plutôt <code>None</code> ou <code>float('inf')</code>).</li>
+</ul>
+<blockquote>
+<p><em>Question:</em> représenter le graphe pondéré dont la matrice d&rsquo;adjacence est donnée ci-dessous:</p>
+</blockquote>
+$$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 & 10 & 10 & 0 \end{pmatrix}$$<blockquote>
+<p><em>Question:</em> représenter le graphe orienté pondéré dont la matrice d&rsquo;adjacence est donnée ci-dessous (<code>M[i][j]</code> est le poids de l&rsquo;arc i → j):</p>
+</blockquote>
+$$\begin{pmatrix} 0 & 10 & 0 & 9 \\\ 0 & 0 & 5 & 0 \\\ 0 & 0 & 0 & 10 \\\ 0 & 10 & 0 & 0 \end{pmatrix}$$<h3 id="43-liste-dadjacence-liste-de-voisins">4.3 Liste d&rsquo;adjacence (liste de voisins)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>On range, à l&rsquo;index i d&rsquo;une liste, la liste des voisins du sommet i :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">L</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>       <span class="c1"># voisins du sommet 0</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>    <span class="c1"># voisins du sommet 1</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>    <span class="c1"># voisins du sommet 2</span>
+</span></span><span class="line"><span class="cl">     <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>       <span class="c1"># voisins du sommet 3</span></span></span></code></pre></div>
+<p>La première sous-liste correspond aux liens que forme le sommet 0 : ici, avec les sommets 1 et 2.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">sont_voisins</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">ajouter_arete</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>    <span class="c1"># graphe non orienté</span></span></span></code></pre></div>
+<p>Le degré du sommet i est <code>len(L[i])</code>.</p>
+<h3 id="44-graphe-avec-étiquettes--dictionnaire-dadjacence">4.4 Graphe avec étiquettes : dictionnaire d&rsquo;adjacence<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Lorsque les sommets portent des noms, on utilise un <em>dictionnaire</em>. Les clés sont les étiquettes des sommets, et les valeurs la liste des sommets adjacents:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">D</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">],</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">],</span> <span class="s1">&#39;c&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">],</span> <span class="s1">&#39;d&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">]}</span></span></span></code></pre></div>
 
 <figure >
     
@@ -494,12 +659,18 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
     
 </figure>
 
+<p>C&rsquo;est le même graphe que le graphe exemple, avec a = 0, b = 1, c = 2 et d = 3.</p>
 <blockquote>
 <p><em>Question:</em> Représenter la matrice d&rsquo;adjacence équivalente.</p>
 </blockquote>
-<h3 id="liste-chainée-de-successeurs">Liste (chainée) de successeurs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Pour un <strong>graphe pondéré</strong>, la valeur associée à chaque sommet peut être un dictionnaire <code>{voisin: poids}</code> :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">routes</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Toulon&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Marseille&#39;</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span> <span class="s1">&#39;Nice&#39;</span><span class="p">:</span> <span class="mi">150</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">          <span class="s1">&#39;Marseille&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Toulon&#39;</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span> <span class="s1">&#39;Aix&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">          <span class="c1"># ... une entrée par ville</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span></span></span></code></pre></div>
+<h3 id="45-graphe-orienté--listes-de-successeurs-et-de-prédécesseurs">4.5 Graphe orienté : listes de successeurs et de prédécesseurs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
 <p>Cette représentation est particulièrement adaptée aux <em>graphes orientés</em>.</p>
-<p>
+
 <figure >
     
         <img src="../images/fig55.png"
@@ -522,54 +693,155 @@ $$\begin{pmatrix} 0 & 10 & 10 & 9 \\\ 10 & 0 & 5 & 10 \\\ 10 & 5 & 0 & 10 \\\ 9 
     
 </figure>
 
-On peut représenter un graphe avec une liste chaînée des successeurs:</p>
-<p><em>sommet =&gt; liste de sommets liés suivants</em></p>
+<p>On associe à chaque sommet la liste de ses successeurs:</p>
+<p><em>sommet =&gt; liste des sommets suivants</em></p>
 <div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">0 =&gt; 1, 2
 </span></span><span class="line"><span class="cl">1 =&gt; ...
 </span></span><span class="line"><span class="cl">2 =&gt; ...
 </span></span><span class="line"><span class="cl">3 =&gt; ...</span></span></code></pre></div>
-<p>Le sommet 0 aura alors 2 successeurs, les noeuds 1 et 2.</p>
+<p>Le sommet 0 a 2 successeurs, les sommets 1 et 2.</p>
 <blockquote>
-<p><em>Question:</em> Compléter la liste de successeurs</p>
+<p><em>Question:</em> Compléter la liste de successeurs.</p>
 </blockquote>
-<p>L&rsquo;implémentation utilise le même principe que pour une <a href="/docs/NSI/structure/page21/">liste chainée linéaire</a>. Sauf qu&rsquo;ici, le nombre de successeur est supposé être supérieur à 1.</p>
-<p>On utilisera alors une liste pour l&rsquo;attribut <code>suiv</code>.</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Sommet</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">	<span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">val</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">		<span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">=</span> <span class="n">val</span> <span class="c1"># etiquette du sommet</span>
-</span></span><span class="line"><span class="cl">		<span class="bp">self</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="p">[]</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">S2</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">S1</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">S0</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">S0</span><span class="o">.</span><span class="n">suiv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">S0</span><span class="o">.</span><span class="n">suiv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span></span></span></code></pre></div>
-<h3 id="liste-chainée-de-predecesseurs">Liste (chainée) de predecesseurs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
-<p>Il peut être necessaire d&rsquo;établir aussi, pour chaque sommet, une liste de predecesseurs:</p>
-<p><em>sommet =&gt; liste de sommets liés précédents</em></p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">0 =&gt; None
-</span></span><span class="line"><span class="cl">1 =&gt; 0 
-</span></span><span class="line"><span class="cl">2 =&gt; ... 
+<p>Il peut être nécessaire d&rsquo;établir aussi, pour chaque sommet, la liste de ses prédécesseurs (par exemple pour connaître rapidement le degré entrant d&rsquo;un sommet):</p>
+<p><em>sommet =&gt; liste des sommets précédents</em></p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">0 =&gt; (aucun)
+</span></span><span class="line"><span class="cl">1 =&gt; 0
+</span></span><span class="line"><span class="cl">2 =&gt; ...
 </span></span><span class="line"><span class="cl">3 =&gt; ...</span></span></code></pre></div>
 <blockquote>
-<p><em>Question:</em> Compléter la liste de prédécesseurs</p>
+<p><em>Question:</em> Compléter la liste de prédécesseurs.</p>
 </blockquote>
+<p>En Python, on utilise un dictionnaire dont les valeurs sont les listes de successeurs. Un sommet sans successeur figure quand même dans le dictionnaire, avec une liste vide :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">graphe1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;A&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">           <span class="s1">&#39;B&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;D&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">           <span class="s1">&#39;C&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;D&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">           <span class="s1">&#39;D&#39;</span><span class="p">:</span> <span class="p">[]}</span></span></span></code></pre></div>
+<ul>
+<li>degré sortant de s : <code>len(graphe1[s])</code> ;</li>
+<li>degré entrant de s : il faut compter les sommets dont la liste contient s (ou utiliser le dictionnaire des prédécesseurs).</li>
+</ul>
+<p><strong>Variante en programmation objet.</strong> On peut reprendre le principe de la <a href="/docs/NSI/structure/page21/">liste chaînée</a>, dans laquelle chaque maillon connaît son suivant. Ici, un sommet peut avoir plusieurs successeurs : l&rsquo;attribut <code>suiv</code> est donc une liste, qui contient les <strong>objets</strong> successeurs.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Sommet</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">=</span> <span class="n">val</span>     <span class="c1"># étiquette du sommet</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">suiv</span> <span class="o">=</span> <span class="p">[]</span>     <span class="c1"># liste des sommets successeurs</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">S0</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">S1</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">S2</span> <span class="o">=</span> <span class="n">Sommet</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">S0</span><span class="o">.</span><span class="n">suiv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">S0</span><span class="o">.</span><span class="n">suiv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">S2</span><span class="p">)</span></span></span></code></pre></div>
+<h3 id="46-comparer-les-représentations">4.6 Comparer les représentations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Matrice d&rsquo;adjacence</th>
+					<th>Liste / dictionnaire d&rsquo;adjacence</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Mémoire occupée</td>
+					<td>N × N cases, même si le graphe a peu d&rsquo;arêtes</td>
+					<td>proportionnelle à N + A</td>
+			</tr>
+			<tr>
+					<td>Tester si i et j sont voisins</td>
+					<td>immédiat : <code>M[i][j]</code></td>
+					<td>il faut parcourir la liste des voisins de i</td>
+			</tr>
+			<tr>
+					<td>Obtenir les voisins de i</td>
+					<td>parcourir toute la ligne i (N cases)</td>
+					<td>immédiat : <code>L[i]</code></td>
+			</tr>
+			<tr>
+					<td>Adaptée pour&hellip;</td>
+					<td>les graphes <strong>denses</strong>, les graphes pondérés</td>
+					<td>les graphes <strong>creux</strong> (la plupart des réseaux réels), les parcours</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>Exemple : un réseau social d&rsquo;un million de membres, ayant chacun 200 amis en moyenne, a une densité d&rsquo;environ 0,0002. Sa matrice d&rsquo;adjacence compterait 10<sup>12</sup> cases, presque toutes nulles : la liste d&rsquo;adjacence s&rsquo;impose.</em></p>
+<h3 id="passer-dune-représentation-à-une-autre">Passer d&rsquo;une représentation à une autre<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>De la matrice à la liste d&rsquo;adjacence : pour chaque ligne i, on relève les numéros de colonnes j pour lesquels <code>M[i][j]</code> est non nul.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">matrice_vers_liste</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">L</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">voisins_i</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">                <span class="n">voisins_i</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="n">L</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">voisins_i</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">L</span></span></span></code></pre></div>
+<p>De la liste à la matrice : on part d&rsquo;une matrice remplie de 0, puis on place un 1 pour chaque voisin.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">liste_vers_matrice</span><span class="p">(</span><span class="n">L</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">M</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">L</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">M</span></span></span></code></pre></div>
+<p><em>Attention : <code>[[0] * n] * n</code> ne convient pas. Cette expression crée n références vers la</em> même <em>liste : modifier une ligne les modifie toutes.</em></p>
+<h3 id="47-une-classe-graphe">4.7 Une classe <code>Graphe</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>On peut encapsuler l&rsquo;une de ces représentations dans une classe qui fournit l&rsquo;interface du 4.1. Voici un graphe non orienté stocké dans un dictionnaire d&rsquo;adjacence :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Graphe</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">adj</span> <span class="o">=</span> <span class="p">{}</span>                    <span class="c1"># dictionnaire d&#39;adjacence</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">ajouter_sommet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">s</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">ajouter_arete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">ajouter_sommet</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">ajouter_sommet</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">t</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]:</span>         <span class="c1"># évite les doublons</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">sont_voisins</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">s</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adj</span> <span class="ow">and</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">voisins</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adj</span><span class="p">[</span><span class="n">s</span><span class="p">]</span></span></span></code></pre></div>
+<p>Exemple d&rsquo;utilisation :</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">g</span> <span class="o">=</span> <span class="n">Graphe</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;c&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">)]:</span>
+</span></span><span class="line"><span class="cl"><span class="o">...</span>     <span class="n">g</span><span class="o">.</span><span class="n">ajouter_arete</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">voisins</span><span class="p">(</span><span class="s1">&#39;b&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;&gt;</span> <span class="n">g</span><span class="o">.</span><span class="n">sont_voisins</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;d&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="kc">False</span></span></span></code></pre></div>
+<p>Le code qui utilise la classe ne dépend pas de la façon dont le graphe est stocké : on pourrait remplacer le dictionnaire par une matrice sans le modifier.</p>
+<h2 id="à-retenir">À retenir<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li>Un graphe G = (V, E) est un ensemble de <strong>sommets</strong> reliés par des <strong>arêtes</strong> (graphe non orienté) ou des <strong>arcs</strong> (graphe orienté). Il peut être <strong>pondéré</strong>.</li>
+<li><strong>Degré</strong> d&rsquo;un sommet : nombre d&rsquo;arêtes qui y aboutissent ; dans un graphe orienté, degré <strong>entrant</strong> et degré <strong>sortant</strong>. <strong>Somme des degrés = 2 × nombre d&rsquo;arêtes.</strong></li>
+<li><strong>Chemin</strong> : suite d&rsquo;arêtes consécutives ; <strong>cycle</strong> : chemin fermé sans arête répétée.</li>
+<li><strong>Connexe</strong> : d&rsquo;un seul morceau. <strong>Complet</strong> : tous les sommets sont voisins deux à deux, soit N(N − 1)/2 arêtes.</li>
+<li><strong>Ordre</strong> N, <strong>taille</strong> A, <strong>densité</strong> 2A / (N(N − 1)), <strong>diamètre</strong> : plus grande distance entre deux sommets.</li>
+<li>Implémentations : <strong>matrice d&rsquo;adjacence</strong> (graphes denses, test d&rsquo;arête immédiat), <strong>liste</strong> ou <strong>dictionnaire d&rsquo;adjacence</strong> (graphes creux, accès immédiat aux voisins), listes de <strong>successeurs</strong> et de <strong>prédécesseurs</strong> pour les graphes orientés.</li>
+</ul>
 <h2 id="suite">Suite<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <ul>
 <li><strong>Modéliser le réseau internet</strong></li>
 </ul>
 <p><a href="/docs/NSI/architecture/page3/">Lien vers la page: réseau internet</a></p>
 <ul>
-<li><strong>Cas particulier d&rsquo;un arbre: un graphe hierarchique</strong></li>
+<li><strong>Cas particulier d&rsquo;un arbre: un graphe hiérarchique</strong></li>
 </ul>
 <p><a href="/docs/NSI/structure/page4/">Lien vers la page <em>arbres</em></a></p>
 <h1 id="liens">Liens<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
 <h2 id="adaptés-à-la-term-nsi">adaptés à la term NSI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <ul>
 <li>Exercices simples sur la morphologie des graphes avec corrections: <a href="http://hmalherbe.fr/thalesm/gestclasse/documents/Terminale_NSI/2020-2021/Exercices/Exercices_Graphes.html" rel="external">hmalherbe.fr</a></li>
-<li>Algorithmes et structure de données utilisant la programmation orientée objets : <a href="https://notebooks.lecluse.fr/python/nsi/terminale/graphes/algorithmique/poo/tp/2020/08/17/nsi_t_algo_graphes.html#Exemples-de-graphes" rel="external">https://notebooks.lecluse.fr/python/nsi/terminale/graphes/algorithmique/poo/tp/2020/08/17/nsi_t_algo_graphes.html#Exemples-de-graphes</a></li>
+<li>Algorithmes et structures de données utilisant la programmation orientée objet : <a href="https://notebooks.lecluse.fr/python/nsi/terminale/graphes/algorithmique/poo/tp/2020/08/17/nsi_t_algo_graphes.html#Exemples-de-graphes" rel="external">https://notebooks.lecluse.fr/python/nsi/terminale/graphes/algorithmique/poo/tp/2020/08/17/nsi_t_algo_graphes.html#Exemples-de-graphes</a></li>
 <li>Notebook: <a href="https://notebook.basthon.fr/?from=https://raw.githubusercontent.com/PythonLycee/PyLyc/master/SNT_Graphes_Reseaux_Sociaux_vd.ipynb" rel="external">PythonLycee - auteur Franck CHEVRIER</a></li>
-<li>Cours <a href="https://glassus.github.io/terminale_nsi/T1_Structures_de_donnees/1.4_Graphes/cours/" rel="external">GLasius - ac-Bdx</a></li>
+<li>Cours <a href="https://glassus.github.io/terminale_nsi/T1_Structures_de_donnees/1.4_Graphes/cours/" rel="external">G. Lassus - ac-Bordeaux</a></li>
 </ul>
 <h2 id="plus-loin-pour-approfondir">plus loin, pour approfondir<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copier le lien dans le presse-papiers"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
 <ul>
@@ -938,9 +1210,9 @@ On peut représenter un graphe avec une liste chaînée des successeurs:</p>
         }
       }, JSON.parse("{}") );
     </script>
-    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797611491"></script>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797611491" defer></script>
-    <script src="/js/theme.js?1797611491" defer></script>
+    <script id="MathJax-script" async src="/js/mathjax/tex-mml-chtml.js?1797618014"></script>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1797618014" defer></script>
+    <script src="/js/theme.js?1797618014" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
   </body>
 </html>
